@@ -3,11 +3,14 @@ USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS transferable_skills;
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
 DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
 SET FOREIGN_KEY_CHECKS = 1;
+
+
 
 
 
@@ -47,6 +50,21 @@ CREATE TABLE assessment_item_digital_service_standard (
 
 -- In the Java code you will have:
 -- AssessmentItemController --> AssessmentItemService --> AssessmentItemRepo --> gets all of the entries in the assessment_item table.
+
+-- Create the users table
+CREATE TABLE users (
+                       id BIGINT NOT NULL AUTO_INCREMENT,
+                       username VARCHAR(255) NOT NULL UNIQUE,
+                       email VARCHAR(255) NOT NULL UNIQUE,
+                       password_hash VARCHAR(255) NOT NULL,
+                       role VARCHAR(50) NOT NULL,
+                       first_name VARCHAR(255),
+                       last_name VARCHAR(255),
+                       created_at TIMESTAMP NOT NULL,
+                       updated_at TIMESTAMP NOT NULL,
+                       PRIMARY KEY (id)
+);
+
 
 CREATE TABLE transferable_skills (
                                      id BIGINT NOT NULL AUTO_INCREMENT,
