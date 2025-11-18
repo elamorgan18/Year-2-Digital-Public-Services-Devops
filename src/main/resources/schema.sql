@@ -5,6 +5,7 @@ DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
 DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
+DROP TABLE IF EXISTS users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 
