@@ -1,76 +1,50 @@
 
-
 USE digital_skills_wales;
 
-DROP TABLE IF EXISTS outcome_capability;
-DROP TABLE IF EXISTS capability;
-DROP TABLE IF EXISTS standard;
-DROP TABLE IF EXISTS quiz_outcome;
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS assessment_item_digital_service_standard;
+DROP TABLE IF EXISTS assessment_item;
+DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
-DROP TABLE IF EXISTS quiz;
+SET FOREIGN_KEY_CHECKS = 1;
 
 
-
-CREATE TABLE quiz (
-                      id BIGINT NOT NULL AUTO_INCREMENT,
-                      title VARCHAR(150) NOT NULL,
-                      description VARCHAR(255) NOT NULL,
-                      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                      PRIMARY KEY (id)
-);
 
 CREATE TABLE outcome (
                          id BIGINT NOT NULL AUTO_INCREMENT,
-                         title VARCHAR(150) NOT NULL,
+                         title VARCHAR(255) NOT NULL UNIQUE,
                          description VARCHAR(255) NOT NULL,
                          PRIMARY KEY (id)
-
 );
 
-CREATE TABLE quiz_outcome (
-                               quiz_id BIGINT NOT NULL,
-                               outcome_id BIGINT NOT NULL,
-                               PRIMARY KEY (quiz_id, outcome_id),
-                               FOREIGN KEY (quiz_id) REFERENCES quiz(id) ON DELETE CASCADE,
-                               FOREIGN KEY (outcome_id) REFERENCES outcome(id) ON DELETE CASCADE
-);
-
-
-CREATE TABLE standard (
-                          id BIGINT NOT NULL AUTO_INCREMENT,
-                          title VARCHAR(150) NOT NULL,
-                          PRIMARY KEY (id)
-);
-
-CREATE TABLE capability (
-                            id BIGINT NOT NULL AUTO_INCREMENT,
-                            title VARCHAR(150) NOT NULL,
-                            description TEXT NOT NULL,
-                            assessment_item VARCHAR(255),
-                            PRIMARY KEY (id)
-
+CREATE TABLE assessment_item (
+                                 id BIGINT NOT NULL AUTO_INCREMENT,
+                                 title VARCHAR(255) NOT NULL UNIQUE,
+                                 capability VARCHAR(255) NOT NULL, -- an assessment_item only has one capability so store it here. These are different for each assessment_item so store it here directly.
+                                 description TEXT NOT NULL,
+                                 outcome_id BIGINT NOT NULL, -- an assessment_item only has one outcome so store it here. These can be the same for many assessment_items so store an id here to avoid duplication.
+                                 PRIMARY KEY (id),
+                                 FOREIGN KEY (outcome_id) REFERENCES outcome (id) ON DELETE CASCADE
 );
 
 
-CREATE TABLE capability_standard (
-                                     capability_id BIGINT NOT NULL,
-                                     standard_id BIGINT NOT NULL,
-                                     PRIMARY KEY (capability_id, standard_id),
-                                     FOREIGN KEY (standard_id) REFERENCES standard(id) ON DELETE CASCADE,
-                                     FOREIGN KEY (capability_id) REFERENCES capability(id) ON DELETE CASCADE
-
+CREATE TABLE digital_service_standard (
+                                          id BIGINT NOT NULL AUTO_INCREMENT,
+                                          title VARCHAR(255) NOT NULL UNIQUE,
+                                          description VARCHAR(255) NOT NULL,
+                                          PRIMARY KEY (id)
 );
 
-CREATE TABLE outcome_capability (
-                                    outcome_id BIGINT NOT NULL,
-                                    capability_id BIGINT NOT NULL,
-                                    PRIMARY KEY (outcome_id, capability_id),
-                                    FOREIGN KEY (capability_id) REFERENCES capability(id) ON DELETE CASCADE,
-                                    FOREIGN KEY (outcome_id) REFERENCES outcome(id) ON DELETE CASCADE
+-- An assessment_item can have more than one digital_service_standard so this table links assessment_item to their digital_service_standards.
+CREATE TABLE assessment_item_digital_service_standard (
+                                                          assessment_item_id BIGINT NOT NULL,
+                                                          digital_service_standard_id BIGINT NOT NULL,
+                                                          PRIMARY KEY (assessment_item_id, digital_service_standard_id),
+                                                          FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
+                                                          FOREIGN KEY (digital_service_standard_id) REFERENCES digital_service_standard (id) ON DELETE CASCADE
 );
 
-
-
-
+-- In the Java code you will have:
+-- AssessmentItemController --> AssessmentItemService --> AssessmentItemRepo --> gets all of the entries in the assessment_item table.
 
 
