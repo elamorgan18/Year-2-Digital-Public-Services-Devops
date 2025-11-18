@@ -50,6 +50,7 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
 
 
+
 -- inserting the transferable skills
 
 INSERT INTO transferable_skills (title, description) VALUES ("Stakeholder engagement", "Ability to build trust and maintain productive relationships with diverse stakeholders across projects.");
@@ -80,3 +81,27 @@ INSERT INTO transferable_skills (title, description) VALUES ("Creativity", "The 
 INSERT INTO transferable_skills (title, description) VALUES ("Presenting", "Skilled in developing and delivering engaging presentations to various audiences, simplifying complex information and driving message retention.");
 INSERT INTO transferable_skills (title, description) VALUES ("Transparency", "Committed to open and honest communication, ensuring stakeholders are fully informed about progress, challenges, and decisions.");
 INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.");
+
+
+
+-- Inserts dummy user data into the users table
+-- This can be deleted if not necessary/when not needed if useful in the meantime
+INSERT INTO users (
+    username,
+    email,
+    password_hash,
+    role,
+    first_name,
+    last_name,
+    created_at,
+    updated_at
+) VALUES (
+             'user1',
+             'user1@example.com',
+             'comsc',
+             'user',
+             'John',
+             'Doe',
+             NOW(),
+             NOW()
+         );
