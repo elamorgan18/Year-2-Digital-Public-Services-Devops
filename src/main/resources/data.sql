@@ -1,6 +1,5 @@
 USE digital_skills_wales;
 
-
 INSERT INTO outcome (title, description) VALUES ("Building a Team", "building a team description");
 INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "designing a user journey description");
 INSERT INTO outcome (title, description) VALUES ("Deigning Content", "Designing content description");
@@ -48,3 +47,25 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
 
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
+
+-- Inserts dummy user data into the users table
+-- This can be deleted if not necessary/when not needed if useful in the meantime
+INSERT INTO users (
+    username,
+    email,
+    password_hash,
+    role,
+    first_name,
+    last_name,
+    created_at,
+    updated_at
+) VALUES (
+             'user1',
+             'user1@example.com',
+             'comsc',
+             'user',
+             'John',
+             'Doe',
+             NOW(),
+             NOW()
+         );
