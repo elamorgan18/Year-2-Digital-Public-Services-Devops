@@ -83,6 +83,46 @@ INSERT INTO transferable_skills (title, description) VALUES ("Transparency", "Co
 INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.");
 
 
+-- Inserts for connecting the assessment item to the transferable skill related to them
+
+--assessment item 1
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 5);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 1);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 4);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 14);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 26);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 24);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 25);
+
+-- assessment item 2
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 5);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 6);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 7);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 8);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 9);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (2, 10);
+
+-- assessment item 3
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (3, 18);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (3, 14);
+
+-- assessment item 4
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (4, 21);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (4, 9);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (4, 5);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (4, 10);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (4, 4);
+
+-- assessment item 5
+
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (5, 5);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (5, 1);
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (5, 25);
+
+-- assessment item 6
+
+INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (6, 1);
+
 
 -- Inserts dummy user data into the users table
 -- This can be deleted if not necessary/when not needed if useful in the meantime

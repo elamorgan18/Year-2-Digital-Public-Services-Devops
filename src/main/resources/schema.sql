@@ -72,3 +72,13 @@ CREATE TABLE transferable_skills (
                                      description VARCHAR(255) NOT NULL,
                                      PRIMARY KEY (id)
 );
+
+CREATE TABLE assessment_item_transferable_skills (
+                                                     assessment_item_id BIGINT NOT NULL,
+                                                     transferable_skills_id BIGINT NOT NULL,
+                                                     PRIMARY KEY (assessment_item_id, transferable_skills_id),
+                                                     FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
+                                                     FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
+);
+
+
