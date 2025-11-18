@@ -48,3 +48,35 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
 
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
+
+
+-- inserting the transferable skills
+
+INSERT INTO transferable_skills (title, description) VALUES ("Stakeholder engagement", "Ability to build trust and maintain productive relationships with diverse stakeholders across projects.");
+INSERT INTO transferable_skills (title, description) VALUES ("Interpersonal skills", "Skilled at fostering collaboration and rapport in team environments through empathy and clear communication.");
+INSERT INTO transferable_skills (title, description) VALUES ("Decision-making", "Confident in analyzing complex information and making timely, strategic decisions under pressure.");
+INSERT INTO transferable_skills (title, description) VALUES ("Adaptability", "Thrive in dynamic environments, quickly adjusting to new challenges and shifting priorities.");
+INSERT INTO transferable_skills (title, description) VALUES ("Communication", "Articulate communicator with experience presenting ideas clearly to technical and non-technical audiences.");
+INSERT INTO transferable_skills (title, description) VALUES ("Strategic thinking", "Adept at identifying long-term opportunities and aligning actions with organizational goals.");
+INSERT INTO transferable_skills (title, description) VALUES ("Conflict management", "Skilled in resolving disputes constructively, promoting understanding and cooperation.");
+INSERT INTO transferable_skills (title, description) VALUES ("Facilitation", "Experienced in guiding group discussions to productive outcomes, ensuring all voices are heard.");
+INSERT INTO transferable_skills (title, description) VALUES ("Active listening", "Attentive listener who ensures understanding before responding, fostering trust and clarity.");
+INSERT INTO transferable_skills (title, description) VALUES ("Problem-solving", "Resourceful in diagnosing issues and implementing effective, sustainable solutions.");
+INSERT INTO transferable_skills (title, description) VALUES ("Positive attitude", "Bring enthusiasm and optimism to every task, boosting team energy and resilience.");
+INSERT INTO transferable_skills (title, description) VALUES ("Emotional intelligence", "Navigate complex social dynamics with self-awareness and sensitivity to others.");
+
+INSERT INTO transferable_skills (title, description) VALUES ("Organisation", "Effective management of time, resources, and tasks to ensure efficiency and timely project completion.");
+INSERT INTO transferable_skills (title, description) VALUES ("Collaboration", "Proven ability to work harmoniously and productively with others toward a shared objective.");
+INSERT INTO transferable_skills (title, description) VALUES ("Accountability", "Taking ownership of actions, decisions, and results, and being reliable to stakeholders.");
+INSERT INTO transferable_skills (title, description) VALUES ("Data analysis", "Skill in inspecting, cleaning, transforming, and modeling data to discover useful information and support decision-making.");
+INSERT INTO transferable_skills (title, description) VALUES ("Empathy", "Ability to understand and share the feelings of another, which aids in communication and teamwork.");
+INSERT INTO transferable_skills (title, description) VALUES ("Critical thinking", "The objective analysis and evaluation of an issue in order to form a judgment.");
+INSERT INTO transferable_skills (title, description) VALUES ("User engagement", "Designing interactions and experiences that capture attention and motivate users to interact with a product or service.");
+INSERT INTO transferable_skills (title, description) VALUES ("Curiosity", "A strong desire to learn or know something, driving exploration and continuous improvement.");
+INSERT INTO transferable_skills (title, description) VALUES ("Open-mindedness", "Willingness to consider new ideas, perspectives, or different ways of doing things, even when they conflict with prior beliefs.");
+INSERT INTO transferable_skills (title, description) VALUES ("Prioritisation", "Skillful in assessing tasks, defining importance, and ordering activities to maximize efficiency and achieve key goals.");
+INSERT INTO transferable_skills (title, description) VALUES ("Creativity", "The use of imagination or original ideas to generate new solutions, methods, or artistic works.");
+
+INSERT INTO transferable_skills (title, description) VALUES ("Presenting", "Skilled in developing and delivering engaging presentations to various audiences, simplifying complex information and driving message retention.");
+INSERT INTO transferable_skills (title, description) VALUES ("Transparency", "Committed to open and honest communication, ensuring stakeholders are fully informed about progress, challenges, and decisions.");
+INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.");
