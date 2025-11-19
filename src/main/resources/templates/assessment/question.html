@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Assessment Question</title>
+  <style>
+    /* --- CSS for Layout --- */
+    body { font-family: sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; padding-top: 50px; margin: 0; }
+    .container { width: 700px; background: white; border: 2px solid #000; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); position: relative; min-height: 500px; }
+
+    .header { background: #e6e6e6; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; }
+    .header h2 { margin: 0; font-size: 16px; font-weight: bold; }
+
+    .progress-container { border: 2px solid #000; border-radius: 15px; width: 120px; height: 24px; background: white; position: relative; overflow: hidden; }
+    .progress-fill { background: #a0c4ff; height: 100%; position: absolute; top: 0; left: 0; transition: width 0.5s ease; }
+    .progress-text { position: absolute; width: 100%; text-align: center; line-height: 24px; font-weight: bold; font-size: 12px; z-index: 2; }
+
+    .content { padding: 40px 50px; }
+    h1 { margin-top: 0; font-size: 20px; margin-bottom: 10px; }
+    .description { color: #333; margin-bottom: 30px; line-height: 1.5; }
+
+    /* Checkbox Styling */
+    .options { display: flex; flex-direction: column; gap: 15px; }
+    .option-item { display: flex; align-items: center; gap: 15px; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: #000; transform: scale(1.2); cursor: pointer; }
+    label { font-size: 16px; cursor: pointer; }
+
+    /* Navigation Footer - Ensures buttons are in the correct place */
+    .footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px 50px 40px;
+      display: flex;
+      justify-content: space-between; /* Aligns Previous left, Next right */
+    }
+    .btn { border: 2px solid #000; border-radius: 25px; padding: 10px 30px; font-weight: bold; font-size: 14px; cursor: pointer; text-decoration: none; color: black; background: white; }
+    .btn-next { background-color: #a0c4ff; border: 2px solid #000; } /* Ensure consistent styling */
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <form action="/assessment/submit" method="post">
+
+    <input type="hidden" name="questionId" th:value="${question.id}" />
+    <input type="hidden" name="outcomeId" th:value="${outcomeId}" />
+
+    <div class="header">
+      <h2 th:text="${question.title}">Building a team</h2>
+      <div class="progress-container">
+        <div class="progress-fill" th:style="'width: ' + ${progress} + '%'"></div>
+        <div class="progress-text" th:text="${progress} + '%'">10%</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1 th:text="'This is a question ' + ${question.id}">Question Title</h1>
+      <p class="description" th:text="${question.description}">
+        Users can define their team structure and roles.
+      </p>
+
+      <div class="options">
+        <div class="option-item"><input type="checkbox" id="opt1" name="answers" value="1"><label for="opt1">answer something</label></div>
+        <div class="option-item"><input type="checkbox" id="opt2" name="answers" value="2"><label for="opt2">answer something</label></div>
+        <div class="option-item"><input type="checkbox" id="opt3" name="answers" value="3"><label for="opt3">answer something</label></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a th:if="${question.id > 1}"
+         th:href="@{'/assessment/question/' + (${question.id} - 1) + '?outcomeId=' + ${outcomeId}}"
+         class="btn btn-prev">
+        Previous
+      </a>
+
+      <button type="submit" class="btn btn-next">Next</button>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>
