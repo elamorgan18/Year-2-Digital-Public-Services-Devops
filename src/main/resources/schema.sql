@@ -1,12 +1,17 @@
+
 USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS assessment_item_transferable_skills;
+DROP TABLE IF EXISTS transferable_skills;
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
 DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
-DROP TABLE IF EXISTS users;
 SET FOREIGN_KEY_CHECKS = 1;
+
+
 
 
 
@@ -60,4 +65,21 @@ CREATE TABLE users (
                        updated_at TIMESTAMP NOT NULL,
                        PRIMARY KEY (id)
 );
+
+
+CREATE TABLE transferable_skills (
+                                     id BIGINT NOT NULL AUTO_INCREMENT,
+                                     title VARCHAR(255) NOT NULL UNIQUE,
+                                     description VARCHAR(255) NOT NULL,
+                                     PRIMARY KEY (id)
+);
+
+CREATE TABLE assessment_item_transferable_skills (
+                                                     assessment_item_id BIGINT NOT NULL,
+                                                     transferable_skills_id BIGINT NOT NULL,
+                                                     PRIMARY KEY (assessment_item_id, transferable_skills_id),
+                                                     FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
+                                                     FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
+);
+
 
