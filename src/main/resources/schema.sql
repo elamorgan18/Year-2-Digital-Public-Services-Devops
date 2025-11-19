@@ -2,6 +2,7 @@
 USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS assessment_item_transferable_skills;
 DROP TABLE IF EXISTS transferable_skills;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS assessment_item_digital_service_standard;
