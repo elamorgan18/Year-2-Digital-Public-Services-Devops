@@ -1,0 +1,85 @@
+
+USE digital_skills_wales;
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS assessment_item_transferable_skills;
+DROP TABLE IF EXISTS transferable_skills;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS assessment_item_digital_service_standard;
+DROP TABLE IF EXISTS assessment_item;
+DROP TABLE IF EXISTS digital_service_standard;
+DROP TABLE IF EXISTS outcome;
+SET FOREIGN_KEY_CHECKS = 1;
+
+
+
+
+
+CREATE TABLE outcome (
+                         id BIGINT NOT NULL AUTO_INCREMENT,
+                         title VARCHAR(255) NOT NULL UNIQUE,
+                         description VARCHAR(255) NOT NULL,
+                         PRIMARY KEY (id)
+);
+
+CREATE TABLE assessment_item (
+                                 id BIGINT NOT NULL AUTO_INCREMENT,
+                                 title VARCHAR(255) NOT NULL UNIQUE,
+                                 capability VARCHAR(255) NOT NULL, -- an assessment_item only has one capability so store it here. These are different for each assessment_item so store it here directly.
+                                 description TEXT NOT NULL,
+                                 outcome_id BIGINT NOT NULL, -- an assessment_item only has one outcome so store it here. These can be the same for many assessment_items so store an id here to avoid duplication.
+                                 PRIMARY KEY (id),
+                                 FOREIGN KEY (outcome_id) REFERENCES outcome (id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE digital_service_standard (
+                                          id BIGINT NOT NULL AUTO_INCREMENT,
+                                          title VARCHAR(255) NOT NULL UNIQUE,
+                                          description VARCHAR(255) NOT NULL,
+                                          PRIMARY KEY (id)
+);
+
+-- An assessment_item can have more than one digital_service_standard so this table links assessment_item to their digital_service_standards.
+CREATE TABLE assessment_item_digital_service_standard (
+                                                          assessment_item_id BIGINT NOT NULL,
+                                                          digital_service_standard_id BIGINT NOT NULL,
+                                                          PRIMARY KEY (assessment_item_id, digital_service_standard_id),
+                                                          FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
+                                                          FOREIGN KEY (digital_service_standard_id) REFERENCES digital_service_standard (id) ON DELETE CASCADE
+);
+
+-- In the Java code you will have:
+-- AssessmentItemController --> AssessmentItemService --> AssessmentItemRepo --> gets all of the entries in the assessment_item table.
+
+-- Create the users table
+CREATE TABLE users (
+                       id BIGINT NOT NULL AUTO_INCREMENT,
+                       username VARCHAR(255) NOT NULL UNIQUE,
+                       email VARCHAR(255) NOT NULL UNIQUE,
+                       password_hash VARCHAR(255) NOT NULL,
+                       role VARCHAR(50) NOT NULL,
+                       first_name VARCHAR(255),
+                       last_name VARCHAR(255),
+                       created_at TIMESTAMP NOT NULL,
+                       updated_at TIMESTAMP NOT NULL,
+                       PRIMARY KEY (id)
+);
+
+
+CREATE TABLE transferable_skills (
+                                     id BIGINT NOT NULL AUTO_INCREMENT,
+                                     title VARCHAR(255) NOT NULL UNIQUE,
+                                     description VARCHAR(255) NOT NULL,
+                                     PRIMARY KEY (id)
+);
+
+CREATE TABLE assessment_item_transferable_skills (
+                                                     assessment_item_id BIGINT NOT NULL,
+                                                     transferable_skills_id BIGINT NOT NULL,
+                                                     PRIMARY KEY (assessment_item_id, transferable_skills_id),
+                                                     FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
+                                                     FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
+);
+
+
