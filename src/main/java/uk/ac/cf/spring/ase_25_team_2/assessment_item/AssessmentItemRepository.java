@@ -8,9 +8,9 @@ import java.util.Optional;
 @Repository
 public interface AssessmentItemRepository extends JpaRepository<AssessmentItem, Long> {
 
-    // Find the very first question item associated with an assessment topic (Outcome)
+    // Finds the very first question item (used for safety/ID check)
     Optional<AssessmentItem> findFirstByOutcomeIdOrderByIdAsc(Long outcomeId);
 
-    // Fetch all items for a specific outcome, ordered by ID (ensures sequential flow)
+    // CRITICAL: Fetch ALL questions for a specific outcome, maintaining their sequence
     List<AssessmentItem> findByOutcomeIdOrderByIdAsc(Long outcomeId);
 }

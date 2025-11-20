@@ -32,11 +32,12 @@
       width: 100%;
       box-sizing: border-box;
       padding: 20px 50px 40px;
+      justify-content: space-between; /* Spreads Exit, and the Prev/Next group */
       display: flex;
-      justify-content: space-between; /* Aligns Previous left, Next right */
     }
     .btn { border: 2px solid #000; border-radius: 25px; padding: 10px 30px; font-weight: bold; font-size: 14px; cursor: pointer; text-decoration: none; color: black; background: white; }
-    .btn-next { background-color: #a0c4ff; border: 2px solid #000; } /* Ensure consistent styling */
+    .btn-next { background-color: #a0c4ff; border: 2px solid #000; }
+    .btn-exit { background-color: #f0f0f0; } /* Light background for exit */
   </style>
 </head>
 <body>
@@ -46,9 +47,10 @@
 
     <input type="hidden" name="questionId" th:value="${question.id}" />
     <input type="hidden" name="outcomeId" th:value="${outcomeId}" />
+    <input type="hidden" name="currentIndex" th:value="${currentIndex}" />
 
     <div class="header">
-      <h2 th:text="${question.title}">Building a team</h2>
+      <h2 th:text="${question.title}">Assessment Title</h2>
       <div class="progress-container">
         <div class="progress-fill" th:style="'width: ' + ${progress} + '%'"></div>
         <div class="progress-text" th:text="${progress} + '%'">10%</div>
@@ -56,7 +58,7 @@
     </div>
 
     <div class="content">
-      <h1 th:text="'This is a question ' + ${question.id}">Question Title</h1>
+      <h1 th:text="'This is a question ' + (${currentIndex} + 1)">Question Title</h1>
       <p class="description" th:text="${question.description}">
         Users can define their team structure and roles.
       </p>
@@ -69,13 +71,22 @@
     </div>
 
     <div class="footer">
-      <a th:if="${question.id > 1}"
-         th:href="@{'/assessment/question/' + (${question.id} - 1) + '?outcomeId=' + ${outcomeId}}"
-         class="btn btn-prev">
-        Previous
+
+      <a th:href="@{/assessment/dashboard}" class="btn btn-exit">
+        Exit Assessment
       </a>
 
-      <button type="submit" class="btn btn-next">Next</button>
+      <div style="display: flex; gap: 15px;">
+
+        <a th:if="${currentIndex > 0}"
+           th:href="@{'/assessment/question/' + (${currentIndex} - 1) + '?outcomeId=' + ${outcomeId}}"
+           class="btn btn-prev">
+          Previous
+        </a>
+
+        <button type="submit" class="btn btn-next">Next</button>
+      </div>
+
     </div>
   </form>
 </div>

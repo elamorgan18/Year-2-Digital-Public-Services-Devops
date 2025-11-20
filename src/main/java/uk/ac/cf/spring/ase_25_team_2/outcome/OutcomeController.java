@@ -27,19 +27,20 @@ public class OutcomeController {
 
         List<Outcome> outcomes = outcomeRepository.findAll();
 
-        // Map Outcome entities to DTOs, fetching the actual starting item ID for the link
+        // This uses the repository lookup to find the GLOBAL ID of the first question for the link
         List<AssessmentDashboardItemDTO> assessments = outcomes.stream()
                 .map(outcome -> {
                     // Find the first question item ID for this assessment topic (Outcome)
                     Optional<AssessmentItem> firstItem = itemRepository.findFirstByOutcomeIdOrderByIdAsc(outcome.getId());
-                    // The flow now starts at the first item's ID, and passes the Outcome ID
-                    // If no item exists, setting it to 0L will cause the showQuestion method to redirect.
+
+                    // Use the global primary key ID for the start link
+                    // Defaults to 0L if no item is found (which the controller handles by redirecting to dashboard)
                     Long startId = firstItem.map(AssessmentItem::getId).orElse(0L);
 
                     return new AssessmentDashboardItemDTO(
                             outcome.getTitle(),
                             startId,
-                            outcome.getId() // PASS THE OUTCOME ID FOR LINKING
+                            outcome.getId() // PASS THE OUTCOME ID FOR FILTERING
                     );
                 })
                 .collect(Collectors.toList());
@@ -47,5 +48,4 @@ public class OutcomeController {
         model.addAttribute("assessments", assessments);
         return "assessment/dashboard";
     }
-    // ... (Other methods omitted)
 }

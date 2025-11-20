@@ -1,6 +1,7 @@
 package uk.ac.cf.spring.ase_25_team_2.assessment_item;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import uk.ac.cf.spring.ase_25_team_2.outcome.Outcome;
 import java.util.Set;
 
@@ -8,16 +9,22 @@ import java.util.Set;
 @Table(name = "assessment_item")
 public class AssessmentItem {
 
+    // Getters and Setters (omitted for brevity, assume they are correct)
+    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
     private String title;
     private String capability;
 
-    @Column(columnDefinition = "TEXT")
+    @Getter
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
 
+    // REVERTED FIX: Using default Lazy Fetching to avoid potential conflicts
+    @Getter
     @ManyToOne
     @JoinColumn(name = "outcome_id", nullable = false)
     private Outcome outcome;
@@ -31,11 +38,4 @@ public class AssessmentItem {
     private Set<DigitalServiceStandard> standards;
 
     public AssessmentItem() {}
-
-    // Getters and Setters (omitted for brevity)
-    public Long getId() { return id; }
-    public String getTitle() { return title; }
-    public String getDescription() { return description; }
-    public String getCapability() { return capability; }
-    public Outcome getOutcome() { return outcome; }
 }

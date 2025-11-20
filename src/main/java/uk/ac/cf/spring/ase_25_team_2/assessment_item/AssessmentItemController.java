@@ -7,60 +7,65 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.Optional;
+import java.util.List;
 
 @Controller
 public class AssessmentItemController {
 
-    private final AssessmentItemService service;
-    private final AssessmentItemRepository repository; // Need direct repository access
+    // We only need the Repository, as the service methods can be replaced by direct repo calls for simplicity
+    private final AssessmentItemRepository repository;
 
-    public AssessmentItemController(AssessmentItemService service, AssessmentItemRepository repository) {
-        this.service = service;
+    public AssessmentItemController(AssessmentItemRepository repository) {
         this.repository = repository;
     }
 
-    // FRAME 2/3: Display Question (GET)
-    @GetMapping("/assessment/question/{id}")
-    public String showQuestion(@PathVariable Long id, @RequestParam Long outcomeId, Model model) {
-        Optional<AssessmentItem> itemOptional = service.getQuestionById(id);
+    // FRAME 2/3: Display Question - USES INDEX (0, 1, 2...)
+    @GetMapping("/assessment/question/{index}")
+    public String showQuestion(
+            @PathVariable int index, // This is the position in the list (0-based)
+            @RequestParam Long outcomeId, // The ID of the selected assessment topic
+            Model model) {
 
-        if (itemOptional.isEmpty()) {
-            return "redirect:/assessment/dashboard";
+        // 1. Fetch ALL relevant questions for the selected assessment topic
+        List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
+
+        // 2. Validate index (Check boundaries: ensures flow is scoped to the topic list)
+        if (questions.isEmpty() || index < 0 || index >= questions.size()) {
+            return "redirect:/assessment/dashboard"; // STOP: Assessment complete or invalid link
         }
 
-        long totalQuestions = service.getTotalQuestionsCount();
-        int progress = (totalQuestions > 0) ? (int) (((double) id / totalQuestions) * 100) : 0;
+        AssessmentItem currentQuestion = questions.get(index);
+        long totalQuestions = questions.size(); // Total questions for this specific topic
 
-        model.addAttribute("question", itemOptional.get());
+        // Progress is based on position: (index + 1) / total
+        int progress = (int) (((double) (index + 1) / totalQuestions) * 100);
+
+        model.addAttribute("question", currentQuestion);
         model.addAttribute("progress", progress);
+        model.addAttribute("currentIndex", index); // Pass the index back for navigation
         model.addAttribute("outcomeId", outcomeId);
-        model.addAttribute("totalQuestions", totalQuestions); // Useful for progress calculation
+        model.addAttribute("totalQuestions", totalQuestions);
 
         return "assessment/question";
     }
 
-    // Handle Form Submission (Next Button Logic)
+    // Handle Form Submission (Next Button Logic and Stop Condition)
     @PostMapping("/assessment/submit")
-    public String submitAnswer(@RequestParam Long questionId, @RequestParam Long outcomeId) {
+    public String submitAnswer(
+            @RequestParam int currentIndex, // Receive the current index
+            @RequestParam Long outcomeId) {
 
-        long nextId = questionId + 1;
+        // 1. Fetch all questions for the current outcome
+        List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
+        int nextIndex = currentIndex + 1;
 
-        // 1. Find the next potential question item
-        Optional<AssessmentItem> nextItemOptional = service.getQuestionById(nextId);
-
-        if (nextItemOptional.isPresent()) {
-            AssessmentItem nextItem = nextItemOptional.get();
-
-            // 2. CRITICAL FIX: Check if the next item belongs to the current assessment topic
-            // This ensures the flow stops at the end of the selected assessment.
-            if (nextItem.getOutcome().getId().equals(outcomeId)) {
-                // Yes, continue the flow within the current assessment
-                return "redirect:/assessment/question/" + nextItem.getId() + "?outcomeId=" + outcomeId;
-            }
+        // 2. STOP CONDITION: Check if the next index is out of bounds for THIS TOPIC'S LIST
+        if (nextIndex >= questions.size()) {
+            // STOP: Assessment complete for this specific outcome
+            return "redirect:/assessment/dashboard";
         }
 
-        // 3. If next item is non-existent OR belongs to a different outcome, assessment is complete.
-        return "redirect:/assessment/dashboard";
+        // 3. Continue: Redirect to the next index, passing the outcomeId
+        return "redirect:/assessment/question/" + nextIndex + "?outcomeId=" + outcomeId;
     }
 }
