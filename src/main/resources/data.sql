@@ -159,26 +159,15 @@ INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferabl
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (6, 1);
 
 
--- Inserts dummy user data into the users table
--- This can be deleted if not necessary/when not needed if useful in the meantime
-INSERT INTO users (
-    username,
-    email,
-    password_hash,
-    role,
-    first_name,
-    last_name,
-    telephone,
-    created_at,
-    updated_at
-) VALUES (
-             'user1',
-             'user1@example.com',
-             'comsc',
-             'user',
-             'John',
-             'Doe',
-             '07456342678',
-             NOW(),
-             NOW()
-         );
+INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
+INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
+
+INSERT INTO users (id, username, password, email, fullName, telephone) VALUES
+                                            (1, 'robbie11', 'password123', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
+                                            (2, 'adminuser', 'adminpass456', 'admin@example.com', 'Admin User', '+442912345678');
+
+-- Rob Bryan is a normal user
+INSERT INTO users_roles (user_id, role_id) VALUES (1, 1);
+
+-- Admin User has admin role
+INSERT INTO users_roles (user_id, role_id) VALUES (2, 2);
