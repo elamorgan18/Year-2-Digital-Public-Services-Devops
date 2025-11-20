@@ -22,13 +22,6 @@ INSERT INTO digital_service_standard (title, description) VALUES ("Use scalable 
 INSERT INTO digital_service_standard (title, description) VALUES ("Consider ethics privacy and security throughout", "description of this");
 INSERT INTO digital_service_standard (title, description) VALUES ("Use data to make desicions", "description of this");
 
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can share improvments to the service", "Share imporvements", "Users can ....", 2);
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can establish clear roles and responsibilities", "Establish clear roles adn responsibilities", "Users can ....",1 );
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can understand security risks and mitigate them", "Understand security risks", "Users can ....", 5 );
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can test content with users and peers", "Test your content", "Users can .... ", 3 );
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can communicatate progress and decisions with evidence", "Communicate progress and decisions", "Users can ...", 4);
--- INSERT INTO assessment_item (title, capability, description, outcome_id) VALUES ("I can ensure technology meets relevant standards", "Ensure technology meets relevant Standards", "Users can ....", 5);
-
 -- A. Building a Team (outcome_id = 1)
 INSERT INTO assessment_item (id, title, capability, description, outcome_id) VALUES
 (1, 'I can establish clear roles and responsibilities', 'Establish clear roles and responsibilities', 'Users can define their team structure and roles.', 1),
