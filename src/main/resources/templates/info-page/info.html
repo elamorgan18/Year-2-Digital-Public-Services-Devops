@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,32 +18,32 @@
         <div class="card-body">
 
             <h5 class="card-title mb-3">User Details</h5>
-            
+
             <div id="info-display-section">
-                <p><strong>Name:</strong> <span id="user-name">Placeholder Name</span></p>
-                <p><strong>Email:</strong> <span id="user-email">placeholder@email.com</span></p>
-                <p><strong>Phone Number:</strong> <span id="user-phone">123-456-7890</span></p>
+                <p><strong>Name:</strong> <span id="user-name" th:text="${name}">Placeholder Name</span></p>
+                <p><strong>Email:</strong> <span id="user-email" th:text="${email}">placeholder@email.com</span></p>
+                <p><strong>Phone Number:</strong> <span id="user-phone" th:text="${phone}">123-456-7890</span></p>
 
                 <button class="btn btn-secondary mt-3" id="edit-info-btn">Edit</button>
             </div>
 
-            <form class="mt-4 d-none" id="edit-info-form">
+            <form class="mt-4 d-none" id="edit-info-form" th:action="@{/info-page/submit}" method="post">
                 <div class="mb-3">
                     <label for="edit-name" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="edit-name" placeholder="Enter your name">
+                    <input type="text" class="form-control" id="edit-name" name="name" placeholder="Enter your name" th:value="${name}">
                 </div>
 
                 <div class="mb-3">
                     <label for="edit-email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="edit-email" placeholder="Enter your email">
+                    <input type="email" class="form-control" id="edit-email" name="email" placeholder="Enter your email" th:value="${email}">
                 </div>
 
                 <div class="mb-3">
                     <label for="edit-phone" class="form-label">Phone Number</label>
-                    <input type="text" class="form-control" id="edit-phone" placeholder="Enter your phone number">
+                    <input type="text" class="form-control" id="edit-phone" name="phone" placeholder="Enter your phone number" th:value="${phone}">
                 </div>
 
-                <button type="button" class="btn btn-primary" id="save-btn">Save</button>
+                <button type="submit" class="btn btn-primary" id="save-btn">Save</button>
                 <button type="button" class="btn btn-outline-secondary ms-2" id="cancel-edit-btn">Cancel</button>
             </form>
 
@@ -59,7 +59,6 @@
     const displaySection = document.getElementById("info-display-section");
     const editForm = document.getElementById("edit-info-form");
     const cancelBtn = document.getElementById("cancel-edit-btn");
-    const saveBtn = document.getElementById("save-btn");
 
     editBtn.addEventListener("click", () => {
         document.getElementById("edit-name").value = document.getElementById("user-name").textContent;
@@ -71,17 +70,6 @@
     });
 
     cancelBtn.addEventListener("click", () => {
-        editForm.classList.add("d-none");
-        displaySection.classList.remove("d-none");
-    });
-
-    saveBtn.addEventListener("click", () => {
-        document.getElementById("user-name").textContent = document.getElementById("edit-name").value || "Placeholder Name";
-        document.getElementById("user-email").textContent = document.getElementById("edit-email").value || "placeholder@email.com";
-        document.getElementById("user-phone").textContent = document.getElementById("edit-phone").value || "123-456-7890";
-
-        alert("Info saved (demo only)");
-
         editForm.classList.add("d-none");
         displaySection.classList.remove("d-none");
     });
