@@ -133,6 +133,7 @@ INSERT INTO users (
     role,
     first_name,
     last_name,
+    telephone,
     created_at,
     updated_at
 ) VALUES (
@@ -142,6 +143,7 @@ INSERT INTO users (
              'user',
              'John',
              'Doe',
+             '07456342678',
              NOW(),
              NOW()
          );
