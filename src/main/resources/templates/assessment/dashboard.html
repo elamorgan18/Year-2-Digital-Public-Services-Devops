@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; padding-top: 50px; margin: 0; }
+        .container { width: 700px; background: white; border: 2px solid #000; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); padding: 20px; }
+
+        /* NEW: Header container to align title left and button right */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px; /* Space below the header block */
+        }
+
+        .dashboard-header h2 {
+            margin: 0; /* Remove default margin for clean alignment */
+        }
+
+        /* Controls (Search and Filter) */
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .controls input { padding: 10px; border: 1px solid #ccc; flex-grow: 1; font-size: 14px; }
+        .btn-filter { padding: 10px 20px; border: 2px solid #000; background: #e0e0e0; font-weight: bold; cursor: pointer; }
+
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; border: 2px solid #000; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; font-size: 15px; }
+        th { background-color: #e6e6e6; border-bottom: 2px solid #000; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .status-cell { width: 150px; }
+        .start-link { color: #000; text-decoration: none; cursor: pointer; font-weight: bold; }
+
+        /* Exit Button Styling */
+        .btn-exit-dashboard {
+            background-color: #f0f0f0;
+            border: 2px solid #000;
+            border-radius: 25px;
+            padding: 5px 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .btn-exit-dashboard:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="dashboard-header">
+        <h2>Assessment Dashboard</h2>
+
+        <a th:href="@{/homepage}" class="btn-exit-dashboard">
+            Exit to Home
+        </a>
+    </div>
+
+    <div class="controls">
+        <input type="text" placeholder="Search" aria-label="Search Assessment">
+        <button class="btn-filter">Filter</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Assessment</th>
+            <th class="status-cell">Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="assessment : ${assessments}">
+            <td>
+                <a th:href="@{'/assessment/question/0?outcomeId=' + ${assessment.outcomeId}}" class="start-link">
+                    <span th:text="${assessment.title}">Assessment Title</span>
+                </a>
+            </td>
+            <td class="status-cell">
+                <span th:text="'No Started'">No Started</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
