@@ -162,9 +162,11 @@ INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferabl
 INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
 INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
 
+-- robbie password - user
+-- admin password - admin
 INSERT INTO users (id, username, password, email, fullName, telephone) VALUES
-                                            (1, 'robbie11', 'password123', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
-                                            (2, 'adminuser', 'adminpass456', 'admin@example.com', 'Admin User', '+442912345678');
+                                            (1, 'robbie11', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
+                                            (2, 'adminuser', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'admin@example.com', 'Admin User', '+442912345678');
 
 -- Rob Bryan is a normal user
 INSERT INTO users_roles (user_id, role_id) VALUES (1, 1);
