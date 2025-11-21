@@ -9,38 +9,57 @@
 
 <body class="bg-light">
 
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold fs-5" href="/homepage" title="Go back to homepage">Home Page</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link btn btn-light text-primary ms-2" href="/homepage" role="button">Home</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
 <div class="container my-5">
 
     <h1 class="text-center mb-3">Your Information</h1>
-    <p class="text-center text-muted mb-4">This page displays your personal details.</p>
+    <p class="text-center text-muted mb-4">Here you can view and update your personal details.</p>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
 
-            <h5 class="card-title mb-3">User Details</h5>
+            <h5 class="card-title mb-4">Profile Details</h5>
 
             <div id="info-display-section">
                 <p><strong>Name:</strong> <span id="user-name" th:text="${name}">Placeholder Name</span></p>
                 <p><strong>Email:</strong> <span id="user-email" th:text="${email}">placeholder@email.com</span></p>
                 <p><strong>Phone Number:</strong> <span id="user-phone" th:text="${phone}">123-456-7890</span></p>
 
-                <button class="btn btn-secondary mt-3" id="edit-info-btn">Edit</button>
+                <button class="btn btn-outline-primary mt-3" id="edit-info-btn">Edit</button>
             </div>
 
-            <form class="mt-4 d-none" id="edit-info-form" th:action="@{/info-page/submit}" method="post">
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <form class="mt-4 d-none" id="edit-info-form" th:action="@{/personal-details/submit}" method="post" novalidate>
                 <div class="mb-3">
                     <label for="edit-name" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="edit-name" name="name" placeholder="Enter your name" th:value="${name}">
+                    <input type="text" class="form-control" id="edit-name" name="name" placeholder="Enter your name" th:attr="placeholder=${name == '' ? 'Enter your name' : 'Update name'}" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="edit-email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="edit-email" name="email" placeholder="Enter your email" th:value="${email}">
+                    <input type="email" class="form-control" id="edit-email" name="email" placeholder="Enter your email" th:attr="placeholder=${email == '' ? 'Enter your email' : email}" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="edit-phone" class="form-label">Phone Number</label>
-                    <input type="text" class="form-control" id="edit-phone" name="phone" placeholder="Enter your phone number" th:value="${phone}">
+                    <input type="tel" class="form-control" id="edit-phone" name="phone" placeholder="Enter your phone number" th:attr="placeholder=${phone == '' ? 'Enter your phone number' : phone}" required pattern="^(?:\\+44|0)\\d{10}$">
+                    <div class="form-text">Enter UK phone starting with 0 or +44 (11 digits after 0 or 12 with +44).</div>
                 </div>
 
                 <button type="submit" class="btn btn-primary" id="save-btn">Save</button>
@@ -59,14 +78,73 @@
     const displaySection = document.getElementById("info-display-section");
     const editForm = document.getElementById("edit-info-form");
     const cancelBtn = document.getElementById("cancel-edit-btn");
+    const saveBtn = document.getElementById("save-btn");
+
+    function isEmailValid(value) {
+        return value && value.includes('@');
+    }
+
+    function normalizePhone(value) {
+        return value ? value.replace(/[\s\-()]+/g, '') : '';
+    }
+
+    function validateInputs() {
+        const name = document.getElementById('edit-name').value.trim();
+        const email = document.getElementById('edit-email').value.trim();
+        const phoneRaw = document.getElementById('edit-phone').value.trim();
+        const phone = normalizePhone(phoneRaw);
+
+        if (!name) return { valid: false, reason: 'Name cannot be empty' };
+        if (!email || !isEmailValid(email)) return { valid: false, reason: 'Please enter a valid email address' };
+        if (!phone) return { valid: false, reason: 'Phone number cannot be empty' };
+        if (!(phone.startsWith('+44') && phone.length === 12 || phone.startsWith('0') && phone.length === 11)) return { valid: false, reason: 'Enter a valid UK phone number starting with 0 or +44' };
+        return { valid: true };
+    }
+
+    function updateSaveButtonState() {
+        const result = validateInputs();
+        saveBtn.disabled = !result.valid;
+        const existing = document.getElementById('client-error');
+        if (existing && result.valid) existing.remove();
+    }
+
+    editForm.addEventListener('submit', function (e) {
+        const result = validateInputs();
+        if (!result.valid) {
+            e.preventDefault();
+            showClientError(result.reason);
+        }
+    });
+
+    function showClientError(msg) {
+        let existing = document.getElementById('client-error');
+        if (!existing) {
+            existing = document.createElement('div');
+            existing.id = 'client-error';
+            existing.className = 'alert alert-danger mt-3';
+            editForm.parentNode.insertBefore(existing, editForm);
+        }
+        existing.textContent = msg;
+    }
 
     editBtn.addEventListener("click", () => {
-        document.getElementById("edit-name").value = document.getElementById("user-name").textContent;
-        document.getElementById("edit-email").value = document.getElementById("user-email").textContent;
-        document.getElementById("edit-phone").value = document.getElementById("user-phone").textContent;
+        const userName = document.getElementById("user-name").textContent.trim();
+        const userEmail = document.getElementById("user-email").textContent.trim();
+        const userPhone = document.getElementById("user-phone").textContent.trim();
+
+        document.getElementById("edit-name").value = userName === 'Placeholder Name' ? '' : userName;
+        document.getElementById("edit-email").value = userEmail === 'placeholder@email.com' ? '' : userEmail;
+        document.getElementById("edit-phone").value = userPhone === '123-456-7890' ? '' : userPhone;
 
         displaySection.classList.add("d-none");
         editForm.classList.remove("d-none");
+
+        updateSaveButtonState();
+    });
+
+    ['edit-name', 'edit-email', 'edit-phone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateSaveButtonState);
     });
 
     cancelBtn.addEventListener("click", () => {

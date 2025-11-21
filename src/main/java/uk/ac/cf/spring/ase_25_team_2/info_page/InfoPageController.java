@@ -15,7 +15,7 @@ public class InfoPageController {
         this.service = service;
     }
 
-    @GetMapping("/info-page")
+    @GetMapping("/personal-details")
     public String showInfoPage(Model model) {
         InfoPage latest = service.getLatest();
         if (latest != null) {
@@ -23,23 +23,31 @@ public class InfoPageController {
             model.addAttribute("email", latest.getEmail());
             model.addAttribute("phone", latest.getPhoneNumber());
         } else {
-            model.addAttribute("name", "Placeholder Name");
-            model.addAttribute("email", "placeholder@email.com");
-            model.addAttribute("phone", "123-456-7890");
+            model.addAttribute("name", "");
+            model.addAttribute("email", "");
+            model.addAttribute("phone", "");
         }
         return "info-page/info";
     }
 
-    @PostMapping("/info-page/submit")
+    @PostMapping("/personal-details/submit")
     public String submitInfoPage(@RequestParam String name,
                                  @RequestParam String email,
                                  @RequestParam(required = false) String phone,
                                  Model model) {
-        InfoPage info = new InfoPage(name, email, phone);
+        String trimmedName = name == null ? "" : name.trim();
+        String trimmedEmail = email == null ? "" : email.trim();
+        String trimmedPhone = phone == null ? "" : phone.trim();
+
+        InfoPage info = new InfoPage(trimmedName, trimmedEmail, trimmedPhone);
         boolean saved = service.save(info);
         if (!saved) {
-            model.addAttribute("error", "Please provide name and email");
+            model.addAttribute("error", "Please provide valid Name, Email and UK phone number");
+            model.addAttribute("name", trimmedName);
+            model.addAttribute("email", trimmedEmail);
+            model.addAttribute("phone", trimmedPhone);
+            return "info-page/info";
         }
-        return "redirect:/info-page";
+        return "redirect:/personal-details";
     }
 }

@@ -19,9 +19,9 @@ public class InfoPageRepository {
             rs.getString("phone_number")
     );
 
-    public int save(InfoPage info) {
+    public void save(InfoPage info) {
         String sql = "INSERT INTO info_page_submission (name, email, phone_number) VALUES (?, ?, ?)";
-        return jdbcTemplate.update(sql, info.getName(), info.getEmail(), info.getPhoneNumber());
+        jdbcTemplate.update(sql, info.getName(), info.getEmail(), info.getPhoneNumber());
     }
 
     public InfoPage findLatest() {
