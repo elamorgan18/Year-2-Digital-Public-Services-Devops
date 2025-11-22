@@ -114,6 +114,7 @@ CREATE TABLE teams (
                        id BIGINT NOT NULL AUTO_INCREMENT,
                        title VARCHAR(100) NOT NULL UNIQUE,
                        description TEXT,
+                       date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
                        PRIMARY KEY (id)
 );
 

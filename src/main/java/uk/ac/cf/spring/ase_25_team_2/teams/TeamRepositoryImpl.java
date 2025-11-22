@@ -24,6 +24,7 @@ public class TeamRepositoryImpl implements TeamRepository {
             team.setId(rs.getLong("id"));
             team.setTitle(rs.getString("title"));
             team.setDescription(rs.getString("description"));
+            team.setCreatedAt(rs.getTimestamp("date_created").toLocalDateTime());
             return team;
         };
     }
