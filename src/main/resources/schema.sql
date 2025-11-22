@@ -2,6 +2,7 @@
 USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS teams;
 DROP TABLE IF EXISTS assessment_item_transferable_skills;
 DROP TABLE IF EXISTS transferable_skills;
 DROP VIEW IF EXISTS user_authorities;
@@ -107,5 +108,14 @@ CREATE TABLE assessment_item_transferable_skills (
                                                      FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE,
                                                      FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
 );
+
+
+CREATE TABLE teams (
+                       id BIGINT NOT NULL AUTO_INCREMENT,
+                       title VARCHAR(100) NOT NULL UNIQUE,
+                       description TEXT,
+                       PRIMARY KEY (id)
+);
+
 
 

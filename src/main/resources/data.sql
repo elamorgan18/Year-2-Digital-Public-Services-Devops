@@ -173,3 +173,8 @@ INSERT INTO users_roles (user_id, role_id) VALUES (1, 1);
 
 -- Admin User has admin role
 INSERT INTO users_roles (user_id, role_id) VALUES (2, 2);
+
+INSERT INTO teams (title, description)
+VALUES ('Development', 'Handles software development'),
+       ('Marketing', 'Manages marketing and outreach'),
+       ('Sales', 'Manages the sales');
