@@ -34,18 +34,22 @@
 
                     <h2 class="text-cdps-slate mb-4 fw-bold">Login</h2>
 
+                    <div th:if="${param.error}" id="login-invalid-error" class="alert alert-danger text-danger p-2 mb-3" role="alert">
+                        Invalid username or password. Please try again.
+                    </div>
+
                     <form th:action="@{/login}" method="post">
 
                         <div class="mb-3">
-                            <label for="username" class="form-label">Email address</label>
+                            <label for="username" class="form-label">Username</label>
                             <input id="username" name="username" type="text" class="form-control"
-                                   placeholder="name@student.cardiff.ac.uk" autocomplete="username">
+                                   placeholder="Enter your username" autocomplete="username">
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
                             <input id="password" name="password" type="password" class="form-control"
-                                   placeholder="Enter your password" autocomplete="current-password">
+                                   placeholder="Enter your password" autocomplete="password">
                         </div>
 
                         <div class="text-start mb-2">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8" />
     <title>Digital Skills Capability Tool - Home</title>
@@ -22,14 +22,21 @@
 <header class="d-flex justify-content-between align-items-center px-4 py-3">
     <h1 class="app-title mb-0">Digital Skills Capability Tool</h1>
 
-    <button type="button" class="btn btn-outline-danger logout-btn">
-        Log out
-    </button>
+    <span sec:authorize="isAuthenticated()">
+        <span>
+            <a class="btn btn-outline-danger logout-btn" th:href="@{/logout}">Log out </a>
+        </span>
+    </span>
+
 </header>
 
 <main class="container homepage-main">
     <!-- Welcome -->
-    <h2 class="text-center welcome-heading mb-4">WELCOME</h2>
+    <span sec:authorize="isAuthenticated()">
+        <span class="text-center welcome-heading mb-4">
+            Welcome, <span sec:authentication="name"></span>
+        </span>
+    </span>
 
     <div class="row g-4">
         <div class="col-lg-6">

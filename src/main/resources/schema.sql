@@ -4,6 +4,7 @@ USE digital_skills_wales;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS assessment_item_transferable_skills;
 DROP TABLE IF EXISTS transferable_skills;
+DROP VIEW IF EXISTS user_authorities;
 DROP TABLE IF EXISTS users_roles;
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS users;
@@ -79,7 +80,16 @@ CREATE TABLE users_roles (
                              FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
 );
 
-
+CREATE VIEW IF NOT EXISTS user_authorities AS
+SELECT
+    u.username AS username,
+    r.name AS authority
+FROM
+    users u
+        INNER JOIN
+    users_roles ur ON u.id = ur.user_id
+        INNER JOIN
+    roles r ON ur.role_id = r.id;
 
 
 

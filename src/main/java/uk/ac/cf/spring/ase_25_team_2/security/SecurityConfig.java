@@ -1,0 +1,112 @@
+package uk.ac.cf.spring.ase_25_team_2.security;
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.jdbc.JdbcDaoImpl;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.logout.LogoutHandler;
+
+import javax.sql.DataSource;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final DataSource dataSource;
+
+    public SecurityConfig(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    private static final String[] ENDPOINTS_WHITELIST = {
+            "/images/**",
+            "/scripts/**",
+            "/styles/**",
+            "/login/**"
+
+
+    };
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
+                        .requestMatchers("/homepage",  "/transferable-skills", "/assessment/dashboard")
+                        .hasAuthority("ROLE_USER")
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .successHandler(authenticationSuccessHandler())
+                        .failureHandler(authenticationFailureHandler())
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .addLogoutHandler(logoutHandler()) // logout handler
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll()
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler((request, response, accessDeniedException) -> response.sendRedirect("/access-denied")) // 403 handler
+                )
+                .csrf(AbstractHttpConfigurer::disable);
+
+
+        ;
+        return http.build();
+    }
+
+    private LogoutHandler logoutHandler() {
+        return new CustomLogoutHandler();
+    }
+
+    private AuthenticationSuccessHandler authenticationSuccessHandler() {
+        return new CustomAuthenticationSuccessHandler();
+    }
+
+    private AuthenticationFailureHandler authenticationFailureHandler() {
+        return new CustomAuthenticationFailureHandler();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        // Initialise JdbcDaoImpl and give it access to the DataSource.
+        JdbcDaoImpl userDetailsDao = new JdbcDaoImpl();
+        userDetailsDao.setDataSource(dataSource);
+
+
+        userDetailsDao.setUsersByUsernameQuery(
+                "SELECT username, password, 1 as enabled FROM users WHERE username = ?"
+        );
+
+
+        userDetailsDao.setAuthoritiesByUsernameQuery(
+                "SELECT username, authority FROM user_authorities WHERE username = ?"
+        );
+
+        return userDetailsDao;
+    }
+
+
+
+
+}
