@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
-import java.time.LocalDateTime;
 
 @Data
 @Getter
@@ -40,7 +39,6 @@ public class User {
     )
     private String telephone;
 
-    private LocalDateTime createdAt = LocalDateTime.now();
 
 
 
