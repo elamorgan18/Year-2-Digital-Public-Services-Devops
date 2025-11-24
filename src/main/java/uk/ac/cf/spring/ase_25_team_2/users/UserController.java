@@ -37,7 +37,7 @@ public class UserController {
             @Valid @ModelAttribute("userForm") RegisterUserForm form,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
-        System.out.println(">>> processRegister called for username: " + form.getUsername());
+
         // confirmPassword must match password
         if (!form.getPassword().equals(form.getConfirmPassword())) {
             bindingResult.rejectValue(

@@ -60,5 +60,13 @@ public class UserServiceImpl implements UserService {
         );
 
         userRepository.save(user);
+
+        // look up ROLE_USER id
+        Long roleUserId = userRepository.findRoleIdByName("ROLE_USER");
+
+        // link user to ROLE_USER
+        if (roleUserId != null && user.getId() != null) {
+            userRepository.addUserRole(user.getId(), roleUserId);
+        }
     }
 }
