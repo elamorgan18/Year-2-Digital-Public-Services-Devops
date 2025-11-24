@@ -31,13 +31,13 @@ public class TeamRepositoryImpl implements TeamRepository {
 
     @Override
     public List<Team> findAll() {
-        String sql = "SELECT id, title, description FROM teams";
+        String sql = "SELECT id, title, description, date_created FROM teams";
         return jdbc.query(sql, teamMapper);
     }
 
     @Override
     public Team findById(Long id) {
-        String sql = "SELECT id, title, description FROM teams WHERE id = ?";
+        String sql = "SELECT id, title, description, date_created FROM teams WHERE id = ?";
         return jdbc.queryForObject(sql, teamMapper, id);
     }
 
