@@ -7,12 +7,6 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
-/**
- Form object for registering new users.
- This is intentionally separate from User.java because
- itt includes confirmPassword (not stored in DB),
- includes UI-level validation rules,
- */
 @Getter
 @Setter
 public class RegisterUserForm {

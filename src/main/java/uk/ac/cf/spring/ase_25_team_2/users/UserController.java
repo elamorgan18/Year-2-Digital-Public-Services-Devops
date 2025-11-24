@@ -24,7 +24,7 @@ public class UserController {
     public String showRegisterForm(Model model) {
         // Bind an empty form object so Thymeleaf can use th:field="*{...}"
         model.addAttribute("userForm", new RegisterUserForm());
-        return "login/register";
+        return "register/register";
     }
 
 
@@ -37,7 +37,7 @@ public class UserController {
             @Valid @ModelAttribute("userForm") RegisterUserForm form,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
-
+        System.out.println(">>> processRegister called for username: " + form.getUsername());
         // confirmPassword must match password
         if (!form.getPassword().equals(form.getConfirmPassword())) {
             bindingResult.rejectValue(
@@ -49,7 +49,7 @@ public class UserController {
 
         // If any validation failed so far, redisplay the form with error messages
         if (bindingResult.hasErrors()) {
-            return "login/register";
+            return "register/register";
         }
 
         // Delegate to the service to further validate/save
@@ -58,7 +58,7 @@ public class UserController {
         // If the service added any errors (e.g. duplicate username/email),
         // serve the form again.
         if (bindingResult.hasErrors()) {
-            return "login/register";
+            return "register/register";
         }
 
         // at this point everything is valid and saved.

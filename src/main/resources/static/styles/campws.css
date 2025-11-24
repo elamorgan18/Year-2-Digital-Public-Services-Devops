@@ -2,14 +2,15 @@
     --campws-powder-blue: #6068ff;       /* Main */
     --campws-light-powder-blue: #8089ff; /* Accent */
     --cdps-blue: #003761;                /* Dark background */
-    --cdps-slate: #00313f;               /* Text */
+    --cdps-slate: #175C4C;               /* Text */
     --cdps-yellow: #fdd300;              /* Highlight */
     --white: #ffffff;
+    --grey: #E5E5E5;
 }
 
 /* Background helpers */
 .bg-powder-blue {
-    background-color: var(--campws-powder-blue);
+    background-color: var(--cdps-slate);
 }
 .bg-light-powder-blue {
     background-color: var(--campws-light-powder-blue);
@@ -23,7 +24,7 @@
 
 /* Text helpers */
 .text-powder-blue {
-    color: var(--campws-powder-blue);
+    color: var(--cdps-slate);
 }
 .text-light-powder-blue {
     color: var(--campws-light-powder-blue);
