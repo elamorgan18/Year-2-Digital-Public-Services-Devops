@@ -1,0 +1,68 @@
+/* Hidden by default */
+.password-hint {
+    display: none;
+}
+
+/* When active */
+.password-hint.active {
+    display: block;
+}
+
+/* Password hint container */
+.password-hint {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--cdps-slate, #6068ff);
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.4rem;
+}
+
+/* Hint title */
+.password-hint-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cdps-slate, #00313f);
+}
+
+/* List styling */
+.password-requirements {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Base style for each requirement */
+.password-requirements li {
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    margin-bottom: 0.15rem;
+    color: #6c757d; /* neutral grey */
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+/* Icon slot */
+.password-requirements li::before {
+    display: inline-block;
+    width: 1rem;
+    margin-right: 0.35rem;
+    text-align: center;
+}
+
+/* Invalid state: red cross */
+.password-requirements li.pw-invalid {
+    color: #b00020;
+}
+
+.password-requirements li.pw-invalid::before {
+    content: "✖";
+}
+
+/* Valid state: green tick */
+.password-requirements li.pw-valid {
+    color: #198754;
+    transform: translateX(1px);
+}
+
+.password-requirements li.pw-valid::before {
+    content: "✔";
+}

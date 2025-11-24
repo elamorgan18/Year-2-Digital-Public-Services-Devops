@@ -12,6 +12,7 @@
     <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
     <link rel="stylesheet" th:href="@{/styles/campws.css}">
     <link rel="stylesheet" th:href="@{/styles/login.css}">
+    <link rel="stylesheet" th:href="@{/styles/register.css}">
 </head>
 
 <body class="bg-powder-blue">
@@ -78,6 +79,17 @@
                             <div class="text-danger small"
                                  th:if="${#fields.hasErrors('password')}"
                                  th:errors="*{password}"></div>
+
+                            <!-- Password requirements box -->
+                            <div class="password-hint mt-2">
+                                <p class="password-hint-title mb-1">Your password must include:</p>
+                                <ul id="password-requirements" class="password-requirements mb-0">
+                                    <li data-rule="length"   class="pw-invalid">At least 8 characters</li>
+                                    <li data-rule="upper"    class="pw-invalid">At least one uppercase letter</li>
+                                    <li data-rule="lower"    class="pw-invalid">At least one lowercase letter</li>
+                                    <li data-rule="number"   class="pw-invalid">At least one number</li>
+                                    <li data-rule="special"  class="pw-invalid">At least one special character</li>
+                                </ul>
                         </div>
 
                         <!-- confirm password -->
@@ -105,6 +117,6 @@
         </div>
     </div>
 </div>
-
+<script th:src="@{/scripts/register-validation.js}"></script>
 </body>
 </html>
