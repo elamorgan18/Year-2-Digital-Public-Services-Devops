@@ -8,7 +8,7 @@ public interface TeamService {
 
     Team getTeamById(Long id);
 
-    void createTeam(Team team);
+    Team createTeam(Team team);
 
     void deleteTeam(Long id);
 

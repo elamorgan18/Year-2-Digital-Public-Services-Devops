@@ -21,8 +21,9 @@ public class TeamServiceImpl implements TeamService {
         return teamRepository.findById(id);
     }
 
-    public void createTeam(Team team) {
+    public Team createTeam(Team team) {
         teamRepository.save(team);
+        return team;
     }
 
     public void deleteTeam(Long id) {
