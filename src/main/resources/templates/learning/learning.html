@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My learning</title>
+
+    < Reusing homepage styles for now >
+    <link rel="stylesheet" th:href="@{/styles/homepage.css}">
+</head>
+<body class="homepage-body">
+<main class="container homepage-main">
+
+    <h2 class="text-center welcome-heading mb-4">My learning</h2>
+
+    < Outcomes section (pulled from database) >
+    <section class="homepage-card h-100">
+        <h3 class="card-title">Learning outcomes</h3>
+        <p class="card-text">
+            These outcomes are loaded from the database using OutcomeRepository.
+        </p>
+
+        <ul class="list-group mt-3">
+            <li class="list-group-item"
+                th:each="outcome : ${outcomes}">
+                <h4 th:text="${outcome.title}">Outcome title</h4>
+                <p th:text="${outcome.description}">Outcome description</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Resources section -->
+    <section class="homepage-card h-100" style="margin-top: 2rem;">
+        <h3 class="card-title">Resources</h3>
+        <p class="card-text">
+            Links to useful learning resources that support these outcomes.
+        </p>
+
+        <ul class="list-group mt-3">
+            <li class="list-group-item">
+                <a href="#" target="_blank">Example resource 1</a>
+            </li>
+            <li class="list-group-item">
+                <a href="#" target="_blank">Example resource 2</a>
+            </li>
+            <li class="list-group-item">
+                <a href="#" target="_blank">Example resource 3</a>
+            </li>
+        </ul>
+    </section>
+
+</main>
+</body>
+</html>
