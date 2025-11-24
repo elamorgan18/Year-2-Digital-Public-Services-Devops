@@ -1,42 +1,29 @@
-:root {
-    --campws-powder-blue: #6068ff;       /* Main */
-    --campws-light-powder-blue: #8089ff; /* Accent */
-    --cdps-blue: #003761;                /* Dark background */
-    --cdps-slate: #175C4C;               /* Text */
-    --cdps-yellow: #fdd300;              /* Highlight */
-    --white: #ffffff;
-    --grey: #E5E5E5;
-}
-
 /* Background helpers */
-.bg-powder-blue {
-    background-color: var(--cdps-slate);
+.bg-accent-green {
+    background-color: var(--campws-accent-green);
 }
-.bg-light-powder-blue {
-    background-color: var(--campws-light-powder-blue);
+.bg-light-accent {
+    background-color: var(--campws-light-accent);
 }
-.bg-cdps-blue {
-    background-color: var(--cdps-blue);
+.bg-action-green {
+    background-color: var(--campws-action-green);
 }
 .bg-white {
     background-color: var(--white);
 }
 
 /* Text helpers */
-.text-powder-blue {
+.text-black {
+    color: var(--black);
+}
+.text-accent-green {
     color: var(--cdps-slate);
 }
-.text-light-powder-blue {
-    color: var(--campws-light-powder-blue);
+.text-light-accent {
+    color: var(--campws-light-accent);
 }
-.text-cdps-blue {
-    color: var(--cdps-blue);
-}
-.text-cdps-slate {
-    color: var(--cdps-slate);
-}
-.text-cdps-yellow {
-    color: var(--cdps-yellow);
+.text-action-green {
+    color: var(--campws-action-green);
 }
 .text-white {
     color: var(--white);
