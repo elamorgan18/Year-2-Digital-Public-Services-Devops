@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8" />
     <title>Digital Skills Capability Tool - Home</title>
@@ -13,41 +13,48 @@
 
     <link
             rel="stylesheet"
+            th:href="@{/styles/campws-colours.css}"
+    />
+    <link
+            rel="stylesheet"
+            th:href="@{/styles/campws.css}"
+    />
+    <link
+            rel="stylesheet"
             th:href="@{/styles/homepage.css}"
+    />
+    <link
+            rel="stylesheet"
+            th:href="@{/styles/assessment.css}"
     />
 </head>
 
-<body class="homepage-body">
-<!-- Header -->
-<header class="d-flex justify-content-between align-items-center px-4 py-3">
-    <h1 class="app-title mb-0">Digital Skills Capability Tool</h1>
+<body class="homepage-body d-flex flex-column min-vh-100">
 
-    <button type="button" class="btn btn-outline-danger logout-btn">
-        Log out
-    </button>
-</header>
+<div th:replace="fragments/header :: app-header"></div>
 
-<main class="container homepage-main">
-    <!-- Welcome -->
-    <h2 class="text-center welcome-heading mb-4">WELCOME</h2>
+<main class="container homepage-main flex-grow-1">
+    <span sec:authorize="isAuthenticated()">
+        <span class="text-center welcome-heading mb-4 text-black fs-3">
+            Welcome, <span sec:authentication="name"></span>
+        </span>
+    </span>
 
     <div class="row g-4">
         <div class="col-lg-6">
-            <!-- Take quiz -->
             <section class="homepage-card h-100">
-                <h3 class="card-title">Take quiz</h3>
+                <h3 class="card-title">Take assessment</h3>
                 <p class="card-text">
-                    Take this quiz to understand and assess your skills.
+                    Take this assessment to understand and assess your skills.
                 </p>
 
-                <a th:href="@{/quiz}" class="btn-home btn-primary-home">
-                    Take quiz
+                <a th:href="@{/assessment/dashboard}" class="btn-home btn-primary-home">
+                    Go to Assessment Dashboard
                 </a>
             </section>
         </div>
 
         <div class="col-lg-6">
-            <!-- My information -->
             <section class="homepage-card h-100">
                 <h3 class="card-title">My information</h3>
                 <p class="card-text">
@@ -67,7 +74,6 @@
         </div>
 
         <div class="col-lg-6">
-            <!-- My results -->
             <section class="homepage-card h-100">
                 <h3 class="card-title">My results</h3>
                 <p class="card-text">
@@ -107,6 +113,8 @@
     </section>
 </main>
 
+<div th:replace="fragments/footer :: app-footer"></div>
+
 <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -114,4 +122,3 @@
 ></script>
 </body>
 </html>
-

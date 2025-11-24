@@ -3,6 +3,9 @@ USE digital_skills_wales;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS assessment_item_transferable_skills;
 DROP TABLE IF EXISTS transferable_skills;
+DROP VIEW IF EXISTS user_authorities;
+DROP TABLE IF EXISTS users_roles;
+DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
@@ -56,16 +59,38 @@ CREATE TABLE assessment_item_digital_service_standard (
 CREATE TABLE users (
                        id BIGINT NOT NULL AUTO_INCREMENT,
                        username VARCHAR(255) NOT NULL UNIQUE,
+                       password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       password_hash VARCHAR(255) NOT NULL,
-                       role VARCHAR(50) NOT NULL,
-                       first_name VARCHAR(255),
-                       last_name VARCHAR(255),
+                       fullName VARCHAR(255) NOT NULL,
                        telephone VARCHAR(25),
-                       created_at TIMESTAMP NOT NULL,
-                       updated_at TIMESTAMP NOT NULL,
                        PRIMARY KEY (id)
 );
+
+CREATE TABLE roles (
+                       id INT NOT NULL AUTO_INCREMENT,
+                       name VARCHAR(50) NOT NULL UNIQUE,
+                       PRIMARY KEY (id)
+);
+
+CREATE TABLE users_roles (
+                             user_id BIGINT NOT NULL,
+                             role_id INT NOT NULL,
+                             PRIMARY KEY (user_id, role_id),
+                             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                             FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+);
+
+CREATE VIEW IF NOT EXISTS user_authorities AS
+SELECT
+    u.username AS username,
+    r.name AS authority
+FROM
+    users u
+        INNER JOIN
+    users_roles ur ON u.id = ur.user_id
+        INNER JOIN
+    roles r ON ur.role_id = r.id;
+
 
 
 CREATE TABLE transferable_skills (
