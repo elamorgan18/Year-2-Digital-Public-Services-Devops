@@ -1,0 +1,21 @@
+:root {
+    /* Main Brand Colors (Green) */
+    --cdps-slate: #175C4C;               /* Dark Green Accent (Main Dominant Color) */
+    --cdps-dark-slate: #0f4033;           /* Darker Green for Hover */
+    --cdps-medium-green: #349074;        /* Medium Green for secondary accents/highlights */
+    --cdps-light-text: #eef1ff;           /* Light text color for dark backgrounds */
+
+    /* Text and Background Defaults */
+    --black: #000000;                    /* Primary Text Color */
+    --white: #ffffff;                    /* White */
+
+    /* Renamed UI Component Mappings to reflect Green */
+    --campws-accent-green: var(--cdps-slate);
+    --campws-action-green: var(--cdps-slate);
+    --campws-light-accent: var(--cdps-medium-green);
+
+    /* Auxiliary */
+    --cdps-yellow: #fdd300;
+    --grey: #E5E5E5;
+    --page-bg: var(--white);
+}

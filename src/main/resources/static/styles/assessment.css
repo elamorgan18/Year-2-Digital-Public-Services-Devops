@@ -1,0 +1,37 @@
+/*
+ * ASSESSMENT-SPECIFIC STYLES
+ */
+
+/* --- Custom Bootstrap Class Overrides for Green Theme --- */
+
+/* Defines a new button style for Green Outline/White Fill with Green Hover */
+.btn-outline-cdps-slate {
+    --bs-btn-color: var(--cdps-slate);
+    --bs-btn-border-color: var(--cdps-slate);
+    --bs-btn-hover-bg: var(--cdps-slate);
+    --bs-btn-hover-border-color: var(--cdps-slate);
+    --bs-btn-hover-color: var(--white);
+    --bs-btn-active-bg: var(--cdps-dark-slate);
+    --bs-btn-active-border-color: var(--cdps-dark-slate);
+}
+
+/* Custom border color utility */
+.border-cdps-slate {
+    border-color: var(--cdps-slate) !important;
+}
+
+/* Custom background color utility */
+.bg-cdps-slate {
+    background-color: var(--cdps-slate) !important;
+}
+
+/* --- Question Page Specific Styles --- */
+
+/* Custom style for the Checkbox to use the dark green accent color */
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--cdps-slate);
+    transform: scale(1.2);
+    cursor: pointer;
+}
