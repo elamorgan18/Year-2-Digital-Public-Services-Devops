@@ -7,6 +7,7 @@ DROP TABLE IF EXISTS transferable_skills;
 DROP VIEW IF EXISTS user_authorities;
 DROP TABLE IF EXISTS users_roles;
 DROP TABLE IF EXISTS roles;
+DROP TABLE IF EXISTS user_assessment_status;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
@@ -61,8 +62,9 @@ CREATE TABLE users (
                        username VARCHAR(255) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       fullName VARCHAR(255) NOT NULL,
+                       full_name VARCHAR(255) NOT NULL,
                        telephone VARCHAR(25),
+                       created_at TIMESTAMP,
                        PRIMARY KEY (id)
 );
 
@@ -108,4 +110,12 @@ CREATE TABLE assessment_item_transferable_skills (
                                                      FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
 );
 
-
+CREATE TABLE user_assessment_status (
+                                        user_id BIGINT NOT NULL,
+                                        assessment_item_id BIGINT NOT NULL,
+                                        is_complete BOOLEAN NOT NULL DEFAULT FALSE,
+                                        status_level VARCHAR(50),
+                                        PRIMARY KEY (user_id, assessment_item_id),
+                                        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                                        FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE
+);

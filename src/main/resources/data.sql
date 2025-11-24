@@ -6,7 +6,6 @@ INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "de
 INSERT INTO outcome (title, description) VALUES ("Deigning Content", "Designing content description");
 INSERT INTO outcome (title, description) VALUES ("Managing a service", "Managing a service description");
 INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Managing technolofy for a service description");
-INSERT INTO outcome (title, description) VALUES ("Managing data for a service", "Managing data for a service description");
 
 
 INSERT INTO digital_service_standard (title, description) VALUES ("Focus on the current and future wellbeing of people in Wales", "description of this");
@@ -81,8 +80,6 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 8);
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 9);
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
-
-INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
 
 
 
@@ -164,7 +161,7 @@ INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
 
 -- robbie password - user
 -- admin password - admin
-INSERT INTO users (id, username, password, email, fullName, telephone) VALUES
+INSERT INTO users (id, username, password, email, full_name, telephone) VALUES
                                             (1, 'robbie11', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
                                             (2, 'adminuser', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'admin@example.com', 'Admin User', '+442912345678');
 

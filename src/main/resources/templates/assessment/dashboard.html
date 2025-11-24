@@ -40,8 +40,11 @@
                         <span th:text="${assessment.title}">Assessment Title</span>
                     </a>
                 </td>
-                <td class="status-cell text-muted">
-                    <span th:text="'No Started'">No Started</span>
+                <td class="status-cell">
+                    <span th:class="${assessment.status == 'Completed' ? 'badge bg-cdps-slate' :
+                                     assessment.status == 'To Be Completed' ? 'badge bg-warning text-dark' :
+                                     'badge bg-secondary'}"
+                          th:text="${assessment.status}">No Started</span>
                 </td>
             </tr>
             </tbody>
