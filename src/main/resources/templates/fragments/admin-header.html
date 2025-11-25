@@ -10,17 +10,24 @@
       <a th:href="@{/}" class="logo">Admin | Digital Public Services Wales</a>
     </div>
 
-    <!-- Row 2: Navigation -->
     <nav class="header-navigation">
+      <!-- Left Side: Links -->
       <ul class="nav-list">
         <li><a th:href="@{/}" class="header-link">Home</a></li>
         <li><a th:href="@{/teams}" class="header-link">Team Management</a></li>
         <li><a th:href="@{/}" class="header-link">Edit Assessment</a></li>
       </ul>
 
-<!--      <span sec:authorize="isAuthenticated()" class="logout-container">-->
-<!--          <a class="btn-header-logout" th:href="@{/logout}">Log out</a>-->
-<!--      </span>-->
+      <!-- Right Side: Logout -->
+      <!-- Changed class to 'header-link' to match other links -->
+      <span class="logout-container">
+        <a class="header-link" th:href="@{/logout}">Log out</a>
+    </span>
+
+      <!--      Add this back in when link this page to adin user-->
+      <!--      <span sec:authorize="isAuthenticated()" class="logout-container">-->
+      <!--          <a class="btn-header-logout" th:href="@{/logout}">Log out</a>-->
+      <!--      </span>-->
     </nav>
   </div>
 </header>
