@@ -10,7 +10,6 @@ import java.util.Set;
 @Table(name = "assessment_item")
 public class AssessmentItem {
 
-    // Getters and Setters (omitted for brevity, assume they are correct)
     @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

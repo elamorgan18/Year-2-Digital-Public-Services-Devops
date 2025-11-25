@@ -62,7 +62,7 @@ CREATE TABLE users (
                        username VARCHAR(255) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       full_name VARCHAR(255) NOT NULL,
+                       fullName VARCHAR(255) NOT NULL,
                        telephone VARCHAR(25),
                        created_at TIMESTAMP,
                        PRIMARY KEY (id)

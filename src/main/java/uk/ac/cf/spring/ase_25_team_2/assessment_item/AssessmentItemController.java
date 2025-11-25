@@ -106,11 +106,8 @@ public class AssessmentItemController {
                 UserAssessmentStatus status = statusRepository.findById(existingId)
                         .orElseGet(UserAssessmentStatus::new);
 
-                // Set the composite key components if new
                 status.setUser(user);
                 status.setAssessmentItem(item);
-
-                // The status is completed for this item as an answer was provided
                 status.setComplete(true);
                 status.setStatusLevel(userAnswer);
 

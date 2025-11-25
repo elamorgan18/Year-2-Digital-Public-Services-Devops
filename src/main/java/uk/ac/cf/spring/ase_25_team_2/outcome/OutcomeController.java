@@ -70,7 +70,7 @@ public class OutcomeController {
         if (completedCount == 0) {
             return "Not Started";
         } else if (completedCount < totalItems) {
-            return "To Be Completed"; // In Progress
+            return "To Be Completed";
         } else {
             return "Completed";
         }
@@ -90,7 +90,6 @@ public class OutcomeController {
 
         List<AssessmentDashboardItemDTO> assessments = outcomes.stream()
                 .map(outcome -> {
-                    // Find the index of the first question item ID for this assessment topic (Outcome)
                     Optional<AssessmentItem> firstItem = itemRepository.findFirstByOutcomeIdOrderByIdAsc(outcome.getId());
                     Long startId = firstItem.map(AssessmentItem::getId).orElse(0L);
 
@@ -100,7 +99,7 @@ public class OutcomeController {
                             outcome.getTitle(),
                             startId,
                             outcome.getId(),
-                            status // PASS THE STATUS
+                            status
                     );
                 })
                 .collect(Collectors.toList());

@@ -9,8 +9,8 @@ import jakarta.persistence.*; // ADDED IMPORT
 
 import java.time.LocalDateTime;
 
-@Entity // <-- Marks class as a JPA entity
-@Table(name = "users") // <-- Maps to the 'users' table
+@Entity
+@Table(name = "users")
 @Data
 @Getter
 @Setter
@@ -18,8 +18,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class User {
 
-    @Id // <-- Primary key
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // <-- Auto-increment
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "{user.username.notblank}")
@@ -31,7 +31,7 @@ public class User {
     private String password;
 
     @NotBlank(message = "{user.fullname.notblank}")
-    @Column(name = "full_name") // <-- FIXED: Explicitly map to the new snake_case column
+    @Column(name = "fullName")
     private String fullName;
 
     @NotBlank(message = "{user.email.notblank}")
@@ -44,7 +44,7 @@ public class User {
             regexp = "^(\\+44\\s?7\\d{3}\\s?\\d{6}|0\\s?7\\d{3}\\s?\\d{6})$",
             message = "{user.telephone.invalid}"
     )
-    private String telephone; // <-- Removed @Column, relies on default 'telephone'
+    private String telephone;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
