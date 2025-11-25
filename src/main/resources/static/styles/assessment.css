@@ -15,6 +15,31 @@
     --bs-btn-active-border-color: var(--cdps-dark-slate);
 }
 
+/* --- ASSESSMENT DASHBOARD SPECIFIC STYLES (THE GREEN CARD) --- */
+.assessment-dashboard-card {
+    background-color: var(--cdps-slate);
+    color: var(--white); /* Sets default text to white for elements without explicit color classes */
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-radius: 18px !important;
+    padding: 2rem;
+}
+
+/* FIX 1: Ensure the Dashboard Heading is White */
+.assessment-dashboard-card h2.text-black {
+    color: var(--white) !important;
+}
+
+/* FIX 2: Force Table Header text back to BLACK (it sits on a white row/background) */
+.assessment-dashboard-card thead th.text-black {
+    color: var(--black) !important;
+}
+
+/* FIX 3: Force the Filter Button to have a White background on the dark card */
+.assessment-dashboard-card .btn-outline-cdps-slate {
+    background-color: var(--white);
+}
+
 /* Custom border color utility */
 .border-cdps-slate {
     border-color: var(--cdps-slate) !important;

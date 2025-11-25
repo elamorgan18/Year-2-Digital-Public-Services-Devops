@@ -117,7 +117,7 @@ INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Abi
 
 -- Inserts for connecting the assessment item to the transferable skill related to them
 
---assessment item 1
+-- assessment item 1
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 5);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 1);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 4);
