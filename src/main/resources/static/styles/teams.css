@@ -45,7 +45,7 @@ header {
     background-color: var(--gov-black);
     color: var(--gov-white);
     padding: 0; /* Padding is handled inside the container now */
-    border-bottom: 10px solid var(--gov-green);
+    border-bottom: 10px solid #7FFFD6;
 }
 
 .header-container {
