@@ -109,12 +109,12 @@ CREATE TABLE assessment_item_transferable_skills (
 );
 
 
--- New table to store info page submissions from the info page form
-CREATE TABLE info_page_submission (
-    id BIGINT NOT NULL AUTO_INCREMENT,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    phone_number VARCHAR(50),
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id)
-);
+# -- New table to store info page submissions from the info page form
+# CREATE TABLE info_page_submission (
+#     id BIGINT NOT NULL AUTO_INCREMENT,
+#     name VARCHAR(255) NOT NULL,
+#     email VARCHAR(255) NOT NULL,
+#     phone_number VARCHAR(50),
+#     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+#     PRIMARY KEY (id)
+# );

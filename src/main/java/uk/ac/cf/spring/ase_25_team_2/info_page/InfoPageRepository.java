@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_25_team_2.info_page;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 @Repository
 public class InfoPageRepository {
@@ -13,23 +14,25 @@ public class InfoPageRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private final RowMapper<InfoPage> rowMapper = (rs, rowNum) -> new InfoPage(
-            rs.getString("name"),
-            rs.getString("email"),
-            rs.getString("phone_number")
-    );
+    private final RowMapper<User> rowMapper = (rs, rowNum) -> {
+        User user = new User();
+        user.setFullName(rs.getString("fullName"));
+        user.setEmail(rs.getString("email"));
+        user.setTelephone(rs.getString("telephone"));
+        return user;
+    };
 
-    public void save(InfoPage info) {
-        String sql = "INSERT INTO info_page_submission (name, email, phone_number) VALUES (?, ?, ?)";
-        jdbcTemplate.update(sql, info.getName(), info.getEmail(), info.getPhoneNumber());
-    }
-
-    public InfoPage findLatest() {
-        String sql = "SELECT name, email, phone_number FROM info_page_submission ORDER BY created_at DESC LIMIT 1";
+    public User findByUsername(String username) {
+        String sql = "SELECT fullName, email, telephone FROM users WHERE username = ?";
         try {
-            return jdbcTemplate.queryForObject(sql, rowMapper);
+            return jdbcTemplate.queryForObject(sql, rowMapper, username);
         } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
             return null;
         }
+    }
+
+    public int updateContactInfoByUsername(String username, String name, String email, String telephone) {
+        String sql = "UPDATE users SET fullName = ?, email = ?, telephone = ? WHERE username = ?";
+        return jdbcTemplate.update(sql, name, email, telephone, username);
     }
 }

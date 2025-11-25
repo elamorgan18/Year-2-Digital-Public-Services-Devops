@@ -2,6 +2,7 @@ package uk.ac.cf.spring.ase_25_team_2.info_page;
 
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.util.regex.Pattern;
 
@@ -16,19 +17,20 @@ public class InfoPageService {
         this.repository = repository;
     }
 
-    public boolean save(InfoPage info) {
-        if (info == null) return false;
-        if (!StringUtils.hasText(info.getName())) return false;
-        if (!StringUtils.hasText(info.getEmail())) return false;
-        if (!isValidEmail(info.getEmail())) return false;
-        if (!StringUtils.hasText(info.getPhoneNumber())) return false;
-        if (!isValidUKPhone(info.getPhoneNumber())) return false;
-        repository.save(info);
-        return true;
+    public User getForUser(String username) {
+        return repository.findByUsername(username);
     }
 
-    public InfoPage getLatest() {
-        return repository.findLatest();
+    public boolean updateUserInfo(String username, User user) {
+        if (user == null) return false;
+        if (!StringUtils.hasText(user.getFullName())) return false;
+        if (!StringUtils.hasText(user.getEmail())) return false;
+        if (!isValidEmail(user.getEmail())) return false;
+        if (!StringUtils.hasText(user.getTelephone())) return false;
+        if (!isValidUKPhone(user.getTelephone())) return false;
+
+        int updated = repository.updateContactInfoByUsername(username, user.getFullName(), user.getEmail(), user.getTelephone());
+        return updated > 0;
     }
 
     private boolean isValidEmail(String email) {
@@ -37,11 +39,11 @@ public class InfoPageService {
 
     private boolean isValidUKPhone(String phone) {
         if (phone == null) return false;
-        String normalized = phone.replaceAll("[\\s()-]+", "");
-        if (normalized.startsWith("+")) {
-            return normalized.matches("^\\+44\\d{10}$");
+        String normalised = phone.replaceAll("[\\s()-]+", "");
+        if (normalised.startsWith("+")) {
+            return normalised.matches("^\\+44\\d{10}$");
         } else {
-            return normalized.matches("^0\\d{10}$");
+            return normalised.matches("^0\\d{10}$");
         }
     }
 }

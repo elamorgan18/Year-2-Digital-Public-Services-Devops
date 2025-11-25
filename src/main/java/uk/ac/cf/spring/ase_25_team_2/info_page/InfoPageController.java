@@ -5,6 +5,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import uk.ac.cf.spring.ase_25_team_2.users.User;
+
+import java.security.Principal;
 
 @Controller
 public class InfoPageController {
@@ -16,12 +19,13 @@ public class InfoPageController {
     }
 
     @GetMapping("/personal-details")
-    public String showInfoPage(Model model) {
-        InfoPage latest = service.getLatest();
-        if (latest != null) {
-            model.addAttribute("name", latest.getName());
-            model.addAttribute("email", latest.getEmail());
-            model.addAttribute("phone", latest.getPhoneNumber());
+    public String showInfoPage(Principal principal, Model model) {
+        String username = principal == null ? null : principal.getName();
+        User user = username == null ? null : service.getForUser(username);
+        if (user != null) {
+            model.addAttribute("name", user.getFullName());
+            model.addAttribute("email", user.getEmail());
+            model.addAttribute("phone", user.getTelephone());
         } else {
             model.addAttribute("name", "");
             model.addAttribute("email", "");
@@ -34,13 +38,27 @@ public class InfoPageController {
     public String submitInfoPage(@RequestParam String name,
                                  @RequestParam String email,
                                  @RequestParam(required = false) String phone,
+                                 Principal principal,
                                  Model model) {
+        String username = principal == null ? null : principal.getName();
+        if (username == null) {
+            model.addAttribute("error", "User not authenticated");
+            model.addAttribute("name", name);
+            model.addAttribute("email", email);
+            model.addAttribute("phone", phone);
+            return "info-page/info";
+        }
+
         String trimmedName = name == null ? "" : name.trim();
         String trimmedEmail = email == null ? "" : email.trim();
         String trimmedPhone = phone == null ? "" : phone.trim();
 
-        InfoPage info = new InfoPage(trimmedName, trimmedEmail, trimmedPhone);
-        boolean saved = service.save(info);
+        User user = new User();
+        user.setFullName(trimmedName);
+        user.setEmail(trimmedEmail);
+        user.setTelephone(trimmedPhone);
+
+        boolean saved = service.updateUserInfo(username, user);
         if (!saved) {
             model.addAttribute("error", "Please provide valid Name, Email and UK phone number");
             model.addAttribute("name", trimmedName);
