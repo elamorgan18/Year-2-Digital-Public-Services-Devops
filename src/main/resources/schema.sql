@@ -13,6 +13,7 @@ DROP TABLE IF EXISTS assessment_item_digital_service_standard;
 DROP TABLE IF EXISTS assessment_item;
 DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
+DROP TABLE IF EXISTS info_page_submission;
 SET FOREIGN_KEY_CHECKS = 1;
 
 
@@ -64,7 +65,6 @@ CREATE TABLE users (
                        email VARCHAR(255) NOT NULL UNIQUE,
                        fullName VARCHAR(255) NOT NULL,
                        telephone VARCHAR(25),
-                       created_at TIMESTAMP,
                        PRIMARY KEY (id)
 );
 
@@ -119,3 +119,13 @@ CREATE TABLE user_assessment_status (
                                         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
                                         FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE
 );
+
+# -- New table to store info page submissions from the info page form
+# CREATE TABLE info_page_submission (
+#     id BIGINT NOT NULL AUTO_INCREMENT,
+#     name VARCHAR(255) NOT NULL,
+#     email VARCHAR(255) NOT NULL,
+#     phone_number VARCHAR(50),
+#     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+#     PRIMARY KEY (id)
+# );
