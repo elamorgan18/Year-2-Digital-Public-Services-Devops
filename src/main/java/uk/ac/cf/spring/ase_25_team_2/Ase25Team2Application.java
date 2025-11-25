@@ -10,4 +10,5 @@ public class Ase25Team2Application {
         SpringApplication.run(Ase25Team2Application.class, args);
     }
 
+
 }

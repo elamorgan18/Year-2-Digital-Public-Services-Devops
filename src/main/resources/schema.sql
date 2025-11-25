@@ -2,6 +2,7 @@
 USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS info_page_submission;
 DROP TABLE IF EXISTS teams;
 DROP TABLE IF EXISTS assessment_item_transferable_skills;
 DROP TABLE IF EXISTS transferable_skills;
@@ -109,7 +110,6 @@ CREATE TABLE assessment_item_transferable_skills (
                                                      FOREIGN KEY (transferable_skills_id) REFERENCES transferable_skills (id) ON DELETE CASCADE
 );
 
-
 CREATE TABLE teams (
                        id BIGINT NOT NULL AUTO_INCREMENT,
                        title VARCHAR(100) NOT NULL UNIQUE,
@@ -118,5 +118,12 @@ CREATE TABLE teams (
                        PRIMARY KEY (id)
 );
 
-
-
+-- New table to store info page submissions from the info page form
+CREATE TABLE info_page_submission (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone_number VARCHAR(50),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
