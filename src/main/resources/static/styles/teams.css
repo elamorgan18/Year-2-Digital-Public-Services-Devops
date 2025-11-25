@@ -19,11 +19,32 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* !*--- Header --- *!*/
+/*header {*/
+/*    background-color: var(--gov-black);*/
+/*    color: var(--gov-white);*/
+/*    padding: 1rem 0;*/
+/*    border-bottom: 10px solid var(--gov-green);*/
+/*}*/
+
+/*.header-container {*/
+/*    max-width: 960px;*/
+/*    margin: 0 auto;*/
+/*    padding: 0 15px;*/
+/*}*/
+
+/*header .logo {*/
+/*    font-weight: 700;*/
+/*    font-size: 1.5rem;*/
+/*    text-decoration: none;*/
+/*    color: var(--gov-white);*/
+/*}*/
+
 /* --- Header --- */
 header {
     background-color: var(--gov-black);
     color: var(--gov-white);
-    padding: 1rem 0;
+    padding: 0; /* Padding is handled inside the container now */
     border-bottom: 10px solid var(--gov-green);
 }
 
@@ -31,6 +52,13 @@ header {
     max-width: 960px;
     margin: 0 auto;
     padding: 0 15px;
+    display: flex;
+    flex-direction: column; /* This forces the nav below the logo */
+}
+
+/* Row 1: Logo styling */
+.header-logo-row {
+    padding: 1rem 0;
 }
 
 header .logo {
@@ -38,6 +66,42 @@ header .logo {
     font-size: 1.5rem;
     text-decoration: none;
     color: var(--gov-white);
+    display: block;
+}
+
+/* Row 2: Navigation styling */
+.header-navigation {
+    border-top: 1px solid var(--gov-dark-grey); /* Subtle separator line */
+    padding: 0.75rem 0;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px; /* Space between links */
+}
+
+.header-link {
+    color: var(--gov-white);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    padding-bottom: 2px;
+}
+
+.header-link:hover {
+    color: var(--gov-white); /* Keep white on hover */
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* Optional: Style for the active link if you use a class="active" */
+.header-link.active {
+    font-weight: 700;
+    text-decoration: underline;
 }
 
 /* --- Layout --- */

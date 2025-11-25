@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<body>
+
+<!-- This 'header' fragment matches the CSS classes in team.css -->
+<header th:fragment="header">
+  <div class="header-container">
+    <!-- Row 1: Logo -->
+    <div class="header-logo-row">
+      <a th:href="@{/}" class="logo">Admin | Digital Service Wales</a>
+    </div>
+
+    <!-- Row 2: Navigation -->
+    <nav class="header-navigation">
+      <ul class="nav-list">
+        <li><a th:href="@{/}" class="header-link">Home</a></li>
+        <li><a th:href="@{/teams}" class="header-link">Team Management</a></li>
+        <li><a th:href="@{/}" class="header-link">Edit Assessment</a></li>
+      </ul>
+
+<!--      <span sec:authorize="isAuthenticated()" class="logout-container">-->
+<!--          <a class="btn-header-logout" th:href="@{/logout}">Log out</a>-->
+<!--      </span>-->
+    </nav>
+  </div>
+</header>
+
+</body>
+</html>

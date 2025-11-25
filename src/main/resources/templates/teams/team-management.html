@@ -9,18 +9,10 @@
 </head>
 <body>
 
-<header>
-    <div class="header-container">
-        <a href="/" class="logo">GOV.WALES | Digital Public Services</a>
-    </div>
-</header>
+<div th:replace="~{fragments/admin-header :: header}"></div>
 
 <main class="main-container">
     <h1>Teams Management</h1>
-
-    <div style="margin-bottom: 20px;">
-        <a th:href="@{/}" class="btn-exit-dashboard">Back to Home</a>
-    </div>
 
     <div class="dashboard-grid">
 
