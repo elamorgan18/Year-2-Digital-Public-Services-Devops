@@ -6,7 +6,6 @@ INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "de
 INSERT INTO outcome (title, description) VALUES ("Deigning Content", "Designing content description");
 INSERT INTO outcome (title, description) VALUES ("Managing a service", "Managing a service description");
 INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Managing technolofy for a service description");
-INSERT INTO outcome (title, description) VALUES ("Managing data for a service", "Managing data for a service description");
 
 
 INSERT INTO digital_service_standard (title, description) VALUES ("Focus on the current and future wellbeing of people in Wales", "description of this");
@@ -82,8 +81,6 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 9);
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
 
-INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
-
 
 
 -- inserting the transferable skills
@@ -120,7 +117,7 @@ INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Abi
 
 -- Inserts for connecting the assessment item to the transferable skill related to them
 
---assessment item 1
+-- assessment item 1
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 5);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 1);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 4);
