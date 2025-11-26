@@ -35,3 +35,52 @@ input[type="checkbox"] {
     transform: scale(1.2);
     cursor: pointer;
 }
+
+/*
+ * --- Results Page Layout ---
+ */
+
+/* General panel styling for Strengths and Weaknesses */
+.result-panel-card {
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    /* Uses a subtle shadow for depth, consistent with a card look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    /* Ensures balanced columns if content length varies */
+    min-height: 380px; /* Increased slightly for better visual balance */
+}
+
+/* Specific styling for Strengths panel: Success/Positive look */
+.panel-strength {
+    background-color: #eaf8ed; /* Light green for a positive colour */
+    border-left: 5px solid var(--cdps-medium-green);
+}
+
+/* Specific styling for Weaknesses panel: Warning/Action required look */
+.panel-weakness {
+    background-color: #fceceb; /* Light red/pink for areas needing attention */
+    border-left: 5px solid #dc3545;
+}
+
+/* Styling for the skills list inside the panels */
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+.skill-list li {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--grey);
+    display: flex; /* Helps align the icon, text, and badge */
+    align-items: center;
+}
+.skill-list li:last-child {
+    border-bottom: none;
+}
+/* Style for the badges on the list items */
+.badge {
+    font-size: 0.8em;
+    padding: 0.5em 0.8em;
+    margin-left: auto; /* Pushes the badge to the right */
+}
