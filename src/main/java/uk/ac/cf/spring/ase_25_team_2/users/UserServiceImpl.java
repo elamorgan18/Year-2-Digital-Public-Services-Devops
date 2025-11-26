@@ -59,7 +59,7 @@ public class UserServiceImpl implements UserService {
                 telephone
         );
 
-        userRepository.save(user);
+        user = userRepository.save(user);
 
         // look up ROLE_USER id
         Long roleUserId = userRepository.findRoleIdByName("ROLE_USER");

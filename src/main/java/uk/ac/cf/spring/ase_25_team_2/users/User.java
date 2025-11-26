@@ -5,8 +5,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+import jakarta.persistence.*; // ADDED IMPORT
+import java.time.LocalDateTime;
 
 
+@Entity
+@Table(name = "users")
 @Data
 @Getter
 @Setter
@@ -14,6 +18,8 @@ import lombok.*;
 @AllArgsConstructor
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "{user.username.notblank}")
@@ -25,6 +31,7 @@ public class User {
     private String password;
 
     @NotBlank(message = "{user.fullname.notblank}")
+    @Column(name = "fullName")
     private String fullName;
 
     @NotBlank(message = "{user.email.notblank}")
@@ -39,7 +46,8 @@ public class User {
     )
     private String telephone;
 
-
+    @Column(name = "created_at")
+    private LocalDateTime createdAt = LocalDateTime.now();
 
 
     public User(String username, String password, String fullName, String email, String telephone) {
@@ -48,6 +56,5 @@ public class User {
         this.fullName = fullName;
         this.email = email;
         this.telephone = telephone;
-
     }
 }

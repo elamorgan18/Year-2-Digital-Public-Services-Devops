@@ -40,10 +40,7 @@ public class SecurityConfig {
             "/scripts/**",
             "/styles/**",
             "/login/**",
-            "/register",
             "/register/**"
-
-
 
     };
 
