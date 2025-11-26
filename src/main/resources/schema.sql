@@ -63,7 +63,7 @@ CREATE TABLE users (
                        username VARCHAR(255) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       fullName VARCHAR(255) NOT NULL,
+                       full_name VARCHAR(255) NOT NULL, -- FIX: Changed from fullName to full_name
                        telephone VARCHAR(25),
                        PRIMARY KEY (id)
 );
