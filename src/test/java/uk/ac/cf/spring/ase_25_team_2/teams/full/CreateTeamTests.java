@@ -37,8 +37,8 @@ public class CreateTeamTests {
     public void shouldCreateTeamAndDisplayIt() throws Exception {
 
         mvc.perform(post("/teams/create")
-                        .param("title", "Team 1")
-                        .param("description", "Team 1 description")
+                        .param("title", "Team 10")
+                        .param("description", "Team 10 description")
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams"));
@@ -51,14 +51,14 @@ public class CreateTeamTests {
 
         String content = result.getResponse().getContentAsString();
 
-        assertTrue(content.contains("Team 1"), "The new team title should be visible");
-        assertTrue(content.contains("Team 1 description"), "The new description should be visible");
+        assertTrue(content.contains("Team 10"), "The new team title should be visible");
+        assertTrue(content.contains("Team 10 description"), "The new description should be visible");
 
         List<Team> allTeams = teamRepository.findAll();
 
         // Check if our new team is in that list
         boolean isSaved = allTeams.stream()
-                .anyMatch(team -> team.getTitle().equals("Team 1"));
+                .anyMatch(team -> team.getTitle().equals("Team 10"));
 
         assertTrue(isSaved, "The team should be found in the repository list");
     }
@@ -68,7 +68,7 @@ public class CreateTeamTests {
 
         MvcResult postResult = mvc.perform(post("/teams/create")
                         .param("title", "") // Invalid Empty Title
-                        .param("description", "Team 1 description")
+                        .param("description", "Team 10 description")
                         .with(csrf()))
                 .andExpect(status().isOk())
                 .andReturn();
@@ -81,7 +81,7 @@ public class CreateTeamTests {
         List<Team> allTeams = teamRepository.findAll();
 
         boolean isSaved = allTeams.stream()
-                .anyMatch(team -> team.getDescription().equals("Team 1 description"));
+                .anyMatch(team -> team.getDescription().equals("Team 10 description"));
 
         assertFalse(isSaved, "The invalid team should NOT be found in the repository list");
 

@@ -1,7 +1,72 @@
 package uk.ac.cf.spring.ase_25_team_2.users;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 @Service
 public class UserServiceImpl implements UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository,
+                           PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public void registerNewUser(RegisterUserForm form, BindingResult bindingResult) {
+
+        String username = form.getUsername().trim();
+        String email = form.getEmail().trim();
+        String telephone = form.getTelephone().trim();
+
+        form.setUsername(username);
+        form.setEmail(email);
+        form.setTelephone(telephone);
+
+        if (userRepository.existsByUsername(username)) {
+            bindingResult.rejectValue("username",
+                    "user.username.duplicate",
+                    "This username is already taken");
+        }
+
+        if (userRepository.existsByEmail(email)) {
+            bindingResult.rejectValue("email",
+                    "user.email.duplicate",
+                    "This email address is already registered");
+        }
+
+        if (!form.getPassword().equals(form.getConfirmPassword())) {
+            bindingResult.rejectValue("confirmPassword",
+                    "user.password.nomatch",
+                    "Passwords do not match");
+        }
+
+        if (bindingResult.hasErrors()) {
+            return;
+        }
+
+        String hashedPassword = passwordEncoder.encode(form.getPassword());
+
+        User user = new User(
+                username,
+                hashedPassword,
+                form.getFullName(),
+                email,
+                telephone
+        );
+
+        user = userRepository.save(user);
+
+        // look up ROLE_USER id
+        Long roleUserId = userRepository.findRoleIdByName("ROLE_USER");
+
+        // link user to ROLE_USER
+        if (roleUserId != null && user.getId() != null) {
+            userRepository.addUserRole(user.getId(), roleUserId);
+        }
+    }
 }

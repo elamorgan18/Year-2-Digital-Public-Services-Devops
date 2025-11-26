@@ -63,7 +63,7 @@ CREATE TABLE users (
                        username VARCHAR(255) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       fullName VARCHAR(255) NOT NULL,
+                       full_name VARCHAR(255) NOT NULL, -- FIX: Changed from fullName to full_name
                        telephone VARCHAR(25),
                        PRIMARY KEY (id)
 );
@@ -126,4 +126,15 @@ CREATE TABLE info_page_submission (
                                       phone_number VARCHAR(50),
                                       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                                       PRIMARY KEY (id)
+);
+
+CREATE TABLE user_assessment_status
+(
+    user_id            BIGINT  NOT NULL,
+    assessment_item_id BIGINT  NOT NULL,
+    is_complete        BOOLEAN NOT NULL DEFAULT FALSE,
+    status_level       VARCHAR(50),
+    PRIMARY KEY (user_id, assessment_item_id),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE
 );
