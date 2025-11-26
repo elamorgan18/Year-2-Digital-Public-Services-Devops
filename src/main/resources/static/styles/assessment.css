@@ -15,6 +15,38 @@
     --bs-btn-active-border-color: var(--cdps-dark-slate);
 }
 
+/* --- ASSESSMENT DASHBOARD SPECIFIC STYLES (THE GREEN CARD) --- */
+.assessment-dashboard-card {
+    background-color: var(--cdps-slate);
+    color: var(--white); /* Sets default text to white inside the card */
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-radius: 18px !important;
+    padding: 2rem;
+}
+
+.assessment-dashboard-card h2.text-black {
+    color: var(--white) !important;
+}
+
+/* Base state of button inside the card (White button, Dark Green Text) */
+.assessment-dashboard-card .btn-outline-cdps-slate {
+    background-color: var(--white);
+}
+
+/* *** FIX: Use the darkest green on hover, as requested *** */
+.assessment-dashboard-card .btn-outline-cdps-slate:hover,
+.assessment-dashboard-card .btn-outline-cdps-slate:focus {
+    background-color: var(--cdps-dark-slate); /* Use the darkest green */
+    color: var(--white);                 /* Ensure text remains white */
+}
+
+/* FIX: Force Table Header text back to BLACK (it sits on a white row/background .bg-light) */
+.assessment-dashboard-card thead th {
+    color: var(--black) !important;
+}
+
+
 /* Custom border color utility */
 .border-cdps-slate {
     border-color: var(--cdps-slate) !important;

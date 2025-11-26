@@ -31,7 +31,7 @@ body {
 
 .homepage-card .card-text {
     font-size: 1rem;
-    color: var(--campws-light-accent); /* Light text on dark green */
+    color: var(--white); /* CHANGED FROM var(--campws-light-accent) */
 }
 
 .btn-home {
