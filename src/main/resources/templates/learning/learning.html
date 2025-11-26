@@ -4,50 +4,218 @@
     <meta charset="UTF-8">
     <title>My learning</title>
 
-    < Reusing homepage styles for now >
-    <link rel="stylesheet" th:href="@{/styles/homepage.css}">
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            crossorigin="anonymous"
+    />
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" th:href="@{/styles/campws-colours.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/campws.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/homepage.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/assessment.css}"/>
+
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" th:href="@{/styles/learning.css}"/>
 </head>
-<body class="homepage-body">
-<main class="container homepage-main">
 
-    <h2 class="text-center welcome-heading mb-4">My learning</h2>
+<body class="homepage-body d-flex flex-column min-vh-100">
 
-    < Outcomes section (pulled from database) >
-    <section class="homepage-card h-100">
+<!-- Shared header -->
+<div th:replace="fragments/header :: app-header"></div>
+
+<main class="container homepage-main flex-grow-1">
+
+    <!-- heading -->
+    <h2 class="text-center welcome-heading mb-4 text-black">
+        My learning
+    </h2>
+
+    <!-- Learning outcomes -->
+    <section class="homepage-card learning-outcomes">
         <h3 class="card-title">Learning outcomes</h3>
         <p class="card-text">
-            These outcomes are loaded from the database using OutcomeRepository.
+            These are the skills you're currently working on.
         </p>
 
         <ul class="list-group mt-3">
             <li class="list-group-item"
                 th:each="outcome : ${outcomes}">
-                <h4 th:text="${outcome.title}">Outcome title</h4>
-                <p th:text="${outcome.description}">Outcome description</p>
+                <h4 class="mb-1" th:text="${outcome.title}">Outcome title</h4>
+                <p class="mb-0" th:text="${outcome.description}">
+                    Outcome description
+                </p>
+            </li>
+
+            <!-- Optional: fallback if there are no outcomes -->
+            <li class="list-group-item text-muted"
+                th:if="${#lists.isEmpty(outcomes)}">
+                No learning outcomes are available at the moment.
             </li>
         </ul>
     </section>
 
-    <!-- Resources section -->
-    <section class="homepage-card h-100" style="margin-top: 2rem;">
+    <!-- Resources -->
+    <section class="homepage-card learning-resources">
         <h3 class="card-title">Resources</h3>
         <p class="card-text">
-            Links to useful learning resources that support these outcomes.
+            Use these resources to learn more about each outcome before or after you complete the assessment.
         </p>
 
-        <ul class="list-group mt-3">
-            <li class="list-group-item">
-                <a href="#" target="_blank">Example resource 1</a>
-            </li>
-            <li class="list-group-item">
-                <a href="#" target="_blank">Example resource 2</a>
-            </li>
-            <li class="list-group-item">
-                <a href="#" target="_blank">Example resource 3</a>
-            </li>
-        </ul>
-    </section>
+        <div class="mt-3">
 
+            <!-- Building a Team -->
+            <h4 class="card-subtitle mb-2">Building a Team</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/service-manual/the-team/set-up-a-service-team"
+                       target="_blank" rel="noopener noreferrer">
+                        Set up a service team at each phase – GOV.UK
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/create-digital-teams"
+                       target="_blank" rel="noopener noreferrer">
+                        Create digital teams – Digital Public Services Wales
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team"
+                       target="_blank" rel="noopener noreferrer">
+                        What each role does in a service team – GOV.UK
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Designing a user journey -->
+            <h4 class="card-subtitle mb-2">Designing a user journey</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/service-manual/design/map-a-users-whole-problem"
+                       target="_blank" rel="noopener noreferrer">
+                        Map and understand a user’s whole problem – GOV.UK Service Manual
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/service-design-tools/journey-map"
+                       target="_blank" rel="noopener noreferrer">
+                        Service design tools: Journey map – Digital Public Services Wales
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://www.nngroup.com/articles/journey-mapping-101/"
+                       target="_blank" rel="noopener noreferrer">
+                        Journey Mapping 101 – Nielsen Norman Group
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Designing Content -->
+            <h4 class="card-subtitle mb-2">Designing Content</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/considering-user-needs-content-design"
+                       target="_blank" rel="noopener noreferrer">
+                        Considering user needs in content design – Digital Public Services Wales
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/guidance/content-design"
+                       target="_blank" rel="noopener noreferrer">
+                        Content design: planning, writing and managing content – GOV.UK
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/designing-bilingual-user-centred-services"
+                       target="_blank" rel="noopener noreferrer">
+                        Designing bilingual user-centred services – Digital Public Services Wales
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Managing a service -->
+            <h4 class="card-subtitle mb-2">Managing a service</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/service-design-introduction"
+                       target="_blank" rel="noopener noreferrer">
+                        Service design: an introduction – Digital Public Services Wales
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/service-manual/service-standard/point-14-operate-a-reliable-service"
+                       target="_blank" rel="noopener noreferrer">
+                        Operate a reliable service (Point 14) – GOV.UK Service Standard
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/our-work/service-patterns"
+                       target="_blank" rel="noopener noreferrer">
+                        Service patterns – Digital Public Services Wales
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Managing technology for a service -->
+            <h4 class="card-subtitle mb-2">Managing technology for a service</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/service-manual"
+                       target="_blank" rel="noopener noreferrer">
+                        Service Manual – Centre for Digital Public Services (Wales)
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/guidance/the-technology-code-of-practice"
+                       target="_blank" rel="noopener noreferrer">
+                        Technology Code of Practice – GOV.UK
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://cdps-wales.github.io/knowledge-hub/en/service-standard.html"
+                       target="_blank" rel="noopener noreferrer">
+                        Service Standard for Wales (Use scalable technology) – CDPS Knowledge Hub
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Managing data for a service -->
+            <h4 class="card-subtitle mb-2">Managing data for a service</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">
+                    <a href="https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction"
+                       target="_blank" rel="noopener noreferrer">
+                        Using performance data to improve your service – GOV.UK Service Manual
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/"
+                       target="_blank" rel="noopener noreferrer">
+                        A guide to the data protection principles – ICO
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/data-sharing-a-code-of-practice/"
+                       target="_blank" rel="noopener noreferrer">
+                        Data sharing: a code of practice – ICO
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </section>
 </main>
+
+<!-- footer -->
+<div th:replace="fragments/footer :: app-footer"></div>
+
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous">
+</script>
+
 </body>
 </html>
+

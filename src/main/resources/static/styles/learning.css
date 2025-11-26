@@ -1,0 +1,66 @@
+
+.learning-outcomes,
+.learning-resources {
+    margin: 0 auto 2.5rem;
+}
+
+.learning-outcomes.homepage-card {
+    max-width: 900px;
+    border-radius: 8px;
+}
+
+.learning-resources.homepage-card {
+    max-width: 1100px;
+    border-radius: 8px;
+}
+
+
+.learning-resources .card-subtitle {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.learning-resources .list-group {
+    background: transparent;
+    border: 0;
+    margin-bottom: 0.5rem;
+    padding-left: 0;
+}
+
+.learning-resources .list-group-item {
+    background-color: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    margin-bottom: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.learning-resources .list-group-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--cdps-slate);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.learning-resources .list-group-item:hover {
+    background-color: #f7f9f9;
+}
+
+.learning-resources .list-group-item a:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 992px) {
+    .learning-outcomes.homepage-card,
+    .learning-resources.homepage-card {
+        max-width: 100%;
+        margin: 0 0 2rem 0;
+    }
+}
+
+
