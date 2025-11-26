@@ -46,8 +46,8 @@ public class User {
     )
     private String telephone;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt = LocalDateTime.now();
+    //@Column(name = "created_at")
+    //private LocalDateTime createdAt = LocalDateTime.now();
 
 
     public User(String username, String password, String fullName, String email, String telephone) {

@@ -40,7 +40,10 @@ public class SecurityConfig {
             "/scripts/**",
             "/styles/**",
             "/login/**",
-            "/register/**"
+            "/register/**",
+            "/teams/**",
+            "/teams/create/**",
+            "/teams/update/**"
 
     };
 
