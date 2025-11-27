@@ -16,14 +16,14 @@ public class InfoPageRepository {
 
     private final RowMapper<User> rowMapper = (rs, rowNum) -> {
         User user = new User();
-        user.setFullName(rs.getString("fullName"));
+        user.setFullName(rs.getString("full_name"));
         user.setEmail(rs.getString("email"));
         user.setTelephone(rs.getString("telephone"));
         return user;
     };
 
     public User findByUsername(String username) {
-        String sql = "SELECT fullName, email, telephone FROM users WHERE username = ?";
+        String sql = "SELECT full_name, email, telephone FROM users WHERE username = ?";
         try {
             return jdbcTemplate.queryForObject(sql, rowMapper, username);
         } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
@@ -32,7 +32,7 @@ public class InfoPageRepository {
     }
 
     public int updateContactInfoByUsername(String username, String name, String email, String telephone) {
-        String sql = "UPDATE users SET fullName = ?, email = ?, telephone = ? WHERE username = ?";
+        String sql = "UPDATE users SET full_name = ?, email = ?, telephone = ? WHERE username = ?";
         return jdbcTemplate.update(sql, name, email, telephone, username);
     }
 }

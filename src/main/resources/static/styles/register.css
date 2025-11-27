@@ -1,0 +1,147 @@
+/* password hint panel */
+.password-hint {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--cdps-slate, #175C4C);
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.4rem;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-4px);
+    transition:
+            max-height 0.25s ease-out,
+            opacity 0.2s ease-out,
+            transform 0.2s ease-out;
+}
+
+/* When active */
+.password-hint.active {
+    max-height: 220px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hint title */
+.password-hint-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cdps-slate, #175C4C);
+}
+
+/* List styling */
+.password-requirements {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+/* Base style for each requirement */
+.password-requirements li {
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    margin-bottom: 0.15rem;
+    color: #6c757d;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+/* Icon slot */
+.password-requirements li::before {
+    display: inline-block;
+    width: 1rem;
+    margin-right: 0.35rem;
+    text-align: center;
+}
+
+/* Invalid state: red cross */
+.password-requirements li.pw-invalid {
+    color: #b00020;
+}
+
+.password-requirements li.pw-invalid::before {
+    content: "✖";
+}
+
+/* Valid state: green tick */
+.password-requirements li.pw-valid {
+    color: #198754;
+    transform: translateX(1px);
+}
+
+.password-requirements li.pw-valid::before {
+    content: "✔";
+}
+
+.form-control.is-valid {
+    border-color: var(--campws-accent-green, #175C4C);
+}
+
+/* hide all client-side messages */
+.invalid-feedback {
+    display: none;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.form-control.is-invalid ~ .invalid-feedback {
+    display: none;
+}
+
+/* only show when invalid and focused */
+.form-control.is-invalid:focus ~ .invalid-feedback {
+    display: block;
+}
+
+/* make space for the eye toggle on password */
+#password {
+    padding-right: 4.2rem !important;
+}
+
+#confirmPassword {
+    padding-right: 4.2rem !important;
+}
+
+/* eye icon sits inside the input */
+.password-wrapper {
+    position: relative;
+}
+
+/* Eye toggle button inside input */
+.password-visibility-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-visibility-btn i {
+    font-size: 1.1rem;
+    color: #495057;
+    opacity: 0.8;
+    transition: opacity 0.15s ease;
+}
+
+.password-visibility-btn:hover i {
+    opacity: 1;
+}
+
+#password.form-control.is-valid,
+#password.form-control.is-invalid,
+#confirmPassword.form-control.is-valid,
+#confirmPassword.form-control.is-invalid {
+    background-image: none !important;
+}
+
+/* make space for the eye icons on both password fields */
+#password,
+#confirmPassword {
+    padding-right: 3rem !important;
+}
+
