@@ -1,0 +1,307 @@
+
+:root {
+    --gov-green: #175C4CFF;
+    --gov-black: #0b0c0c;
+    --gov-dark-grey: #505a5f;
+    --gov-light-grey: #f3f2f1;
+    --gov-white: #ffffff;
+    --focus-yellow: #ffdd00;
+    --border-color: #0b0c0c;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--gov-black);
+    background-color: var(--gov-white);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--gov-black);
+    color: var(--gov-white);
+    padding: 0; /* Padding is handled inside the container now */
+    border-bottom: 10px solid #7FFFD6;
+}
+
+.header-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column; /* This forces the nav below the logo */
+}
+
+/* Row 1: Logo styling */
+.header-logo-row {
+    padding: 1rem 0;
+}
+
+header .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--gov-white);
+    display: block;
+}
+
+
+/* Row 2: Navigation styling */
+.header-navigation {
+    border-top: 1px solid var(--gov-dark-grey);
+    padding: 0.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px; /* Space between links */
+}
+
+.header-link {
+    color: var(--gov-white);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    padding-bottom: 2px;
+}
+
+.header-link:hover {
+    color: var(--gov-white); /* Keep white on hover */
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* Optional: Style for the active link if you use a class="active" */
+.header-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Login button */
+.btn-login {
+    background-color: var(--white);
+    color: var(--cdps-slate);
+    border: 2px solid var(--cdps-slate);
+}
+
+
+.btn-login:hover,
+.btn-login:focus{
+    background-color: var(--cdps-slate);
+    color: var(--white);
+    border: 2px solid var(--cdps-slate);
+}
+
+/* --- Layout --- */
+.main-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 15px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--gov-black);
+}
+
+.hint {
+    color: var(--gov-dark-grey);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+/* GDS Style Inputs */
+input[type="text"],
+textarea {
+    width: 100%;
+    max-width: 600px;
+    padding: 8px;
+    font-size: 1.2rem;
+    border: 2px solid var(--gov-black);
+    border-radius: 0; /* No rounded corners */
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: 3px solid var(--focus-yellow);
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 2px var(--gov-black);
+}
+
+textarea {
+    height: 200px;
+    resize: vertical;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--gov-green);
+    color: var(--gov-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 10px 25px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #000; /* Hard shadow */
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+    -webkit-appearance: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--gov-green);
+}
+
+.btn-primary:focus {
+    outline: 3px solid var(--focus-yellow);
+    background-color: var(--gov-black);
+    box-shadow: 0 2px 0 #fff;
+}
+
+.btn-primary:active {
+    top: 2px;
+    box-shadow: none;
+    transform: translateY(2px);
+}
+
+/* --- Links --- */
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    color: var(--gov-black);
+    font-size: 1rem;
+    text-decoration: underline;
+}
+
+.back-link:hover {
+    color: #d30731;
+}
+
+/* --- Tables (GDS Style) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    border-spacing: 0;
+}
+
+th, td {
+    padding: 15px 20px 15px 0;
+    border-bottom: 1px solid #b1b4b6;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+td {
+    font-size: 1.1rem;
+}
+
+tr:last-child td {
+    border-bottom: 1px solid #b1b4b6;
+}
+
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #d30731; /* Red link */
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    font-family: inherit;
+}
+
+.btn-link:hover {
+    color: #d30731;
+    text-decoration: none;
+}
+
+/*split view */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 parts list, 1 part form */
+    gap: 8rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: #f3f2f1;
+    padding: 1.5rem;
+    border-top: 5px solid #7FFFD6;
+}
+
+/* --- Validation Errors --- */
+
+/* The Red text message */
+.error-message {
+    color: #d30731; /* Standard Error Red */
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* The Red border on the left of the group */
+.form-group-error {
+    border-left: 5px solid #d30731;
+    padding-left: 15px;
+    margin-left: -15px;
+}
+
+.action-cell {
+    display: flex;
+    gap: 15px;
+    align-items: baseline;
+}
+
+.action-cell form {
+    margin: 0;
+    padding: 0;
+    display: inline;
+}
+
+
+a.edit-link {
+    color: #175C4C; /* Gov Green */
+    font-weight: 700;
+    text-decoration: underline;
+}

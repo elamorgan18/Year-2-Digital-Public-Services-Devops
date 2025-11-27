@@ -1,12 +1,11 @@
 USE digital_skills_wales;
 
 
-INSERT INTO outcome (title, description) VALUES ("Building a Team", "Bringing together the right people and defining clear roles so teams work effectively");
-INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "Understanding how users move through a service and shaping each step to make the experience efficient");
-INSERT INTO outcome (title, description) VALUES ("Designing Content", "Creating clear, accessible and bilingual content that helps users complete their tasks");
-INSERT INTO outcome (title, description) VALUES ("Managing a service", "Overseeing a digital service so it delivers value, meets standards and keeps improving over time");
-INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Selecting and maintaining the technology that supports a secure and dependable service");
-INSERT INTO outcome (title, description) VALUES ("Managing data for a service", "Ensuring service data is accurate, protected and used responsibly to support informed decisions");
+INSERT INTO outcome (title, description) VALUES ("Building a Team", "building a team description");
+INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "designing a user journey description");
+INSERT INTO outcome (title, description) VALUES ("Deigning Content", "Designing content description");
+INSERT INTO outcome (title, description) VALUES ("Managing a service", "Managing a service description");
+INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Managing technolofy for a service description");
 
 
 INSERT INTO digital_service_standard (title, description) VALUES ("Focus on the current and future wellbeing of people in Wales", "description of this");
@@ -82,8 +81,6 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 9);
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
 
-INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (6, 10);
-
 
 
 -- inserting the transferable skills
@@ -120,7 +117,7 @@ INSERT INTO transferable_skills (title, description) VALUES ("Influencing", "Abi
 
 -- Inserts for connecting the assessment item to the transferable skill related to them
 
---assessment item 1
+-- assessment item 1
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 5);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 1);
 INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferable_skills_id) VALUES (1, 4);
@@ -164,7 +161,7 @@ INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
 
 -- robbie password - user
 -- admin password - admin
-INSERT INTO users (id, username, password, email, fullName, telephone) VALUES
+INSERT INTO users (id, username, password, email, full_name, telephone) VALUES
                                             (1, 'robbie11', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
                                             (2, 'adminuser', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'admin@example.com', 'Admin User', '+442912345678');
 
@@ -173,3 +170,13 @@ INSERT INTO users_roles (user_id, role_id) VALUES (1, 1);
 
 -- Admin User has admin role
 INSERT INTO users_roles (user_id, role_id) VALUES (2, 2);
+
+INSERT INTO teams (title, description)
+VALUES ('Human Resources', 'Staffing and employee relations'),
+       ('Finance', 'Budgeting, payroll, and accounts'),
+       ('IT Support', 'Internal technical assistance'),
+       ('Service Design', 'Designing user journeys'),
+       ('Operations', 'Day-to-day logistics'),
+       ('Data Team', 'Analytics and reporting'),
+       ('Cyber Security', 'Protecting systems and data'),
+       ('Legal', 'Compliance and contracts');

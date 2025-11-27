@@ -5,9 +5,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+
+@Entity
+@Table(name = "users")
 @Data
 @Getter
 @Setter
@@ -15,6 +18,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "{user.username.notblank}")
@@ -26,6 +31,7 @@ public class User {
     private String password;
 
     @NotBlank(message = "{user.fullname.notblank}")
+    // FIX: Removed @Column(name = "fullName") to allow JPA to default to full_name
     private String fullName;
 
     @NotBlank(message = "{user.email.notblank}")
@@ -40,8 +46,9 @@ public class User {
     )
     private String telephone;
 
+    // FIX: Marked as @Transient to ensure it is not included in the SQL SELECT query
+    @Transient
     private LocalDateTime createdAt = LocalDateTime.now();
-
 
 
     public User(String username, String password, String fullName, String email, String telephone) {
@@ -50,6 +57,5 @@ public class User {
         this.fullName = fullName;
         this.email = email;
         this.telephone = telephone;
-
     }
 }
