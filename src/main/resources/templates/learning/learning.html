@@ -11,20 +11,18 @@
             crossorigin="anonymous"
     />
 
-    <!-- Shared styles -->
     <link rel="stylesheet" th:href="@{/styles/campws-colours.css}"/>
     <link rel="stylesheet" th:href="@{/styles/campws.css}"/>
     <link rel="stylesheet" th:href="@{/styles/homepage.css}"/>
     <link rel="stylesheet" th:href="@{/styles/assessment.css}"/>
 
-    <!-- Page-specific styles -->
     <link rel="stylesheet" th:href="@{/styles/learning.css}"/>
 </head>
 
 <body class="homepage-body d-flex flex-column min-vh-100">
 
-<!-- Shared header -->
-<div th:replace="fragments/header :: app-header"></div>
+<!-- header -->
+<div th:replace="~{fragments/header :: app-header}"></div>
 
 <main class="container homepage-main flex-grow-1">
 
@@ -49,7 +47,7 @@
                 </p>
             </li>
 
-            <!-- Optional: fallback if there are no outcomes -->
+            <!-- fallback if there are no outcomes -->
             <li class="list-group-item text-muted"
                 th:if="${#lists.isEmpty(outcomes)}">
                 No learning outcomes are available at the moment.
@@ -209,7 +207,8 @@
 </main>
 
 <!-- footer -->
-<div th:replace="fragments/footer :: app-footer"></div>
+<div th:replace="~{fragments/footer :: app-footer}"></div>
+
 
 <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
