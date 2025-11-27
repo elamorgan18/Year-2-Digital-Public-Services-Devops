@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Results - Capabilities Report</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+            crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
+    <link rel="stylesheet" th:href="@{/styles/campws.css}">
+    <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<th:block th:replace="~{fragments/header :: app-header}"></th:block>
+
+<main class="container my-5 flex-grow-1">
+
+    <h1 class="mb-3 text-black border-bottom pb-2">Digital Capabilities Assessment Results</h1>
+    <p class="lead text-secondary mb-3">Review your skill profile against the Digital Service Standard.</p>
+
+    <div class="alert alert-secondary bg-light border-cdps-slate mb-5">
+        <i class="bi bi-person-circle me-2"></i>
+        <span th:text="|Assessment for ${#authentication.name} on ${#dates.format(#dates.createNow(), 'dd MMMM yyyy')}|">
+            Assessment for [User Name] on [Date]
+        </span>
+    </div>
+
+    <section class="mb-5">
+        <h2 class="fs-4 mb-4"><i class="bi bi-list-check me-2 text-primary"></i>Detailed Capability Breakdown</h2>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="result-panel-card panel-strength">
+                    <h3 class="fs-5 text-black mb-3">✅ Your Strengths</h3>
+                    <p class="text-muted small">Skills where your capabilities meet or exceed the Standard.</p>
+                    <ul class="skill-list">
+                        <li th:each="strength : ${strengthsList}">
+                            <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                            <strong th:text="${strength.name}">User-Centred Design</strong>
+                            <span class="badge rounded-pill bg-success-subtle text-success float-end" th:text="${strength.level}">Proficient</span>
+                        </li>
+                        <li th:if="${#lists.isEmpty(strengthsList)}"><i class="bi bi-info-circle me-2"></i>No strengths identified yet!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="result-panel-card panel-weakness">
+                    <h3 class="fs-5 text-black mb-3">⚠️ Areas for Development</h3>
+                    <p class="text-muted small">Skills with a gap against the required standard. Focus learning here.</p>
+                    <ul class="skill-list">
+                        <li th:each="weakness : ${weaknessList}">
+                            <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>
+                            <strong th:text="${weakness.name}">Advanced Cloud Infrastructure</strong>
+                            <span class="badge rounded-pill bg-danger-subtle text-danger float-end" th:text="${weakness.gapDescription}">Significant Gap</span>
+                        </li>
+                        <li th:if="${#lists.isEmpty(weaknessList)}"><i class="bi bi-info-circle me-2"></i>Congratulations, no major gaps identified!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<th:block th:replace="~{fragments/footer :: app-footer}"></th:block>
+
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous">
+</script>
+
+</body>
+</html>
