@@ -82,4 +82,10 @@ public class TeamController {
         teamService.deleteTeam(id);
         return "redirect:/teams";
     }
+
+
+    @GetMapping("/manage-my-teams")
+    public String manageMyTeams(Model model) {
+        return "/teams/manage-team-members";
+    }
 }
