@@ -158,18 +158,47 @@ INSERT INTO assessment_item_transferable_skills (assessment_item_id, transferabl
 
 INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
 INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
+INSERT INTO roles (id, name) VALUES (3,'ROLE_MANAGER');
 
 -- robbie password - user
 -- admin password - admin
+-- team manager 1 password - Password!123
+-- team manager 2 password - Password!456
+-- team manager 3 password - Password!789
+
 INSERT INTO users (id, username, password, email, full_name, telephone) VALUES
                                             (1, 'robbie11', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
-                                            (2, 'adminuser', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'admin@example.com', 'Admin User', '+442912345678');
+                                            (2, 'adminuser', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'admin@example.com', 'Admin User', '+442912345678'),
+                                            (3,'teammanager1', '$2a$10$u1.5ZvmDkF35Ymjkxh9Cv.5Jjt5rQHImky2HXGZWyaXdjVNQwfnZK', 'teammanager1@gmail.com', 'Team Manager 1', '+447485493849'),
+                                            (4,'teammanager2', '$2a$10$5hDeqTEJO3TYIm7QCqik7uK8kPaXHevTUmioQKQSosEWdwqfQQlTy', 'teammanager2@gmail.com', 'Team Manager 2', '+447485493867'),
+                                            (5,'teammanager3', '$2a$10$o09kK5PhhKj9N8tDGGUYMuqBUdkWiJ9lkyOhEB1JwQFN/eogqBSl.', 'teammanager3@gmail.com', 'Team Manager 3', '+447485493843');
+
+-- additional users inserts
+INSERT INTO users (id, username, password, email, full_name, telephone) VALUES
+                                            (6, 'user1', '$2a$10$K4ncvP0qB8aw6UKqRHwzH.7R9Qqf2pTnV1GK6xQy5VCCX7YbRz5ve', 'user1@example.com', 'User One', '+447512345678'),
+                                            (7, 'user2', '$2a$10$w9mTaP2Yj8Q6hA3wO3fTsOa7GJ6bD9oWJx6pI6xBfWcKfS9xL1nce', 'user2@example.com', 'User Two', '+447523456789'),
+                                            (8, 'user3', '$2a$10$eG4rTcX9rUuB2eIYcZy9Y.8bZC30mXpazXyS8.9XkXcZ1yS7Q3Q2y', 'user3@example.com', 'User Three', '+447534567891'),
+                                            (9, 'user4', '$2a$10$H5rGcP4kJ7tW6XUeQxL2Q.Ok4F31yD7G8uW9jXyTqQ0B5bLkS3Oae', 'user4@example.com', 'User Four', '+447545678912'),
+                                            (10, 'user5', '$2a$10$N2cDfE7pM5qA8BNeXcP3F.0P1B9jW2fUoJmL8rXfOqV6ZsBvWbYDe', 'user5@example.com', 'User Five', '+447556789123');
 
 -- Rob Bryan is a normal user
 INSERT INTO users_roles (user_id, role_id) VALUES (1, 1);
 
+-- Additional users role assignment (role_id = 1 for normal users)
+INSERT INTO users_roles (user_id, role_id) VALUES
+                                               (6, 1),
+                                               (7, 1),
+                                               (8, 1),
+                                               (9, 1),
+                                               (10, 1);
+
 -- Admin User has admin role
 INSERT INTO users_roles (user_id, role_id) VALUES (2, 2);
+
+-- Team Manager has manager role
+INSERT INTO users_roles (user_id, role_id) VALUES (3, 3);
+INSERT INTO users_roles (user_id, role_id) VALUES (4, 3);
+INSERT INTO users_roles (user_id, role_id) VALUES (5, 3);
 
 INSERT INTO teams (title, description)
 VALUES ('Human Resources', 'Staffing and employee relations'),
@@ -180,3 +209,40 @@ VALUES ('Human Resources', 'Staffing and employee relations'),
        ('Data Team', 'Analytics and reporting'),
        ('Cyber Security', 'Protecting systems and data'),
        ('Legal', 'Compliance and contracts');
+
+INSERT INTO team_managers (team_id, user_id) VALUES
+                                                 (1, 3), -- Manager 1
+                                                 (2, 3), -- Manager 1
+                                                 (3, 4), -- Manager 2
+                                                 (4, 4), -- Manager 2
+                                                 (5, 5), -- Manager 3
+                                                 (6, 5), -- Manager 3
+                                                 (7, 3), -- Manager 1
+                                                 (8, 4); -- Manager 2
+
+INSERT INTO team_users (team_id, user_id) VALUES
+
+-- Human Resources
+(1, 6),  -- User One
+(1, 7),  -- User Two
+
+-- Finance
+(2, 8),  -- User Three
+
+-- IT Support
+(3, 9),  -- User Four
+
+-- Service Design
+(4, 10), -- User Five
+
+-- Operations
+(5, 6),  -- User One
+
+-- Data Team
+(6, 7),  -- User Two
+
+-- Cyber Security
+(7, 8),  -- User Three
+
+-- Legal
+(8, 9);  -- User Four
