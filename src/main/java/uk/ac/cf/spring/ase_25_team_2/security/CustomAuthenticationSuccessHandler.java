@@ -4,6 +4,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import java.io.IOException;
@@ -14,6 +15,20 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
         System.out.println("Authentication Success Handler: " + authentication.getName());
 
-        response.sendRedirect("/homepage");
+        // Get first user role
+        String role = authentication.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .findFirst()
+                .orElse("");
+
+        // Redirect depending on role
+        if (role.equals("ROLE_MANAGER")) {
+            response.sendRedirect("/manager/homepage");
+        } else if (role.equals("ROLE_ADMIN")) {
+            response.sendRedirect("/admin/homepage");
+        } else {
+            response.sendRedirect("/homepage");
+        }
     }
 }

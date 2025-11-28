@@ -40,10 +40,8 @@ public class SecurityConfig {
             "/scripts/**",
             "/styles/**",
             "/login/**",
-            "/register/**",
-            "/teams/**",
-            "/teams/create/**",
-            "/teams/update/**"
+            "/register/**"
+
 
     };
 
@@ -52,8 +50,12 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/homepage",  "/transferable-skills", "/assessment/dashboard")
+                        .requestMatchers("/homepage",  "/transferable-skills", "/assessment/dashboard", "/results", "/learning", "/assessment/", "/assessment/question/", "/assessment/submit", "/personal-details")
                         .hasAuthority("ROLE_USER")
+                        .requestMatchers("/manager/homepage", "/teams/manage-my-teams")
+                        .hasAuthority("ROLE_MANAGER")
+                        .requestMatchers("/admin/homepage", "/teams", "/teams/create/**", "/teams/update/**")
+                        .hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
