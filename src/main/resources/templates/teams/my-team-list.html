@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>My Teams</title>
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
 </head>
 <body>
+<div th:replace="~{fragments/manager-header :: header(activePage='my-teams')}"></div>
 
+<div class="main-container">
+    <h1>My Managed Teams</h1>
+
+    <p th:if="${myTeams.empty}">You are not the manager of any teams yet.</p>
+
+    <table th:if="${!myTeams.empty}">
+        <thead>
+        <tr>
+            <th>Team Name</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="team : ${myTeams}">
+            <td th:text="${team.title}">Finance</td>
+            <td th:text="${team.description}">Desc</td>
+            <td>
+                <a th:href="@{/teams/manage-my-teams/{id}(id=${team.id})}" class="btn-primary"
+                   style="margin-top:0; font-size: 1rem; padding: 5px 15px;">
+                    Manage Members
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 </body>
 </html>

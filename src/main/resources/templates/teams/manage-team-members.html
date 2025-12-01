@@ -1,12 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Manage Team Members</title>
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
 </head>
 <body>
+<div th:replace="~{fragments/manager-header :: header(activePage='my-teams')}"></div>
 
-<h1> Manage team members page!</h1>
+<div class="main-container">
+    <h1 th:text="'Manage: ' + ${team.title}">Manage Team</h1>
+    <p class="hint" th:text="${team.description}">Team Description</p>
 
+    <div class="dashboard-grid">
+
+        <!-- LEFT COLUMN: Existing Members -->
+        <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Current Team Members</h2>
+
+            <p th:if="${currentMembers.empty}">No users in this team currently.</p>
+
+            <table th:if="${!currentMembers.empty}">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${currentMembers}">
+                    <td th:text="${user.fullName}">Robbie</td>
+                    <td th:text="${user.email}">r@example.com</td>
+                    <td class="action-cell">
+                        <form th:action="@{/teams/manage-my-teams/{tid}/remove(tid=${team.id})}" method="post">
+                            <input type="hidden" name="userId" th:value="${user.id}" />
+                            <button type="submit" class="btn-link">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN: Add New Member -->
+        <div class="panel">
+            <h2 style="font-size: 1.5rem; margin-top:0;">Add User</h2>
+            <p class="hint">Select a user to add to this team.</p>
+
+            <div th:if="${param.error != null and param.error[0] == 'no_user_selected'}"
+                 class="error-message"
+                 style="color: #d30731; font-weight: bold; margin-bottom: 15px;">
+                Please select a user from the list.
+            </div>
+
+            <form th:action="@{/teams/manage-my-teams/{tid}/add(tid=${team.id})}" method="post">
+                <div class="form-group">
+                    <label for="userId">Select User</label>
+                    <select id="userId" name="userId"
+                            style="width: 100%; padding: 8px; font-size: 1.1rem; border: 2px solid #0b0c0c;">
+                        <option value="" disabled selected>-- Select a user --</option>
+                        <option th:each="u : ${availableUsers}"
+                                th:value="${u.id}"
+                                th:text="${u.fullName} + ' (' + ${u.username} + ')'">
+                            User Name
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Add to Team</button>
+            </form>
+        </div>
+
+    </div>
+
+    <a th:href="@{/teams/manage-my-teams}" class="back-link">Back to my teams</a>
+</div>
 </body>
 </html>

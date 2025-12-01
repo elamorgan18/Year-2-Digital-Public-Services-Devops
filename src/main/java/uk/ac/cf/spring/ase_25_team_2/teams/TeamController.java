@@ -86,13 +86,6 @@ public class TeamController {
     }
 
 
-
-
-//    @GetMapping("/manage-my-teams")
-//    public String manageMyTeams(Model model) {
-//        return "/teams/manage-team-members";
-//    }
-
     /**
      * List teams managed by the current user
      */
@@ -130,10 +123,21 @@ public class TeamController {
      * Add user to team
      */
     @PostMapping("/manage-my-teams/{teamId}/add")
-    public String addMember(@PathVariable Long teamId, @RequestParam Long userId, Principal principal) {
-        if (teamService.isManager(teamId, principal.getName())) {
-            teamService.addMember(teamId, userId);
+    public String addMember(@PathVariable Long teamId,
+                            @RequestParam(value = "userId", required = false) Long userId,
+                            Principal principal) {
+
+        try {
+            // Check security permissions
+            if (principal != null && teamService.isManager(teamId, principal.getName())) {
+                // Call service (Service now handles the null check)
+                teamService.addMember(teamId, userId);
+            }
+        } catch (IllegalArgumentException e) {
+            // Catch the service error and redirect with the error flag
+            return "redirect:/teams/manage-my-teams/" + teamId + "?error=no_user_selected";
         }
+
         return "redirect:/teams/manage-my-teams/" + teamId;
     }
 

@@ -51,11 +51,16 @@ public class TeamServiceImpl implements TeamService {
     }
 
     public void addMember(Long teamId, Long userId) {
+        if (userId == null) {
+            throw new IllegalArgumentException("User ID cannot be null");
+        }
+
         teamRepository.addUserToTeam(teamId, userId);
     }
 
     public void removeMember(Long teamId, Long userId) {
         teamRepository.removeUserFromTeam(teamId, userId);
+
     }
 
     public boolean isManager(Long teamId, String username) {
