@@ -85,7 +85,6 @@ public class TeamController {
         return "redirect:/teams";
     }
 
-
     /**
      * List teams managed by the current user
      */
