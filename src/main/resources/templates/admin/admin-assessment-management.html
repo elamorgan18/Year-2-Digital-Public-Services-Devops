@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Management - Digital Public Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/admin-header :: header}"></div>
+
+<main class="main-container">
+    <h1>Assessment Management</h1>
+
+    <div class="dashboard-grid">
+
+        <!-- LEFT COLUMN: LIST -->
+        <section>
+            <h2 style="margin-top:0">Existing Assessments</h2>
+
+            <div th:if="${assessments.empty}" style="padding: 1rem; background: #f3f2f1;">
+                <p>No assessments found yet.</p>
+            </div>
+
+            <table th:unless="${assessments.empty}">
+                <thead>
+                <tr>
+                    <th>Assessment Name</th>
+                    <th>Questions</th>
+                    <th>Action</th>
+                </tr>
+
+                </thead>
+                <tbody>
+                <tr th:each="assessment : ${assessments}">
+                    <td th:text="${assessment.title}" style="font-weight:bold;"></td>
+                    <td th:text="${assessment.questionCount} + ' questions'"></td>
+                    <td>
+                        <div class="action-cell">
+
+                            <!-- Edit Link -->
+                            <a th:href="@{/admin/assessments/edit/{id}(id=${assessment.id})}" class="edit-link">
+                                Edit
+                            </a>
+
+                            <!-- Delete Button -->
+                            <button type="button" class="btn-link">Delete</button>
+
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- RIGHT COLUMN: CREATE FORM -->
+        <aside id="form-section">
+            <div class="panel" style="border-top: 5px solid #7FFFD6;">
+
+                <h2 style="margin-top:0">Create New Assessment</h2>
+
+                <form>
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="title">Assessment title</label>
+                        <input type="text" id="title" disabled />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" disabled
+                                  style="width:100%; height:100px; padding:0.5rem;"></textarea>
+                    </div>
+
+                    <!-- Button -->
+                    <button type="button" class="btn-primary" style="width:100%;" disabled>
+                        Add Assessment
+                    </button>
+
+                </form>
+            </div>
+        </aside>
+
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a th:href="@{/admin/homepage}" class="back-link">← Back to Admin Homepage</a>
+    </div>
+
+</main>
+
+</body>
+</html>

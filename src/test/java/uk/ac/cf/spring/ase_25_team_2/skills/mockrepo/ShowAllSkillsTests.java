@@ -8,7 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkills;
-import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsRepositoryImpl;
+import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsRepository;
 import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsService;
 
 
@@ -27,7 +27,7 @@ public class ShowAllSkillsTests {
     private TransferableSkillsService skillService;
 
     @MockitoBean
-    private TransferableSkillsRepositoryImpl skillRepositoryImpl;
+    private TransferableSkillsRepository skillRepositoryImpl;
 
     @Test
     public void testViewSkills() {
