@@ -1,0 +1,38 @@
+/*
+ * --- Team Details Page Styles ---
+ */
+
+.team-info-card {
+    border-left: 8px solid var(--cdps-dark-slate);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Individual Member Card Styles */
+.member-card {
+    background-color: var(--cdps-slate) !important;
+    color: var(--white);
+    border-radius: 8px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--cdps-dark-slate);
+}
+
+/* Hover effect */
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.member-card h5 {
+    font-weight: 700;
+    margin-bottom: 2px;
+    font-size: 1.15rem;
+    color: var(--cdps-light-text);
+}
+
+.member-card p {
+    color: var(--cdps-light-text);
+    opacity: 0.8;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
