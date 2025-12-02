@@ -85,13 +85,6 @@
       </a>
 
       <div class="d-flex gap-3">
-
-        <a th:if="${currentIndex > 0}"
-           th:href="@{'/assessment/question/' + (${currentIndex} - 1) + '?outcomeId=' + ${outcomeId}}"
-           class="btn btn-outline-cdps-slate border-2 rounded-pill fw-bold">
-          Previous
-        </a>
-
         <button type="submit" id="nextButton" class="btn bg-cdps-slate text-white border-2 rounded-pill fw-bold"
                 th:disabled="${previousAnswer == null}">
           <span th:if="${currentIndex + 1 < totalQuestions}">Next</span>
@@ -127,15 +120,9 @@
         // Enable button immediately on selection
         nextButton.disabled = false;
 
-        // Submit form automatically to save the answer before moving on
-        // This meets the requirement to save the status as soon as an answer is picked.
-        document.getElementById('questionForm').submit();
+        // AUTO-SUBMIT REMOVED: The user must now click "Next" manually.
       });
     });
-
-    // 4. Handle Exit Button logic
-    // NOTE: The server-side logic now needs to be modified to handle setting
-    // the status of the entire assessment (Completed vs. Not Started) on the dashboard.
   });
 </script>
 </body>

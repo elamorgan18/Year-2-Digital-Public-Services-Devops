@@ -23,8 +23,13 @@ body {
 header {
     background-color: var(--gov-black);
     color: var(--gov-white);
-    padding: 0; /* Padding is handled inside the container now */
+    padding: 0;
     border-bottom: 10px solid #7FFFD6;
+}
+
+header.manager-mode {
+    background-color: #2b2b2b;
+    border-bottom-color: #175C4CFF;
 }
 
 .header-container {
@@ -304,4 +309,78 @@ a.edit-link {
     color: #175C4C; /* Gov Green */
     font-weight: 700;
     text-decoration: underline;
+}
+
+/* --- Team Management Panel Specifics --- */
+
+.team-manage-panel-title {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+/* Filter Section Container */
+.team-manage-filter-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #b1b4b6;
+}
+
+/* Filter Label */
+.team-manage-filter-label {
+    display: block;
+    font-size: 1rem;
+    color: #505a5f; /* Gov Dark Grey */
+    margin-bottom: 5px;
+}
+
+/* Flex Wrapper for Input + Button */
+.team-manage-filter-row {
+    display: flex;
+    gap: 5px;
+}
+
+/* The Filter Input Field */
+.team-manage-filter-input {
+    flex-grow: 1;
+    min-width: 0;
+    padding: 6px;
+    font-size: 1rem;
+    border: 2px solid #505a5f;
+    border-radius: 0;
+}
+
+.team-manage-filter-input::placeholder {
+    font-size: 0.85rem;
+    opacity: 1;
+}
+
+/* The Filter Button (Secondary Grey Action) */
+.team-manage-filter-btn {
+    background-color: #505a5f;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: not-allowed; /* Shows it is disabled for now */
+    font-family: inherit;
+}
+
+.team-manage-filter-btn:hover {
+    background-color: #383f43; /* Slightly darker on hover */
+}
+
+/* The User Dropdown Select */
+.team-manage-user-select {
+    width: 100%;
+    padding: 8px;
+    font-size: 1.1rem;
+    border: 2px solid #0b0c0c;
+    border-radius: 0;
+    background-color: #ffffff;
+}
+
+/* The Main 'Add to Team' Button */
+.team-manage-add-submit-btn {
+    width: 100%;
+    margin-top: 1rem;
 }

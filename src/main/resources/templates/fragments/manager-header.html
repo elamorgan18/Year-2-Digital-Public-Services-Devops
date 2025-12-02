@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header" class="manager-mode">
+  <div class="header-container">
+    <div class="header-logo-row">
+      <a href="/" class="logo">Team Manager | Digital Public Services Wales</a>
+    </div>
+    <nav class="header-navigation">
+      <ul class="nav-list">
+        <!-- Added logic to keep 'active' class only when appropriate -->
+        <li>
+          <a href="/teams/manage-my-teams"
+             class="header-link"
+             th:classappend="${activePage == 'my-teams'} ? 'active'">
+            My Teams
+          </a>
+        </li>
+      </ul>
+      <div class="header-user">
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+          <button class="btn-login" style="cursor: pointer;">Log Out</button>
+        </form>
+      </div>
+    </nav>
+  </div>
+</header>
+
+</body>
+</html>

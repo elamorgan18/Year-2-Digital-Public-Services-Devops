@@ -6,6 +6,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @Controller
 @RequestMapping("/teams")
 public class TeamController {
@@ -83,9 +85,69 @@ public class TeamController {
         return "redirect:/teams";
     }
 
-
+    /**
+     * List teams managed by the current user
+     */
     @GetMapping("/manage-my-teams")
-    public String manageMyTeams(Model model) {
-        return "/teams/manage-team-members";
+    public String manageMyTeams(Model model, Principal principal) {
+        if (principal == null) return "redirect:/login";
+
+        // Get teams for this manager
+        model.addAttribute("myTeams", teamService.getTeamsByManager(principal.getName()));
+
+        return "teams/my-team-list";
+    }
+
+    /**
+     * View members of a specific team
+     */
+    @GetMapping("/manage-my-teams/{id}")
+    public String viewTeamMembers(@PathVariable Long id, Model model, Principal principal) {
+        if (principal == null) return "redirect:/login";
+
+        // Check if logged-in user manages this team
+        if (!teamService.isManager(id, principal.getName())) {
+            return "redirect:/teams/manage-my-teams?error=access_denied";
+        }
+
+        Team team = teamService.getTeamById(id);
+        model.addAttribute("team", team);
+        model.addAttribute("currentMembers", teamService.getTeamMembers(id));
+        model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
+
+        return "teams/manage-team-members";
+    }
+
+    /**
+     * Add user to team
+     */
+    @PostMapping("/manage-my-teams/{teamId}/add")
+    public String addMember(@PathVariable Long teamId,
+                            @RequestParam(value = "userId", required = false) Long userId,
+                            Principal principal) {
+
+        try {
+            // Check security permissions
+            if (principal != null && teamService.isManager(teamId, principal.getName())) {
+                // Call service (Service now handles the null check)
+                teamService.addMember(teamId, userId);
+            }
+        } catch (IllegalArgumentException e) {
+            // Catch the service error and redirect with the error flag
+            return "redirect:/teams/manage-my-teams/" + teamId + "?error=no_user_selected";
+        }
+
+        return "redirect:/teams/manage-my-teams/" + teamId;
+    }
+
+    /**
+     * Remove user from team
+     */
+    @PostMapping("/manage-my-teams/{teamId}/remove")
+    public String removeMember(@PathVariable Long teamId, @RequestParam Long userId, Principal principal) {
+        if (teamService.isManager(teamId, principal.getName())) {
+            teamService.removeMember(teamId, userId);
+        }
+        return "redirect:/teams/manage-my-teams/" + teamId;
     }
 }
