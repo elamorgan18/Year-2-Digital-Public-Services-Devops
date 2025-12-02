@@ -6,13 +6,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.jdbc.JdbcDaoImpl;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -52,7 +49,7 @@ public class SecurityConfig {
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/homepage",  "/transferable-skills", "/assessment/dashboard", "/results", "/learning", "/assessment/", "/assessment/question/", "/assessment/submit", "/personal-details")
                         .hasAuthority("ROLE_USER")
-                        .requestMatchers("/manager/homepage", "/teams/manage-my-teams")
+                        .requestMatchers("/manager/homepage", "/teams/manage-my-teams/**")
                         .hasAuthority("ROLE_MANAGER")
                         .requestMatchers("/admin/homepage", "/teams", "/teams/create/**", "/teams/update/**", "/admin/assessments/**")
                         .hasAuthority("ROLE_ADMIN")
@@ -76,7 +73,6 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable);
 
 
-        ;
         return http.build();
     }
 

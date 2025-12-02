@@ -1,5 +1,7 @@
 package uk.ac.cf.spring.ase_25_team_2.teams;
 
+import uk.ac.cf.spring.ase_25_team_2.users.User;
+
 import java.util.List;
 
 public interface TeamService {
@@ -13,4 +15,11 @@ public interface TeamService {
     void deleteTeam(Long id);
 
     void updateTeam(Team team);
+
+    List<Team> getTeamsByManager(String username);
+    List<User> getTeamMembers(Long teamId);
+    List<User> getAvailableUsers(Long teamId);
+    void addMember(Long teamId, Long userId);
+    void removeMember(Long teamId, Long userId);
+    boolean isManager(Long teamId, String username);
 }

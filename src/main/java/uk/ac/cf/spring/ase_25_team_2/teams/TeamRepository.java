@@ -1,5 +1,7 @@
 package uk.ac.cf.spring.ase_25_team_2.teams;
 
+import uk.ac.cf.spring.ase_25_team_2.users.User;
+
 import java.util.List;
 
 public interface TeamRepository {
@@ -9,5 +11,12 @@ public interface TeamRepository {
     void save(Team team);
     void update(Team team);
     void delete(Long id);
+
+    List<Team> findTeamsByManager(String username);
+    List<User> findUsersByTeamId(Long teamId);
+    List<User> findUsersNotOnTeam(Long teamId);
+    void addUserToTeam(Long teamId, Long userId);
+    void removeUserFromTeam(Long teamId, Long userId);
+    boolean isManagerOfTeam(Long teamId, String username);
 
 }
