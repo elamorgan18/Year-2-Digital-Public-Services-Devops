@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Assessment Section Complete</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
+  <link rel="stylesheet" th:href="@{/styles/campws.css}">
+  <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+</head>
+<body class="bg-light d-flex justify-content-center pt-5">
+
+<div class="card shadow-lg border-2 border-dark rounded-3 mb-5" style="width: 1000px; min-height: 500px;">
+
+  <div class="card-header bg-light d-flex justify-content-between align-items-center border-bottom border-dark">
+    <h2 class="h6 fw-bold mb-0 text-black">Section Complete</h2>
+    <div class="progress rounded-pill" style="width: 120px; height: 24px;">
+      <div class="progress-bar bg-success position-relative" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+        <div class="position-absolute w-100 h-100 text-center fw-bold" style="line-height: 24px; font-size: 12px; color: white;">100%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body p-5 flex-grow-1 d-flex flex-column justify-content-center align-items-center text-center">
+    <div class="mb-4">
+      <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+    </div>
+
+    <h1 class="h3 text-black fw-bold mb-2">Well Done!</h1>
+    <p class="description text-secondary mb-4 fs-5">
+      You have answered all questions for the <strong th:text="${outcomeTitle}">Outcome</strong> section.
+    </p>
+    <p class="text-muted">
+      Your responses have been saved. You can now return to the dashboard to continue with other sections or review your results.
+    </p>
+  </div>
+
+  <div class="card-footer bg-white border-top border-dark d-flex justify-content-between p-5 mt-auto">
+
+    <div class="d-flex gap-3">
+      <a th:href="@{/assessment/dashboard}"
+         class="btn bg-cdps-slate text-white border-2 rounded-pill fw-bold">
+        Submit & Return to Dashboard
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
