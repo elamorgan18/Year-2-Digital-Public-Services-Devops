@@ -22,3 +22,4 @@ public class AssessmentItemServiceImpl implements AssessmentItemService {
         return repository.count();
     }
 }
+
