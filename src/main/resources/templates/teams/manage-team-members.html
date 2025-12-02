@@ -1,12 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Manage Team Members</title>
+    <!-- Ensure the path matches your project structure -->
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
 </head>
 <body>
+<!-- Header Fragment -->
+<div th:replace="~{fragments/manager-header :: header(activePage='my-teams')}"></div>
 
-<h1> Manage team members page!</h1>
+<div class="main-container">
+    <h1 th:text="'Manage: ' + ${team.title}">Manage Team</h1>
+    <p class="hint" th:text="${team.description}">Team Description</p>
 
+    <!-- SECTION 1: PEOPLE MANAGEMENT -->
+    <div class="dashboard-grid">
+
+        <!-- LEFT COLUMN: Existing Members -->
+        <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Current Team Members</h2>
+
+            <p th:if="${#lists.isEmpty(currentMembers)}">No users in this team currently.</p>
+
+            <table th:if="${not #lists.isEmpty(currentMembers)}">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${currentMembers}">
+                    <td th:text="${user.fullName}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td class="action-cell">
+                        <form th:action="@{/teams/manage-my-teams/{tid}/remove(tid=${team.id})}" method="post">
+                            <input type="hidden" name="userId" th:value="${user.id}" />
+                            <button type="submit" class="btn-link">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN: Add New Member -->
+        <div class="panel">
+            <h2 style="font-size: 1.5rem; margin-top:0;">Add User</h2>
+
+            <!-- NEW: Search by Skill Filter (Future Sprint) -->
+            <div class="team-manage-filter-section">
+                <label for="skillSearch" class="team-manage-filter-label">Filter list by skill (TODO)</label>
+
+                <div class="team-manage-filter-row">
+                    <!-- Input -->
+                    <input type="text" id="skillSearch"
+                           class="team-manage-filter-input"
+                           placeholder="e.g. Decision-Making">
+
+                    <!-- Search Button (Secondary Style) -->
+                    <button type="button"
+                            class="team-manage-filter-btn"
+                            title="Logic coming in future sprint">
+                        Filter
+                    </button>
+                </div>
+            </div>
+
+
+            <p class="hint">Select a user to add to this team.</p>
+
+            <div th:if="${param.error != null and param.error[0] == 'no_user_selected'}"
+                 class="error-message"
+                 style="color: #d30731; font-weight: bold; margin-bottom: 15px;">
+                Please select a user from the list.
+            </div>
+
+            <form th:action="@{/teams/manage-my-teams/{tid}/add(tid=${team.id})}" method="post">
+                <div class="form-group">
+                    <label for="userId">Select User</label>
+                    <select id="userId" name="userId"
+                            style="width: 100%; padding: 8px; font-size: 1.1rem; border: 2px solid #0b0c0c;">
+                        <option value="" disabled selected>-- Select a user --</option>
+                        <option th:each="u : ${availableUsers}"
+                                th:value="${u.id}"
+                                th:text="${u.fullName}">
+
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Add to Team</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- VISUAL SEPARATOR -->
+    <hr style="margin: 3rem 0; border: 0; border-top: 1px solid #b1b4b6;" />
+
+    <!-- SECTION 2: SKILLS ANALYSIS (Placeholders for Future Sprint) -->
+    <div class="dashboard-grid">
+
+        <!-- LEFT COLUMN: Skills Within Team -->
+        <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Team Skill Profile (TODO)</h2>
+            <p class="hint">Overview of skills possessed by current members.</p>
+
+            <!-- Placeholder Table -->
+            <table style="margin-top: 1rem;">
+                <thead>
+                <tr>
+                    <th style="width: 70%">Skill</th>
+                    <th style="width: 30%">Member Count</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Logic to iterate over team skills will go here -->
+                <tr>
+                    <td colspan="3" style="color: #505a5f;">No skill data available yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN: Skills Lacking (Gap Analysis) -->
+        <div class="panel" style="border-top-color: #d4351c;">
+            <h2 style="font-size: 1.5rem; margin-top:0;">Skills Lacking</h2>
+            <p class="hint">Critical skills missing from the team.</p>
+
+            <!-- Placeholder List -->
+            <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                <!-- Logic to iterate over missing skills will go here -->
+                <li style="color: #505a5f;">No missing skills identified.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <a th:href="@{/teams/manage-my-teams}" class="back-link">Back to my teams</a>
+</div>
 </body>
 </html>
