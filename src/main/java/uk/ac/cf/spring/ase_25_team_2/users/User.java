@@ -46,6 +46,10 @@ public class User {
     )
     private String telephone;
 
+    @Transient
+    private String authority;
+
+
     // FIX: Marked as @Transient to ensure it is not included in the SQL SELECT query
     @Transient
     private LocalDateTime createdAt = LocalDateTime.now();

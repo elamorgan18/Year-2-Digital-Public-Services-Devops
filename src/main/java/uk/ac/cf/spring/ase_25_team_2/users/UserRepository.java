@@ -26,4 +26,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Transactional
     @Query(value = "INSERT INTO users_roles (user_id, role_id) VALUES (:userId, :roleId)", nativeQuery = true)
     void addUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
+
+    @Query(value = "SELECT authority FROM user_authorities WHERE username = :username LIMIT 1", nativeQuery = true)
+    String findAuthorityByUsername(@Param("username") String username);
+
+    @Modifying
+    @Transactional
+    @Query(value = "UPDATE user_authorities SET authority = :role WHERE username = :username", nativeQuery = true)
+    void updateUserAuthority(@Param("username") String username, @Param("role") String role);
 }

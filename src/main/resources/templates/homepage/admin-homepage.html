@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <title>Admin homepage</title>
@@ -9,6 +9,34 @@
 <body>
 <div th:replace="~{fragments/admin-header :: header}"></div>
 
+<main class="main-container">
+  <h1>Admin dashboard</h1>
+
+  <section class="panel">
+    <h2>All users</h2>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Full name</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Telephone</th>
+        <th>Role</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="user : ${users}">
+        <td th:text="${user.fullName}">Full name</td>
+        <td th:text="${user.username}">username</td>
+        <td th:text="${user.email}">email</td>
+        <td th:text="${user.telephone}">telephone</td>
+        <td th:text="${user.authority}">ROLE_USER</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
 
 </body>
 </html>
