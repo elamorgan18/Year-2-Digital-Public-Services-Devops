@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Admin homepage</title>
-  <link rel="stylesheet" th:href="@{/styles/teams.css}">
+  <link rel="stylesheet" th:href="@{/styles/admin.css}">
 </head>
 
 <body>
@@ -12,51 +12,90 @@
 <main class="main-container">
   <h1>Admin dashboard</h1>
 
-  <section class="panel">
-    <h2>All users</h2>
+  <!-- Success message -->
+  <div th:if="${successMessage}" class="flash-success">
+    <p>
+      <strong>Success!</strong>
+      <span th:text="${successMessage}">Something good happened.</span>
+    </p>
+  </div>
 
-    <table>
-      <thead>
-      <tr>
-        <th>Full name</th>
-        <th>Username</th>
-        <th>Email</th>
-        <th>Telephone</th>
-        <th>Role</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr th:each="user : ${users}">
-        <td th:text="${user.fullName}">Full name</td>
-        <td th:text="${user.username}">username</td>
-        <td th:text="${user.email}">email</td>
-        <td th:text="${user.telephone}">telephone</td>
-        <td>
-          <form th:action="@{/admin/users/update-role}" method="post">
-            <input type="hidden" name="username" th:value="${user.username}"/>
+  <div class="dashboard-grid">
 
-            <select name="authority">
-              <option value="ROLE_USER"
-                      th:selected="${user.authority == 'ROLE_USER'}">
-                User
-              </option>
-              <option value="ROLE_MANAGER"
-                      th:selected="${user.authority == 'ROLE_MANAGER'}">
-                Manager
-              </option>
-              <option value="ROLE_ADMIN"
-                      th:selected="${user.authority == 'ROLE_ADMIN'}">
-                Admin
-              </option>
-            </select>
+    <!-- All users table -->
+    <section class="panel">
+      <h2>All users</h2>
 
-            <button type="submit" class="btn-primary">Update</button>
-          </form>
-        </td>
-      </tr>
-      </tbody>
-    </table>
-  </section>
+      <table>
+        <thead>
+        <tr>
+          <th>Full name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Telephone</th>
+          <th>Role</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+          <td th:text="${user.fullName}">Full name</td>
+          <td th:text="${user.username}">username</td>
+          <td th:text="${user.email}">email</td>
+          <td th:text="${user.telephone}">telephone</td>
+          <td>
+            <form th:action="@{/admin/users/update-role}" method="post">
+              <input type="hidden" name="username" th:value="${user.username}"/>
+
+              <select name="authority">
+                <option value="ROLE_USER"
+                        th:selected="${user.authority == 'ROLE_USER'}">
+                  User
+                </option>
+                <option value="ROLE_MANAGER"
+                        th:selected="${user.authority == 'ROLE_MANAGER'}">
+                  Manager
+                </option>
+                <option value="ROLE_ADMIN"
+                        th:selected="${user.authority == 'ROLE_ADMIN'}">
+                  Admin
+                </option>
+              </select>
+
+              <button type="submit" class="btn-primary">Update</button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Promote manager to admin -->
+    <aside class="panel">
+      <h2>Promote manager to admin</h2>
+      <p>Choose an existing team manager and promote them to an admin.</p>
+
+      <form th:action="@{/admin/users/promote-manager}" method="post">
+        <div class="form-group">
+          <label for="promoteManagerSelect">Select manager *</label>
+          <select id="promoteManagerSelect"
+                  name="username"
+                  class="team-manage-user-select">
+            <option th:each="manager : ${managerCandidates}"
+                    th:value="${manager.username}"
+                    th:text="${manager.fullName + ' (' + manager.username + ')'}">
+              Team Manager 1 (teammgr1)
+            </option>
+          </select>
+        </div>
+
+        <button type="submit"
+                class="btn-primary team-manage-add-submit-btn">
+          Promote to admin
+        </button>
+      </form>
+    </aside>
+
+  </div>
 </main>
 
 </body>

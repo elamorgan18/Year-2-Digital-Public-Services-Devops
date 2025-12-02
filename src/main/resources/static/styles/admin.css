@@ -1,0 +1,220 @@
+:root {
+    --gov-green: #175C4CFF;
+    --gov-black: #0b0c0c;
+    --gov-dark-grey: #505a5f;
+    --gov-light-grey: #f3f2f1;
+    --gov-white: #ffffff;
+    --focus-yellow: #ffdd00;
+    --border-color: #0b0c0c;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--gov-black);
+    background-color: var(--gov-white);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--gov-black);
+    color: var(--gov-white);
+    padding: 0;
+    border-bottom: 10px solid #7FFFD6;
+}
+
+header.manager-mode {
+    background-color: #2b2b2b;
+    border-bottom-color: #175C4CFF;
+}
+
+.header-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-logo-row {
+    padding: 1rem 0;
+}
+
+header .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--gov-white);
+    display: block;
+}
+
+.header-navigation {
+    border-top: 1px solid var(--gov-dark-grey);
+    padding: 0.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.header-link {
+    color: var(--gov-white);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    padding-bottom: 2px;
+}
+
+.header-link:hover {
+    color: var(--gov-white);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.header-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.main-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 15px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* --- Tables --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    border-spacing: 0;
+}
+
+th, td {
+    padding: 15px 20px 15px 0;
+    border-bottom: 1px solid #b1b4b6;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+td {
+    font-size: 1.1rem;
+}
+
+tr:last-child td {
+    border-bottom: 1px solid #b1b4b6;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--gov-green);
+    color: var(--gov-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 10px 25px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #000;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.5rem;
+    -webkit-appearance: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--gov-green);
+}
+
+.btn-primary:focus {
+    outline: 3px solid var(--focus-yellow);
+    background-color: var(--gov-black);
+    box-shadow: 0 2px 0 #fff;
+}
+
+.btn-primary:active {
+    top: 2px;
+    box-shadow: none;
+    transform: translateY(2px);
+}
+
+.panel {
+    background: #f3f2f1;
+    padding: 1.5rem;
+    border-top: 5px solid #7FFFD6;
+}
+
+.flash-success {
+    background-color: #00894d;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin: 1rem 0 2rem 0;
+    font-size: 0.95rem;
+}
+
+.flash-success p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 parts list, 1 part panel */
+    gap: 8rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--gov-black);
+}
+
+.team-manage-user-select {
+    width: 100%;
+    padding: 8px;
+    font-size: 1.1rem;
+    border: 2px solid var(--gov-black);
+    border-radius: 0;
+    background-color: var(--gov-white);
+}
+
+.team-manage-add-submit-btn {
+    width: 100%;
+    margin-top: 1rem;
+}

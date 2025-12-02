@@ -10,6 +10,7 @@ import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class HomepageController {
@@ -33,14 +34,20 @@ public class HomepageController {
     @GetMapping("/admin/homepage")
     public String adminHomepage(Model model) {
 
+        // All users for the table
         List<User> users = userRepository.findAll();
 
         for (User user : users) {
             String authority = userRepository.findAuthorityByUsername(user.getUsername());
             user.setAuthority(authority);
         }
-
         model.addAttribute("users", users);
+
+        List<User> managerCandidates = users.stream()
+                .filter(u -> "ROLE_MANAGER".equals(u.getAuthority()))
+                .collect(Collectors.toList());
+        model.addAttribute("managerCandidates", managerCandidates);
+
         return "homepage/admin-homepage";
     }
 
@@ -53,7 +60,6 @@ public class HomepageController {
                 .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
 
         Long roleId = userRepository.findRoleIdByName(authority);
-
         userRepository.updateUserRole(user.getId(), roleId);
 
         redirectAttributes.addFlashAttribute(
@@ -64,5 +70,21 @@ public class HomepageController {
         return "redirect:/admin/homepage";
     }
 
-}
+    @PostMapping("/admin/users/promote-manager")
+    public String promoteManagerToAdmin(@RequestParam("username") String username,
+                                        RedirectAttributes redirectAttributes) {
 
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
+
+        Long adminRoleId = userRepository.findRoleIdByName("ROLE_ADMIN");
+        userRepository.updateUserRole(user.getId(), adminRoleId);
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Promoted " + username + " to ROLE_ADMIN"
+        );
+
+        return "redirect:/admin/homepage";
+    }
+}
