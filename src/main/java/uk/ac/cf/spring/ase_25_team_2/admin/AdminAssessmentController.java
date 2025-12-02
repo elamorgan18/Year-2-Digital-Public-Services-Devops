@@ -240,4 +240,71 @@ public class AdminAssessmentController {
         redirectAttributes.addFlashAttribute("successMessage", "Question created successfully!");
         return "redirect:/admin/assessments/edit/" + outcomeId;
     }
+
+    // updating assessment outcome
+
+    @PostMapping("/outcome/edit/{id}")
+    public String updateOutcome(
+            @PathVariable Long id,
+            @RequestParam String title,
+            @RequestParam String description,
+            RedirectAttributes redirectAttributes) {
+
+        Optional<Outcome> outcomeOpt = outcomeRepository.findById(id);
+
+        if (outcomeOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Assessment not found!");
+            return "redirect:/admin/assessments/manage";
+        }
+
+        Outcome outcome = outcomeOpt.get();
+        outcome.setTitle(title);
+        outcome.setDescription(description);
+
+        outcomeRepository.save(outcome);
+
+        redirectAttributes.addFlashAttribute("successMessage", "Assessment updated successfully!");
+        return "redirect:/admin/assessments/edit/" + id;
+    }
+
+    //creating assessment outcome
+
+    @PostMapping("/outcome/create")
+    public String createOutcome(
+            @RequestParam String title,
+            @RequestParam String description,
+            RedirectAttributes redirectAttributes) {
+
+        Outcome newOutcome = new Outcome();
+        newOutcome.setTitle(title);
+        newOutcome.setDescription(description);
+
+        outcomeRepository.save(newOutcome);
+
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Assessment created successfully! Now add questions to it.");
+        return "redirect:/admin/assessments/edit/" + newOutcome.getId();
+    }
+
+    //deleting assessment outcome
+
+    @PostMapping("/outcome/delete/{id}")
+    public String deleteOutcome(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        if (outcomeRepository.existsById(id)) {
+            Outcome outcome = outcomeRepository.findById(id).get();
+            String title = outcome.getTitle();
+
+            outcomeRepository.deleteById(id);
+
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Assessment '" + title + "' and all its questions have been deleted.");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMessage", "Assessment not found!");
+        }
+
+        return "redirect:/admin/assessments/manage";
+    }
 }

@@ -28,19 +28,30 @@
 
     <div style="background: #f3f2f1; padding: 1.5rem; margin-bottom: 2rem; border-left: 5px solid #7FFFD6;">
         <h2 style="margin-top: 0; font-size: 1.2rem;">Assessment Details</h2>
-        <p style="margin: 0.5rem 0;"><strong>Title:</strong> <span th:text="${outcome.title}"></span></p>
-        <p style="margin: 0.5rem 0;"><strong>Description:</strong> <span th:text="${outcome.description}"></span></p>
-        <p style="margin: 0.5rem 0;"><strong>Total Questions:</strong> <span th:text="${questions.size()}"></span></p>
+        <form method="post" th:action="@{/admin/assessments/outcome/edit/{id}(id=${outcome.id})}">
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" th:value="${outcome.title}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" rows="3" required
+                          style="width:100%; padding:0.5rem;" th:utext="${outcome.description}"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Save Assessment Details</button>
+        </form>
+        <p style="margin-top: 1.5rem; margin-bottom: 0;"><strong>Total Questions:</strong> <span th:text="${questions.size()}"></span></p>
     </div>
 
     <h2>Questions in this Assessment</h2>
-    <p style="color: #505a5f; margin-bottom: 1rem;">Questions are ordered by their database ID. Reordering functionality is not yet implemented.</p>
 
-    <div th:if="${questions.empty}" style="padding: 1rem; background: #f3f2f1;">
+    <div th:if="${#lists.isEmpty(questions)}" style="padding: 1rem; background: #f3f2f1;">
         <p>No questions found for this assessment yet.</p>
     </div>
 
-    <table th:unless="${questions.empty}">
+    <table th:unless="${#lists.isEmpty(questions)}">
         <thead>
         <tr>
             <th style="width: 60px;">ID</th>
