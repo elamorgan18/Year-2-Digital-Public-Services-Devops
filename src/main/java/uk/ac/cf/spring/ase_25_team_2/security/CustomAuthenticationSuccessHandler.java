@@ -24,7 +24,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
         // Redirect depending on role
         if (role.equals("ROLE_MANAGER")) {
-            response.sendRedirect("/manager/homepage");
+            response.sendRedirect("/teams/manage-my-teams");
         } else if (role.equals("ROLE_ADMIN")) {
             response.sendRedirect("/admin/homepage");
         } else {

@@ -31,7 +31,7 @@ public class LoginManagerTests {
                         .user("username", "teammanager1")
                         .password("password", "Password!123"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/manager/homepage"))
+                .andExpect(redirectedUrl("/teams/manage-my-teams"))
                 .andExpect(authenticated().withUsername("teammanager1"));
     }
 
