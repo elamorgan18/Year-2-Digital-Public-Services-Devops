@@ -1,6 +1,7 @@
 package uk.ac.cf.spring.ase_25_team_2.teams;
 
 import org.springframework.stereotype.Service;
+import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.util.List;
 
@@ -33,5 +34,36 @@ public class TeamServiceImpl implements TeamService {
 
     public void updateTeam(Team team) {
         teamRepository.update(team);
+    }
+
+    // adding users to teams stuff
+
+    public List<Team> getTeamsByManager(String username) {
+        return teamRepository.findTeamsByManager(username);
+    }
+
+    public List<User> getTeamMembers(Long teamId) {
+        return teamRepository.findUsersByTeamId(teamId);
+    }
+
+    public List<User> getAvailableUsers(Long teamId) {
+        return teamRepository.findUsersNotOnTeam(teamId);
+    }
+
+    public void addMember(Long teamId, Long userId) {
+        if (userId == null) {
+            throw new IllegalArgumentException("User ID cannot be null");
+        }
+
+        teamRepository.addUserToTeam(teamId, userId);
+    }
+
+    public void removeMember(Long teamId, Long userId) {
+        teamRepository.removeUserFromTeam(teamId, userId);
+
+    }
+
+    public boolean isManager(Long teamId, String username) {
+        return teamRepository.isManagerOfTeam(teamId, username);
     }
 }

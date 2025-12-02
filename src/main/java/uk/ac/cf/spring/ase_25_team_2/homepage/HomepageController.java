@@ -11,10 +11,6 @@ public class HomepageController {
         return "/homepage/homepage";
     }
 
-    @GetMapping("/manager/homepage")
-    public String managerHomepage(Model model) {
-        return "/homepage/manager-homepage";
-    }
 
     @GetMapping("/admin/homepage")
     public String adminHomepage(Model model) {
