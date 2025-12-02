@@ -84,9 +84,9 @@
     </table>
 
     <div style="margin-top: 2rem;">
-        <button type="button" class="btn-primary" disabled onclick="alert('Create new question functionality not yet implemented');">
+        <a th:href="@{/admin/assessments/question/create(outcomeId=${outcome.id})}" class="btn-primary" style="text-decoration: none;">
             Add New Question
-        </button>
+        </a>
     </div>
 
 </main>

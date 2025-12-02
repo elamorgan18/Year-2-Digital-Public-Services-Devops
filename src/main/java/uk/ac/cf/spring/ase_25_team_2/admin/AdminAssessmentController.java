@@ -36,6 +36,8 @@ public class AdminAssessmentController {
         this.digitalServiceStandardRepository = digitalServiceStandardRepository;
     }
 
+    // displaying assessments
+
     @GetMapping("/manage")
     public String showManagementPage(Model model) {
         List<Outcome> outcomes = outcomeRepository.findAll();
@@ -58,6 +60,8 @@ public class AdminAssessmentController {
         return "admin/admin-assessment-management";
     }
 
+    // displaying assessment question /edit/(assessments id)
+
     @GetMapping("/edit/{id}")
     public String showEditAssessmentPage(@PathVariable Long id, Model model) {
         Optional<Outcome> outcomeOpt = outcomeRepository.findById(id);
@@ -74,6 +78,8 @@ public class AdminAssessmentController {
 
         return "admin/admin-assessment-edit";
     }
+
+    // editing an assessments question /assessments/question/edit/(question id)
 
     @GetMapping("/question/edit/{id}")
     public String showEditQuestionForm(@PathVariable Long id, Model model) {
@@ -93,6 +99,8 @@ public class AdminAssessmentController {
 
         return "admin/admin-question-edit";
     }
+
+    // updating existing questions
 
     @PostMapping("/question/edit/{id}")
     public String updateQuestion(
@@ -139,6 +147,8 @@ public class AdminAssessmentController {
         return "redirect:/admin/assessments/edit/" + question.getOutcome().getId();
     }
 
+    // deleting questions
+
     @PostMapping("/question/delete/{id}")
     public String deleteQuestion(
             @PathVariable Long id,
@@ -152,6 +162,82 @@ public class AdminAssessmentController {
             redirectAttributes.addFlashAttribute("errorMessage", "Question not found!");
         }
 
+        return "redirect:/admin/assessments/edit/" + outcomeId;
+    }
+
+    // display question creation form
+
+    @GetMapping("/question/create")
+    public String showCreateQuestionForm(@RequestParam Long outcomeId, Model model) {
+        Optional<Outcome> outcomeOpt = outcomeRepository.findById(outcomeId);
+
+        if (outcomeOpt.isEmpty()) {
+            return "redirect:/admin/assessments/manage";
+        }
+
+        Outcome outcome = outcomeOpt.get();
+        List<TransferableSkills> allTransferableSkills = transferableSkillsRepository.findAll();
+        List<DigitalServiceStandard> allStandards = digitalServiceStandardRepository.findAll();
+
+        model.addAttribute("outcome", outcome);
+        model.addAttribute("allTransferableSkills", allTransferableSkills);
+        model.addAttribute("allStandards", allStandards);
+
+        return "admin/admin-question-create";
+    }
+
+    // creates a new question, with the next available id in the question table
+
+    @PostMapping("/question/create")
+    public String createQuestion(
+            @RequestParam Long outcomeId,
+            @RequestParam String title,
+            @RequestParam String capability,
+            @RequestParam String description,
+            @RequestParam(required = false) List<Long> transferableSkillIds,
+            @RequestParam(required = false) List<Long> standardIds,
+            RedirectAttributes redirectAttributes) {
+
+        Optional<Outcome> outcomeOpt = outcomeRepository.findById(outcomeId);
+
+        if (outcomeOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Assessment not found!");
+            return "redirect:/admin/assessments/manage";
+        }
+
+        Outcome outcome = outcomeOpt.get();
+
+        AssessmentItem newQuestion = new AssessmentItem();
+        newQuestion.setTitle(title);
+        newQuestion.setCapability(capability);
+        newQuestion.setDescription(description);
+        newQuestion.setOutcome(outcome);
+
+        if (transferableSkillIds != null && !transferableSkillIds.isEmpty()) {
+            Set<TransferableSkills> skills = new HashSet<>();
+            for (Long skillId : transferableSkillIds) {
+                transferableSkillsRepository.findById(skillId)
+                        .ifPresent(skills::add);
+            }
+            newQuestion.setTransferableSkills(skills);
+        } else {
+            newQuestion.setTransferableSkills(new HashSet<>());
+        }
+
+        if (standardIds != null && !standardIds.isEmpty()) {
+            Set<DigitalServiceStandard> standards = new HashSet<>();
+            for (Long standardId : standardIds) {
+                digitalServiceStandardRepository.findById(standardId)
+                        .ifPresent(standards::add);
+            }
+            newQuestion.setStandards(standards);
+        } else {
+            newQuestion.setStandards(new HashSet<>());
+        }
+
+        assessmentItemRepository.save(newQuestion);
+
+        redirectAttributes.addFlashAttribute("successMessage", "Question created successfully!");
         return "redirect:/admin/assessments/edit/" + outcomeId;
     }
 }
