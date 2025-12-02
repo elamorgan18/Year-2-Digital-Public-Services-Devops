@@ -30,43 +30,34 @@ public class AssessmentItemController {
         this.userRepository = userRepository;
     }
 
-    // FRAME 2/3: Display Question - USES INDEX (0, 1, 2...)
+    // Display Question
     @GetMapping("/assessment/question/{index}")
     public String showQuestion(
             @PathVariable int index,
             @RequestParam Long outcomeId,
             Model model) {
 
-        // 1. Fetch ALL relevant questions for the selected assessment topic
         List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
 
-        // 2. Validate index
         if (questions.isEmpty() || index < 0 || index >= questions.size()) {
             return "redirect:/assessment/dashboard";
         }
 
         AssessmentItem currentQuestion = questions.get(index);
         long totalQuestions = questions.size();
-
-        // Progress is based on position: (index + 1) / total
         int progress = (int) (((double) (index + 1) / totalQuestions) * 100);
 
-        // 3. LOAD PREVIOUS STATUS/ANSWER
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Optional<User> userOpt = userRepository.findByUsername(auth.getName());
 
         if (userOpt.isPresent()) {
-            // Find the previously saved status for this specific user and question
             UserAssessmentStatusId statusId = new UserAssessmentStatusId();
             statusId.setUser(userOpt.get().getId());
             statusId.setAssessmentItem(currentQuestion.getId());
 
             Optional<UserAssessmentStatus> savedStatus = statusRepository.findById(statusId);
-
-            // Pass the previous answer to the template (e.g., "YES", "NO", or null)
             savedStatus.ifPresent(status -> model.addAttribute("previousAnswer", status.getStatusLevel()));
         }
-
 
         model.addAttribute("question", currentQuestion);
         model.addAttribute("progress", progress);
@@ -77,7 +68,7 @@ public class AssessmentItemController {
         return "assessment/question";
     }
 
-    // Handle Form Submission (Next Button Logic and Stop Condition)
+    // Handle Submission and Redirect
     @PostMapping("/assessment/submit")
     public String submitAnswer(
             @RequestParam int currentIndex,
@@ -85,11 +76,8 @@ public class AssessmentItemController {
             @RequestParam Long questionId,
             @RequestParam String userAnswer) {
 
-        // 1. **SAVE THE USER'S ANSWER STATUS**
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String username = auth.getName();
-
-        Optional<User> userOpt = userRepository.findByUsername(username);
+        Optional<User> userOpt = userRepository.findByUsername(auth.getName());
 
         if (userOpt.isPresent()) {
             User user = userOpt.get();
@@ -97,8 +85,6 @@ public class AssessmentItemController {
 
             if (itemOpt.isPresent()) {
                 AssessmentItem item = itemOpt.get();
-
-                // Check if status already exists (for returning users/re-submitting)
                 UserAssessmentStatusId existingId = new UserAssessmentStatusId();
                 existingId.setUser(user.getId());
                 existingId.setAssessmentItem(questionId);
@@ -115,24 +101,39 @@ public class AssessmentItemController {
             }
         }
 
-
-        // 2. **HANDLE NAVIGATION**
+        // Check if this was the last question
         List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
         int nextIndex = currentIndex + 1;
-        long totalQuestions = questions.size();
 
+        if (nextIndex >= questions.size()) {
+            // FIX: Pass outcomeId so the completion page can find the title and last index
+            return "redirect:/assessment/outcome-completion?outcomeId=" + outcomeId;
+        }
 
-        // 3. CHECK FOR ASSESSMENT COMPLETION
-        if (nextIndex >= totalQuestions) {
-            // Assess all questions for this outcome and potentially mark the outcome as COMPLETE
+        return "redirect:/assessment/question/" + nextIndex + "?outcomeId=" + outcomeId;
+    }
 
-            // NOTE: For simplicity, the final redirect is to the dashboard.
-            // In a full application, you would update the overall assessment status here.
+    // NEW: Handler for the simple completion page
+    @GetMapping("/assessment/outcome-completion")
+    public String showCompletionPage(@RequestParam Long outcomeId, Model model) {
+
+        List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
+        if (questions.isEmpty()) {
             return "redirect:/assessment/dashboard";
         }
 
-        // 4. Continue: Redirect to the next index
-        return "redirect:/assessment/question/" + nextIndex + "?outcomeId=" + outcomeId;
+        // Get info for the view
+        String title = "Assessment Outcome";
+        if (questions.get(0).getOutcome() != null) {
+            title = questions.get(0).getOutcome().getTitle();
+        }
+        int lastIndex = questions.size() - 1;
+
+        model.addAttribute("outcomeTitle", title);
+        model.addAttribute("lastIndex", lastIndex);
+        model.addAttribute("outcomeId", outcomeId);
+
+        return "assessment/outcome-completion";
     }
 }
 
