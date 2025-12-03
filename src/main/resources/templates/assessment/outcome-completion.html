@@ -9,6 +9,19 @@
   <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
   <link rel="stylesheet" th:href="@{/styles/campws.css}">
   <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+  <style>
+    .text-cdps-slate { color: #354e57; }
+    .bg-cdps-slate { background-color: #354e57; }
+    /* Ensure the outline button matches the theme */
+    .btn-outline-cdps-slate {
+      color: #354e57;
+      border-color: #354e57;
+    }
+    .btn-outline-cdps-slate:hover {
+      background-color: #354e57;
+      color: white;
+    }
+  </style>
 </head>
 <body class="bg-light d-flex justify-content-center pt-5">
 
@@ -17,7 +30,7 @@
   <div class="card-header bg-light d-flex justify-content-between align-items-center border-bottom border-dark">
     <h2 class="h6 fw-bold mb-0 text-black">Section Complete</h2>
     <div class="progress rounded-pill" style="width: 120px; height: 24px;">
-      <div class="progress-bar bg-success position-relative" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar bg-cdps-slate position-relative" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
         <div class="position-absolute w-100 h-100 text-center fw-bold" style="line-height: 24px; font-size: 12px; color: white;">100%</div>
       </div>
     </div>
@@ -25,7 +38,7 @@
 
   <div class="card-body p-5 flex-grow-1 d-flex flex-column justify-content-center align-items-center text-center">
     <div class="mb-4">
-      <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+      <i class="bi bi-check-circle-fill text-cdps-slate" style="font-size: 4rem;"></i>
     </div>
 
     <h1 class="h3 text-black fw-bold mb-2">Well Done!</h1>
@@ -37,12 +50,12 @@
     </p>
   </div>
 
-  <div class="card-footer bg-white border-top border-dark d-flex justify-content-between p-5 mt-auto">
+  <div class="card-footer bg-white border-top border-dark d-flex justify-content-center p-5 mt-auto">
 
     <div class="d-flex gap-3">
       <a th:href="@{/assessment/dashboard}"
-         class="btn bg-cdps-slate text-white border-2 rounded-pill fw-bold">
-        Submit & Return to Dashboard
+         class="btn bg-cdps-slate text-white border-2 rounded-pill fw-bold px-4">
+        Submit and return to dashboard
       </a>
     </div>
 
