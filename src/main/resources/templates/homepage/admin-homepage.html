@@ -1,14 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Admin homepage</title>
-  <link rel="stylesheet" th:href="@{/styles/teams.css}">
+    <meta charset="UTF-8">
+    <title>Admin homepage</title>
+    <link rel="stylesheet" th:href="@{/styles/admin.css}">
 </head>
 
 <body>
 <div th:replace="~{fragments/admin-header :: header}"></div>
 
+<main class="main-container">
+    <h1>Admin dashboard</h1>
+
+    <section class="admin-quick-links">
+        <a th:href="@{/homepage}" class="quick-link-card">
+            <span class="quick-link-label">Home</span>
+            <span class="quick-link-description">
+                 View all users of the application
+            </span>
+        </a>
+
+        <a th:href="@{/teams}" class="quick-link-card">
+            <span class="quick-link-label">Team Management</span>
+            <span class="quick-link-description">
+                Create, edit and manage teams
+            </span>
+        </a>
+
+        <a th:href="@{/admin/assessments/manage}" class="quick-link-card">
+            <span class="quick-link-label">Edit Assessment</span>
+            <span class="quick-link-description">
+                Manage assessments and questions
+            </span>
+        </a>
+    </section>
+
+    <div th:if="${successMessage}" class="flash-success">
+        <p>
+            <strong>Success!</strong>
+            <span th:text="${successMessage}">Something good happened.</span>
+        </p>
+    </div>
+
+    <section class="user-filter-section user-filter-card">
+        <label for="userSearch" class="user-filter-label">Filter users</label>
+
+        <div class="user-filter-row">
+            <form th:action="@{/admin/homepage}" method="get" class="user-search-form">
+                <input type="text"
+                       id="userSearch"
+                       name="search"
+                       placeholder="Search by name or username"
+                       th:value="${search}">
+                <button type="submit" class="user-filter-btn">Filter</button>
+            </form>
+
+            <a th:if="${search != null and search != ''}"
+               th:href="@{/admin/homepage}"
+               class="user-filter-clear">
+                Clear
+            </a>
+        </div>
+
+        <div class="user-stats">
+            <span class="user-stat">
+                Total users:
+                <strong th:text="${totalUsers}">0</strong>
+            </span>
+            <span class="user-stat">
+                Managers:
+                <strong th:text="${totalManagers}">0</strong>
+            </span>
+            <span class="user-stat">
+                Admins:
+                <strong th:text="${totalAdmins}">0</strong>
+            </span>
+        </div>
+    </section>
+
+    <div class="dashboard-grid">
+
+        <section class="admin-panel admin-panel-users">
+
+            <h2 class="admin-section-title">All users</h2>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Full name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Telephone</th>
+                    <th>Role</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.fullName}">Full name</td>
+                    <td th:text="${user.username}">username</td>
+                    <td th:text="${user.email}">email</td>
+                    <td th:text="${user.telephone}">telephone</td>
+
+                    <td>
+                        <form th:action="@{/admin/users/update-role}" method="post" class="role-form">
+                            <input type="hidden" name="username" th:value="${user.username}" />
+
+                            <select name="authority" class="role-select">
+                                <option value="ROLE_USER"
+                                        th:selected="${user.authority == 'ROLE_USER'}">
+                                    User
+                                </option>
+
+                                <option value="ROLE_MANAGER"
+                                        th:selected="${user.authority == 'ROLE_MANAGER'}">
+                                    Manager
+                                </option>
+
+                                <th:block th:if="${user.authority == 'ROLE_ADMIN'}">
+                                    <option value="ROLE_ADMIN"
+                                            th:selected="${user.authority == 'ROLE_ADMIN'}">
+                                        Admin
+                                    </option>
+                                </th:block>
+                            </select>
+
+                            <button type="submit" class="btn-primary role-btn">Update</button>
+                        </form>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <aside>
+            <div class="admin-panel admin-panel-promote">
+                <h2>Promote manager to admin</h2>
+                <p>Choose an existing team manager and promote them to an admin.</p>
+
+                <form th:action="@{/admin/users/promote-manager}" method="post">
+                    <div class="form-group">
+                        <label for="promoteManagerSelect">Select manager *</label>
+                        <select id="promoteManagerSelect"
+                                name="username"
+                                class="team-manage-user-select">
+                            <option th:each="manager : ${managerCandidates}"
+                                    th:value="${manager.username}"
+                                    th:text="${manager.fullName + ' (' + manager.username + ')'}">
+                                Team Manager 1 (teammanager1)
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="btn-primary team-manage-add-submit-btn">
+                        Promote to admin
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+</main>
 
 </body>
 </html>
