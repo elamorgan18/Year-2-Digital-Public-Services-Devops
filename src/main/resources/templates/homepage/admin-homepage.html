@@ -16,7 +16,7 @@
         <a th:href="@{/homepage}" class="quick-link-card">
             <span class="quick-link-label">Home</span>
             <span class="quick-link-description">
-                 View all users of the application
+                View the standard user homepage
             </span>
         </a>
 
@@ -35,6 +35,7 @@
         </a>
     </section>
 
+
     <div th:if="${successMessage}" class="flash-success">
         <p>
             <strong>Success!</strong>
@@ -42,47 +43,45 @@
         </p>
     </div>
 
-    <section class="user-filter-section user-filter-card">
-        <label for="userSearch" class="user-filter-label">Filter users</label>
-
-        <div class="user-filter-row">
-            <form th:action="@{/admin/homepage}" method="get" class="user-search-form">
-                <input type="text"
-                       id="userSearch"
-                       name="search"
-                       placeholder="Search by name or username"
-                       th:value="${search}">
-                <button type="submit" class="user-filter-btn">Filter</button>
-            </form>
-
-            <a th:if="${search != null and search != ''}"
-               th:href="@{/admin/homepage}"
-               class="user-filter-clear">
-                Clear
-            </a>
-        </div>
-
-        <div class="user-stats">
-            <span class="user-stat">
-                Total users:
-                <strong th:text="${totalUsers}">0</strong>
-            </span>
-            <span class="user-stat">
-                Managers:
-                <strong th:text="${totalManagers}">0</strong>
-            </span>
-            <span class="user-stat">
-                Admins:
-                <strong th:text="${totalAdmins}">0</strong>
-            </span>
-        </div>
-    </section>
-
     <div class="dashboard-grid">
 
-        <section class="admin-panel admin-panel-users">
+        <section>
+            <h2>All users</h2>
 
-            <h2 class="admin-section-title">All users</h2>
+            <div class="user-filter-section">
+                <label for="userSearch" class="user-filter-label">Filter users</label>
+                <div class="user-filter-row">
+                    <form th:action="@{/admin/homepage}" method="get" class="user-search-form">
+                        <input type="text"
+                               id="userSearch"
+                               name="search"
+                               placeholder="Search by name or username"
+                               th:value="${search}">
+                        <button type="submit" class="user-filter-btn">Filter</button>
+                    </form>
+
+                    <a th:if="${search != null and search != ''}"
+                       th:href="@{/admin/homepage}"
+                       class="user-filter-clear">
+                        Clear
+                    </a>
+                </div>
+
+                <div class="user-stats">
+                    <span class="user-stat">
+                        Total users:
+                        <strong th:text="${totalUsers}">0</strong>
+                    </span>
+                    <span class="user-stat">
+                        Managers:
+                        <strong th:text="${totalManagers}">0</strong>
+                    </span>
+                    <span class="user-stat">
+                        Admins:
+                        <strong th:text="${totalAdmins}">0</strong>
+                    </span>
+                </div>
+            </div>
 
             <table>
                 <thead>
@@ -96,6 +95,7 @@
                 </thead>
                 <tbody>
                 <tr th:each="user : ${users}">
+
                     <td th:text="${user.fullName}">Full name</td>
                     <td th:text="${user.username}">username</td>
                     <td th:text="${user.email}">email</td>
@@ -127,13 +127,14 @@
                             <button type="submit" class="btn-primary role-btn">Update</button>
                         </form>
                     </td>
+
                 </tr>
                 </tbody>
             </table>
         </section>
 
         <aside>
-            <div class="admin-panel admin-panel-promote">
+            <div class="panel">
                 <h2>Promote manager to admin</h2>
                 <p>Choose an existing team manager and promote them to an admin.</p>
 

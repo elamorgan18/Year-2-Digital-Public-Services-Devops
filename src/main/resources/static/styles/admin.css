@@ -18,6 +18,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* --- Header --- */
 header {
     background-color: var(--gov-black);
     color: var(--gov-white);
@@ -86,7 +87,6 @@ header .logo {
     text-decoration: underline;
 }
 
-
 .main-container {
     max-width: 1100px;
     margin: 0 auto;
@@ -101,7 +101,7 @@ h1 {
     line-height: 1.1;
 }
 
-
+/* --- Tables --- */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -109,10 +109,9 @@ table {
     border-spacing: 0;
 }
 
-th,
-td {
+th, td {
     padding: 15px 20px 15px 0;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid #b1b4b6;
     text-align: left;
     vertical-align: top;
 }
@@ -127,37 +126,16 @@ td {
 }
 
 tr:last-child td {
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid #b1b4b6;
 }
 
-table thead {
-    background-color: var(--gov-white);
-}
-
-table thead th {
-    border-bottom: 2px solid #e0e0e0;
-}
-
-table tbody tr:nth-child(even) {
-    background-color: #f8f8f8;
-}
-
-table tbody tr:hover {
-    background-color: #e9f7f3;
-}
-
-th:first-child,
-td:first-child {
-    padding-left: 0;
-}
-
-
+/* --- Buttons --- */
 .btn-primary {
     background-color: var(--gov-green);
     color: var(--gov-white);
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: 600;
-    padding: 8px 20px;
+    padding: 10px 25px;
     border: none;
     cursor: pointer;
     box-shadow: 0 2px 0 #000;
@@ -183,21 +161,11 @@ td:first-child {
     transform: translateY(2px);
 }
 
-
 .panel {
     background: #f3f2f1;
-    padding: 1.75rem 1.5rem;
-    border-radius: 10px;
+    padding: 1.5rem;
     border-top: 5px solid #7FFFD6;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
 }
-
-.panel h2 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-}
-
 
 .flash-success {
     background-color: #00894d;
@@ -217,27 +185,25 @@ td:first-child {
     font-weight: 700;
 }
 
-
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 2.8fr 2.2fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: 3rem;
-    align-items: flex-start;
 }
 
 .dashboard-grid > aside {
     align-self: flex-start;
-    margin-top: 5rem;
+    margin-top: 2rem;
+}
+
+.dashboard-grid > aside .panel {
     margin-left: auto;
+    margin-right: 0;
 }
 
 @media (max-width: 768px) {
     .dashboard-grid {
         grid-template-columns: 1fr;
-    }
-
-    .dashboard-grid > aside {
-        margin-top: 2rem;
     }
 }
 
@@ -267,7 +233,6 @@ label {
     margin-top: 1rem;
 }
 
-
 .role-form {
     display: flex;
     flex-direction: column;
@@ -276,8 +241,8 @@ label {
 }
 
 .role-select {
-    font-size: 1rem;
-    padding: 8px 20px;
+    font-size: 1.2rem;
+    padding: 10px 25px;
     border: 2px solid var(--gov-black);
     border-radius: 0;
     background-color: var(--gov-white);
@@ -290,25 +255,26 @@ label {
     width: 160px;
 }
 
+.btn-primary {
+    font-size: 1rem;
+    padding: 8px 20px;
+}
+
+.role-select {
+    font-size: 1rem;
+    padding: 8px 20px;
+}
 
 .user-filter-section {
     margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #b1b4b6;
 }
 
-
-.user-filter-card {
-    padding: 0.9rem 1.25rem;
-    background-color: var(--gov-black);
-    border-radius: 12px;
-    border-top: 4px solid #7FFFD6;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-    color: var(--gov-white);
-}
-
-.user-filter-card .user-filter-label {
+.user-filter-label {
     display: block;
     font-size: 1rem;
-    color: var(--gov-light-grey);
+    color: var(--gov-dark-grey);
     margin-bottom: 0.3rem;
 }
 
@@ -325,19 +291,17 @@ label {
     margin: 0;
 }
 
-.user-filter-card .user-search-form input[type="text"] {
+.user-search-form input[type="text"] {
     padding: 6px 8px;
     font-size: 1rem;
     border: 2px solid var(--gov-black);
     border-radius: 0;
     box-sizing: border-box;
     min-width: 240px;
-    background-color: var(--gov-white);
-    color: var(--gov-black);
 }
 
-.user-filter-card .user-filter-btn {
-    background-color: var(--gov-green);
+.user-filter-btn {
+    background-color: #505a5f;
     color: #ffffff;
     border: none;
     padding: 6px 14px;
@@ -347,36 +311,26 @@ label {
     box-shadow: 0 2px 0 #000;
 }
 
-.user-filter-card .user-filter-btn:hover {
-    background-color: #0f3c32;
+.user-filter-btn:hover {
+    background-color: #383f43;
 }
 
-.user-filter-card .user-filter-clear {
+.user-filter-clear {
     font-size: 0.9rem;
-    color: var(--gov-light-grey);
+    color: var(--gov-black);
     text-decoration: underline;
 }
 
 .user-stats {
     display: flex;
-    flex-wrap: wrap;
     gap: 1.5rem;
-    margin-top: 0.5rem;
+    margin-bottom: 1rem;
     font-size: 0.95rem;
-    color: var(--gov-light-grey);
 }
 
 .user-stat strong {
     font-weight: 700;
-    color: var(--gov-white);
 }
-
-.admin-section-title {
-    margin-top: 1.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.4rem;
-}
-
 
 .admin-quick-links {
     display: grid;
@@ -395,10 +349,9 @@ label {
     text-decoration: none;
     color: var(--gov-white);
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
-    transition:
-            box-shadow 0.1s ease,
-            transform 0.1s ease,
-            background-color 0.1s ease;
+    transition: box-shadow 0.1s ease,
+    transform 0.1s ease,
+    background-color 0.1s ease;
 }
 
 .quick-link-card:hover,
@@ -422,42 +375,4 @@ label {
     margin-top: 0.15rem;
     font-size: 0.9rem;
     color: var(--gov-light-grey);
-}
-
-.admin-panel {
-    border-radius: 14px;
-    padding: 1.75rem 2rem;
-    border-top: 4px solid #7FFFD6;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-}
-
-.admin-panel-users {
-    background-color: #f6f6f6;
-}
-
-.admin-panel-promote {
-    background-color: #f6f6f6;
-    color: var(--gov-black);
-    border-top: 4px solid #7FFFD6;
-    width: 100%;
-    max-width: 420px;
-    min-height: 260px;
-}
-
-.admin-panel-promote h2 {
-    color: var(--gov-black);
-}
-
-.admin-panel-promote p,
-.admin-panel-promote label {
-    color: var(--gov-dark-grey);
-}
-
-.admin-panel-promote .team-manage-user-select {
-    background-color: var(--gov-white);
-    color: var(--gov-black);
-}
-
-.admin-panel-promote .team-manage-add-submit-btn {
-    width: 100%;
 }
