@@ -32,21 +32,49 @@ public class HomepageController {
     }
 
     @GetMapping("/admin/homepage")
-    public String adminHomepage(Model model) {
+    public String adminHomepage(
+            @RequestParam(value = "search", required = false) String search,
+            Model model) {
 
-        // All users for the table
-        List<User> users = userRepository.findAll();
+        List<User> allUsers = userRepository.findAll();
 
-        for (User user : users) {
+        for (User user : allUsers) {
             String authority = userRepository.findAuthorityByUsername(user.getUsername());
             user.setAuthority(authority);
         }
-        model.addAttribute("users", users);
 
-        List<User> managerCandidates = users.stream()
+        List<User> usersToShow;
+        if (search != null && !search.trim().isEmpty()) {
+            String term = search.trim().toLowerCase();
+
+            usersToShow = allUsers.stream()
+                    .filter(u ->
+                            (u.getFullName() != null && u.getFullName().toLowerCase().contains(term)) ||
+                                    (u.getUsername() != null && u.getUsername().toLowerCase().contains(term)))
+                    .collect(Collectors.toList());
+        } else {
+            usersToShow = allUsers;
+        }
+
+        model.addAttribute("users", usersToShow);
+        model.addAttribute("search", search);
+
+        List<User> managerCandidates = allUsers.stream()
                 .filter(u -> "ROLE_MANAGER".equals(u.getAuthority()))
                 .collect(Collectors.toList());
         model.addAttribute("managerCandidates", managerCandidates);
+
+        long totalUsers = allUsers.size();
+        long totalManagers = allUsers.stream()
+                .filter(u -> "ROLE_MANAGER".equals(u.getAuthority()))
+                .count();
+        long totalAdmins = allUsers.stream()
+                .filter(u -> "ROLE_ADMIN".equals(u.getAuthority()))
+                .count();
+
+        model.addAttribute("totalUsers", totalUsers);
+        model.addAttribute("totalManagers", totalManagers);
+        model.addAttribute("totalAdmins", totalAdmins);
 
         return "homepage/admin-homepage";
     }
@@ -62,9 +90,12 @@ public class HomepageController {
         Long roleId = userRepository.findRoleIdByName(authority);
         userRepository.updateUserRole(user.getId(), roleId);
 
+        String displayRole = authority.replace("ROLE_", "").toLowerCase();
+        displayRole = displayRole.substring(0, 1).toUpperCase() + displayRole.substring(1);
+
         redirectAttributes.addFlashAttribute(
                 "successMessage",
-                "Updated role for " + username + " to " + authority
+                "Updated role for " + username + " to " + displayRole
         );
 
         return "redirect:/admin/homepage";
@@ -82,7 +113,7 @@ public class HomepageController {
 
         redirectAttributes.addFlashAttribute(
                 "successMessage",
-                "Promoted " + username + " to ROLE_ADMIN"
+                "Promoted " + username + " to Admin"
         );
 
         return "redirect:/admin/homepage";
