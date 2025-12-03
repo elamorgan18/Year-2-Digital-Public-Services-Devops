@@ -32,4 +32,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
     default User findUserByUsername(String username) {
         return findByUsername(username).orElse(null);
     }
+    @Query(value = "SELECT authority FROM user_authorities WHERE username = :username LIMIT 1", nativeQuery = true)
+    String findAuthorityByUsername(@Param("username") String username);
+
+    @Modifying
+    @Transactional
+    @Query(value = "UPDATE user_authorities SET authority = :role WHERE username = :username", nativeQuery = true)
+    void updateUserAuthority(@Param("username") String username, @Param("role") String role);
+    @Query(
+            value = "UPDATE users_roles SET role_id = :roleId WHERE user_id = :userId",
+            nativeQuery = true
+    )
+    void updateUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
 }
