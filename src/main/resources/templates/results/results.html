@@ -2,80 +2,152 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Assessment Results - Capabilities Report</title>
-
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-            crossorigin="anonymous"
-    />
+    <title>Assessment Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
     <link rel="stylesheet" th:href="@{/styles/campws.css}">
     <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+    <style>
+        .text-cdps-slate { color: #354e57; }
+        .bg-cdps-slate { background-color: #354e57; }
+    </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 bg-light">
+
 <th:block th:replace="~{fragments/header :: app-header}"></th:block>
 
 <main class="container my-5 flex-grow-1">
 
-    <h1 class="mb-3 text-black border-bottom pb-2">Digital Capabilities Assessment Results</h1>
-    <p class="lead text-secondary mb-3">Review your skill profile against the Digital Service Standard.</p>
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-black">Your Results Profile</h1>
 
-    <div class="alert alert-secondary bg-light border-cdps-slate mb-5">
-        <i class="bi bi-person-circle me-2"></i>
-        <span th:text="|Assessment for ${#authentication.name} on ${#dates.format(#dates.createNow(), 'dd MMMM yyyy')}|">
-            Assessment for [User Name] on [Date]
-        </span>
+        <div class="d-inline-flex gap-3 my-3">
+            <span class="badge bg-white text-dark border border-secondary p-2 shadow-sm">
+                <i class="bi bi-calendar-check me-2 text-primary"></i>Last Updated:
+                <span class="fw-bold" th:text="${lastDate}">Never</span>
+            </span>
+            <span class="badge bg-white text-dark border border-secondary p-2 shadow-sm">
+                <i class="bi bi-pie-chart-fill me-2 text-cdps-slate"></i>Completion:
+                <span class="fw-bold" th:text="${progress} + '%'">0%</span>
+            </span>
+        </div>
+
+        <p class="lead text-secondary mt-2">
+            A breakdown of your digital skills based on your assessment responses.
+        </p>
     </div>
 
-    <section class="mb-5">
-        <h2 class="fs-4 mb-4"><i class="bi bi-list-check me-2 text-primary"></i>Detailed Capability Breakdown</h2>
+    <div class="row g-5">
 
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="result-panel-card panel-strength">
-                    <h3 class="fs-5 text-black mb-3">✅ Your Strengths</h3>
-                    <p class="text-muted small">Skills where your capabilities meet or exceed the Standard.</p>
-                    <ul class="skill-list">
-                        <li th:each="strength : ${strengthsList}">
-                            <i class="bi bi-check-circle-fill me-2 text-success"></i>
-                            <strong th:text="${strength.name}">User-Centred Design</strong>
-                            <span class="badge rounded-pill bg-success-subtle text-success float-end" th:text="${strength.level}">Proficient</span>
-                        </li>
-                        <li th:if="${#lists.isEmpty(strengthsList)}"><i class="bi bi-info-circle me-2"></i>No strengths identified yet!</li>
-                    </ul>
+        <div class="col-md-6">
+            <div class="card shadow-lg border-2 border-dark rounded-3 h-100">
+                <div class="card-header bg-cdps-slate text-white border-bottom border-dark py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0 fw-bold">
+                        <i class="bi bi-star-fill text-warning me-2"></i>Strengths
+                    </h2>
+                    <span class="badge bg-white text-dark rounded-pill border border-dark">5+ Points</span>
                 </div>
-            </div>
 
-            <div class="col-md-6">
-                <div class="result-panel-card panel-weakness">
-                    <h3 class="fs-5 text-black mb-3">⚠️ Areas for Development</h3>
-                    <p class="text-muted small">Skills with a gap against the required standard. Focus learning here.</p>
-                    <ul class="skill-list">
-                        <li th:each="weakness : ${weaknessList}">
-                            <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>
-                            <strong th:text="${weakness.name}">Advanced Cloud Infrastructure</strong>
-                            <span class="badge rounded-pill bg-danger-subtle text-danger float-end" th:text="${weakness.gapDescription}">Significant Gap</span>
-                        </li>
-                        <li th:if="${#lists.isEmpty(weaknessList)}"><i class="bi bi-info-circle me-2"></i>Congratulations, no major gaps identified!</li>
-                    </ul>
+                <div class="card-body p-4">
+                    <div th:if="${#lists.isEmpty(strengths)}" class="text-center text-muted py-4">
+                        <i class="bi bi-bar-chart-steps fs-1 d-block mb-2"></i>
+                        <p>Keep developing your skills to see them here!</p>
+                    </div>
+
+                    <div th:each="skill, iter : ${strengths}" th:if="${iter.index < 3}" class="mb-3 pb-3 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h5 class="mb-0 fw-bold text-black" th:text="${skill.title}">Skill Name</h5>
+                            <span class="badge bg-cdps-slate text-white border border-dark rounded-pill" th:text="${skill.score} + ' pts'"></span>
+                        </div>
+                        <p class="mb-0 small text-secondary" th:text="${skill.description}">Description</p>
+                    </div>
+
+                    <div class="collapse" id="collapseStrengths" th:if="${strengths.size() > 3}">
+                        <div th:each="skill, iter : ${strengths}" th:if="${iter.index >= 3}" class="mb-3 pb-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h5 class="mb-0 fw-bold text-black" th:text="${skill.title}">Skill Name</h5>
+                                <span class="badge bg-cdps-slate text-white border border-dark rounded-pill" th:text="${skill.score} + ' pts'"></span>
+                            </div>
+                            <p class="mb-0 small text-secondary" th:text="${skill.description}">Description</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3" th:if="${strengths.size() > 3}">
+                        <button class="btn btn-sm btn-outline-dark rounded-pill fw-bold w-100"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseStrengths"
+                                onclick="toggleButtonText(this)">
+                            Show More
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+
+        <div class="col-md-6">
+            <div class="card shadow-lg border-2 border-dark rounded-3 h-100">
+                <div class="card-header bg-secondary text-white border-bottom border-dark py-3 d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0 fw-bold">
+                        <i class="bi bi-arrow-up-circle-fill text-white me-2"></i>To Develop
+                    </h2>
+                    <span class="badge bg-white text-dark rounded-pill border border-dark">< 5 Points</span>
+                </div>
+
+                <div class="card-body p-4">
+                    <div th:if="${#lists.isEmpty(weaknesses)}" class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle fs-1 d-block mb-2"></i>
+                        <p>No specific weak areas identified.</p>
+                    </div>
+
+                    <div th:each="skill, iter : ${weaknesses}" th:if="${iter.index < 3}" class="mb-3 pb-3 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h5 class="mb-0 fw-bold text-black" th:text="${skill.title}">Skill Name</h5>
+                            <span class="badge bg-secondary text-white border border-dark rounded-pill" th:text="${skill.score} + ' pts'"></span>
+                        </div>
+                        <p class="mb-0 small text-secondary" th:text="${skill.description}">Description</p>
+                    </div>
+
+                    <div class="collapse" id="collapseWeaknesses" th:if="${weaknesses.size() > 3}">
+                        <div th:each="skill, iter : ${weaknesses}" th:if="${iter.index >= 3}" class="mb-3 pb-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h5 class="mb-0 fw-bold text-black" th:text="${skill.title}">Skill Name</h5>
+                                <span class="badge bg-secondary text-white border border-dark rounded-pill" th:text="${skill.score} + ' pts'"></span>
+                            </div>
+                            <p class="mb-0 small text-secondary" th:text="${skill.description}">Description</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3" th:if="${weaknesses.size() > 3}">
+                        <button class="btn btn-sm btn-outline-dark rounded-pill fw-bold w-100"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseWeaknesses"
+                                onclick="toggleButtonText(this)">
+                            Show More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
 </main>
 
 <th:block th:replace="~{fragments/footer :: app-footer}"></th:block>
 
-<script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function toggleButtonText(btn) {
+        if (btn.innerText.includes("Show More")) {
+            btn.innerText = "Show Less";
+        } else {
+            btn.innerText = "Show More";
+        }
+    }
 </script>
-
 </body>
 </html>

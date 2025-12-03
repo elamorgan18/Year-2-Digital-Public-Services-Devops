@@ -136,6 +136,7 @@ CREATE TABLE user_assessment_status
     assessment_item_id BIGINT  NOT NULL,
     is_complete        BOOLEAN NOT NULL DEFAULT FALSE,
     status_level       VARCHAR(50),
+    last_updated       DATETIME,
     PRIMARY KEY (user_id, assessment_item_id),
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     FOREIGN KEY (assessment_item_id) REFERENCES assessment_item (id) ON DELETE CASCADE
