@@ -1,10 +1,8 @@
 package uk.ac.cf.spring.ase_25_team_2.skills;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
-
-public interface TransferableSkillsRepository {
-
-    List<TransferableSkills> findAll();
+@Repository
+public interface TransferableSkillsRepository extends JpaRepository<TransferableSkills, Long> {
 }

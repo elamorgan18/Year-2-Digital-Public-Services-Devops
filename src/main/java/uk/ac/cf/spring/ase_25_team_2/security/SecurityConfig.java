@@ -51,7 +51,7 @@ public class SecurityConfig {
                         .hasAuthority("ROLE_USER")
                         .requestMatchers("/manager/homepage", "/teams/manage-my-teams/**")
                         .hasAuthority("ROLE_MANAGER")
-                        .requestMatchers("/admin/homepage", "/teams", "/teams/create/**", "/teams/update/**")
+                        .requestMatchers("/admin/homepage", "/teams", "/teams/create/**", "/teams/update/**", "/admin/assessments/**")
                         .hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
