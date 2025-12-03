@@ -3,28 +3,42 @@ package uk.ac.cf.spring.ase_25_team_2.assessment_item;
 import jakarta.persistence.*;
 import lombok.Data;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "user_assessment_status")
 @Data
-@IdClass(UserAssessmentStatusId.class)
 public class UserAssessmentStatus {
 
-    @Id
-    @ManyToOne(fetch = FetchType.LAZY)
+    @EmbeddedId
+    private UserAssessmentStatusId id = new UserAssessmentStatusId();
+
+    @ManyToOne
+    @MapsId("user")
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Id
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
+    @MapsId("assessmentItem")
     @JoinColumn(name = "assessment_item_id")
     private AssessmentItem assessmentItem;
 
     private boolean isComplete;
-
     private String statusLevel;
 
-    public UserAssessmentStatus() {
-        this.isComplete = false;
+    // ADDED: Tracks when the user answered
+    @Column(name = "last_updated")
+    private LocalDateTime lastUpdated;
+
+    public UserAssessmentStatus() {}
+
+    public UserAssessmentStatus(Long userId, Long assessmentItemId, boolean isComplete, String statusLevel) {
+        this.user = new User();
+        this.user.setId(userId);
+        this.assessmentItem = new AssessmentItem();
+        this.assessmentItem.setId(assessmentItemId);
+        this.isComplete = isComplete;
+        this.statusLevel = statusLevel;
+        this.lastUpdated = LocalDateTime.now();
     }
 }

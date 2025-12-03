@@ -1,33 +1,42 @@
 package uk.ac.cf.spring.ase_25_team_2.assessment_item;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import uk.ac.cf.spring.ase_25_team_2.outcome.Outcome;
+import uk.ac.cf.spring.ase_25_team_2.outcome.OutcomeRepository;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
+import uk.ac.cf.spring.ase_25_team_2.users.UserService; // Ensure this is imported
 
+import java.security.Principal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 @Controller
 public class AssessmentItemController {
 
+    private final AssessmentItemService assessmentItemService;
     private final AssessmentItemRepository repository;
     private final UserAssessmentStatusRepository statusRepository;
     private final UserRepository userRepository;
+    private final OutcomeRepository outcomeRepository;
 
     public AssessmentItemController(
+            AssessmentItemService assessmentItemService,
             AssessmentItemRepository repository,
             UserAssessmentStatusRepository statusRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            OutcomeRepository outcomeRepository) {
+        this.assessmentItemService = assessmentItemService;
         this.repository = repository;
         this.statusRepository = statusRepository;
         this.userRepository = userRepository;
+        this.outcomeRepository = outcomeRepository;
     }
 
     // Display Question
@@ -68,7 +77,7 @@ public class AssessmentItemController {
         return "assessment/question";
     }
 
-    // Handle Submission and Redirect
+    // Handle Submission
     @PostMapping("/assessment/submit")
     public String submitAnswer(
             @RequestParam int currentIndex,
@@ -97,23 +106,23 @@ public class AssessmentItemController {
                 status.setComplete(true);
                 status.setStatusLevel(userAnswer);
 
+                // NEW: Save timestamp
+                status.setLastUpdated(LocalDateTime.now());
+
                 statusRepository.save(status);
             }
         }
 
-        // Check if this was the last question
         List<AssessmentItem> questions = repository.findByOutcomeIdOrderByIdAsc(outcomeId);
         int nextIndex = currentIndex + 1;
 
         if (nextIndex >= questions.size()) {
-            // FIX: Pass outcomeId so the completion page can find the title and last index
             return "redirect:/assessment/outcome-completion?outcomeId=" + outcomeId;
         }
 
         return "redirect:/assessment/question/" + nextIndex + "?outcomeId=" + outcomeId;
     }
 
-    // NEW: Handler for the simple completion page
     @GetMapping("/assessment/outcome-completion")
     public String showCompletionPage(@RequestParam Long outcomeId, Model model) {
 
@@ -122,7 +131,6 @@ public class AssessmentItemController {
             return "redirect:/assessment/dashboard";
         }
 
-        // Get info for the view
         String title = "Assessment Outcome";
         if (questions.get(0).getOutcome() != null) {
             title = questions.get(0).getOutcome().getTitle();
@@ -136,4 +144,3 @@ public class AssessmentItemController {
         return "assessment/outcome-completion";
     }
 }
-

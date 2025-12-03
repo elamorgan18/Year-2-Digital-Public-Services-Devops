@@ -69,4 +69,9 @@ public class UserServiceImpl implements UserService {
             userRepository.addUserRole(user.getId(), roleUserId);
         }
     }
+    @Override
+    public User findByUsername(String username) {
+        // This calls the Repository to run the SQL query: SELECT * FROM users WHERE username = ?
+        return userRepository.findUserByUsername(username);
+    }
 }

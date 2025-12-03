@@ -12,13 +12,13 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // Spring Data JPA will auto-implement these
     boolean existsByUsername(String username);
+
     boolean existsByEmail(String email);
 
+    // FIX 1: Return Optional<User> to satisfy the Controller
     Optional<User> findByUsername(String username);
 
-    // Custom queries for role management (your registration needs these)
     @Query(value = "SELECT id FROM roles WHERE name = :roleName", nativeQuery = true)
     Long findRoleIdByName(@Param("roleName") String roleName);
 
@@ -27,18 +27,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query(value = "INSERT INTO users_roles (user_id, role_id) VALUES (:userId, :roleId)", nativeQuery = true)
     void addUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
 
-    @Query(
-            value = "SELECT authority FROM user_authorities WHERE username = :username LIMIT 1",
-            nativeQuery = true
-    )
-    String findAuthorityByUsername(@Param("username") String username);
-
-    @Modifying
-    @Transactional
-    @Query(
-            value = "UPDATE users_roles SET role_id = :roleId WHERE user_id = :userId",
-            nativeQuery = true
-    )
-    void updateUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
-
+    // FIX 2: Update this helper to unwrap the Optional (returns null if not found)
+    // This satisfies UserServiceImpl which expects a raw User object.
+    default User findUserByUsername(String username) {
+        return findByUsername(username).orElse(null);
+    }
 }

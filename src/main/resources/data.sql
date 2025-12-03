@@ -82,7 +82,7 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digital_service_standard_id) VALUES (5, 12);
 
 
--- Inserting ALL 37 transferable skills (ID 1-26 existed, 27-37 are new from images)
+-- ALL 37 transferable skills
 
 INSERT INTO transferable_skills (id, title, description) VALUES (1, "Stakeholder engagement", "Ability to build trust and maintain productive relationships with diverse stakeholders across projects.");
 INSERT INTO transferable_skills (id, title, description) VALUES (2, "Interpersonal skills", "Skilled at fostering collaboration and rapport in team environments through empathy and clear communication.");
@@ -110,7 +110,6 @@ INSERT INTO transferable_skills (id, title, description) VALUES (23, "Creativity
 INSERT INTO transferable_skills (id, title, description) VALUES (24, "Presenting", "Skilled in developing and delivering engaging presentations to various audiences, simplifying complex information and driving message retention.");
 INSERT INTO transferable_skills (id, title, description) VALUES (25, "Transparency", "Committed to open and honest communication, ensuring stakeholders are fully informed about progress, challenges, and decisions.");
 INSERT INTO transferable_skills (id, title, description) VALUES (26, "Influencing", "Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.");
--- NEW SKILLS FROM IMAGES
 INSERT INTO transferable_skills (id, title, description) VALUES (27, 'Storytelling', 'The skill of crafting narratives to communicate information, ideas, or results in a compelling and memorable way.');
 INSERT INTO transferable_skills (id, title, description) VALUES (28, 'Analytical thinking', 'The ability to collect, process, and analyze information to solve problems and make decisions.');
 INSERT INTO transferable_skills (id, title, description) VALUES (29, 'Attention to detail', 'Focusing on all the small particulars in a process or project, ensuring accuracy and quality.');

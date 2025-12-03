@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Question</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/admin-header :: header}"></div>
+
+<main class="main-container">
+    <div style="margin-bottom: 1rem;">
+        <a th:href="@{/admin/assessments/edit/{id}(id=${question.outcome.id})}" class="back-link">← Back to Assessment</a>
+    </div>
+
+    <h1>Edit Question</h1>
+
+    <form th:action="@{/admin/assessments/question/edit/{id}(id=${question.id})}" method="post">
+
+        <!-- Title -->
+        <div class="form-group">
+            <label for="title">Question Title *</label>
+            <input type="text" id="title" name="title" th:value="${question.title}" required />
+        </div>
+
+        <!-- Capability -->
+        <div class="form-group">
+            <label for="capability">Capability *</label>
+            <input type="text" id="capability" name="capability" th:value="${question.capability}" required />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" required
+                      style="width:100%; height:150px; padding:0.5rem;" th:text="${question.description}"></textarea>
+        </div>
+
+        <!-- Outcome (read-only) -->
+        <div class="form-group">
+            <label>Assessment (Outcome)</label>
+            <input type="text" th:value="${question.outcome.title}" disabled style="background: #f3f2f1;" />
+            <p class="hint">The assessment cannot be changed. To move a question, delete and recreate it.</p>
+        </div>
+
+        <!-- Transferable Skills -->
+        <div class="form-group">
+            <label>Transferable Skills</label>
+            <p class="hint">Select all skills that apply to this question</p>
+            <div style="background: #f3f2f1; padding: 1rem; max-height: 200px; overflow-y: auto;">
+                <div th:each="skill : ${allTransferableSkills}" style="margin-bottom: 0.5rem;">
+                    <input type="checkbox"
+                           th:id="'skill-' + ${skill.id}"
+                           name="transferableSkillIds"
+                           th:value="${skill.id}"
+                           th:checked="${question.transferableSkills.contains(skill)}" />
+                    <label th:for="'skill-' + ${skill.id}" th:text="${skill.title}" style="font-weight: normal; margin-left: 0.5rem;"></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Service Standard -->
+        <div class="form-group">
+            <label>Digital Service Standard</label>
+            <p class="hint">Select all standards that apply to this question</p>
+            <div style="background: #f3f2f1; padding: 1rem; max-height: 200px; overflow-y: auto;">
+                <div th:each="standard : ${allStandards}" style="margin-bottom: 0.5rem;">
+                    <input type="checkbox"
+                           th:id="'standard-' + ${standard.id}"
+                           name="standardIds"
+                           th:value="${standard.id}"
+                           th:checked="${question.standards.contains(standard)}" />
+                    <label th:for="'standard-' + ${standard.id}" th:text="${standard.title}" style="font-weight: normal; margin-left: 0.5rem;"></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn-primary">Save Changes</button>
+            <a th:href="@{/admin/assessments/edit/{id}(id=${question.outcome.id})}"
+               class="btn-primary"
+               style="background-color: #505a5f; text-decoration: none; display: inline-block;">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

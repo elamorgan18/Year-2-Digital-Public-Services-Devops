@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Edit Assessment: ' + ${outcome.title}">Edit Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles/teams.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/admin-header :: header}"></div>
+
+<main class="main-container">
+    <div style="margin-bottom: 1rem;">
+        <a th:href="@{/admin/assessments/manage}" class="back-link">← Back to Assessment Management</a>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div th:if="${successMessage}" style="background: #7FFFD6; color: #0b0c0c; padding: 1rem; margin-bottom: 1rem; border-left: 5px solid #175C4CFF;">
+        <strong>Success:</strong> <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" style="background: #f8d7da; color: #721c24; padding: 1rem; margin-bottom: 1rem; border-left: 5px solid #d30731;">
+        <strong>Error:</strong> <span th:text="${errorMessage}"></span>
+    </div>
+
+    <h1 th:text="'Edit Assessment: ' + ${outcome.title}">Edit Assessment</h1>
+
+    <div style="background: #f3f2f1; padding: 1.5rem; margin-bottom: 2rem; border-left: 5px solid #7FFFD6;">
+        <h2 style="margin-top: 0; font-size: 1.2rem;">Assessment Details</h2>
+        <form method="post" th:action="@{/admin/assessments/outcome/edit/{id}(id=${outcome.id})}">
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" th:value="${outcome.title}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" rows="3" required
+                          style="width:100%; padding:0.5rem;" th:utext="${outcome.description}"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Save Assessment Details</button>
+        </form>
+        <p style="margin-top: 1.5rem; margin-bottom: 0;"><strong>Total Questions:</strong> <span th:text="${questions.size()}"></span></p>
+    </div>
+
+    <h2>Questions in this Assessment</h2>
+
+    <div th:if="${#lists.isEmpty(questions)}" style="padding: 1rem; background: #f3f2f1;">
+        <p>No questions found for this assessment yet.</p>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(questions)}">
+        <thead>
+        <tr>
+            <th style="width: 60px;">ID</th>
+            <th>Question Title</th>
+            <th>Description</th>
+            <th>Skills</th>
+            <th>Standards</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="question : ${questions}">
+            <td th:text="${question.id}"></td>
+            <td th:text="${question.title}" style="font-weight:bold;"></td>
+            <td>
+                <span th:text="${#strings.length(question.description) > 100 ?
+                                 #strings.substring(question.description, 0, 100) + '...' :
+                                 question.description}"></span>
+            </td>
+            <td th:text="${question.transferableSkills.size()}"></td>
+            <td th:text="${question.standards.size()}"></td>
+            <td>
+                <div class="action-cell">
+                    <!-- Edit Link -->
+                    <a th:href="@{/admin/assessments/question/edit/{id}(id=${question.id})}" class="edit-link">
+                        Edit
+                    </a>
+
+                    <!-- Delete Button -->
+                    <form th:action="@{/admin/assessments/question/delete/{id}(id=${question.id})}"
+                          method="post"
+                          style="display:inline;"
+                          onsubmit="return confirm('Are you sure you want to delete this question? This will permanently remove it and all associated user progress.');">
+                        <input type="hidden" name="outcomeId" th:value="${outcome.id}">
+                        <button type="submit" class="btn-link">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 2rem;">
+        <a th:href="@{/admin/assessments/question/create(outcomeId=${outcome.id})}" class="btn-primary" style="text-decoration: none;">
+            Add New Question
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>
