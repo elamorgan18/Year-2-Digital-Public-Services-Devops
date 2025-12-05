@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
+import uk.ac.cf.spring.ase_25_team_2.teams.Team;
+import uk.ac.cf.spring.ase_25_team_2.teams.TeamService;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,9 +18,11 @@ import java.util.stream.Collectors;
 public class HomepageController {
 
     private final UserRepository userRepository;
+    private final TeamService teamService;
 
-    public HomepageController(UserRepository userRepository) {
+    public HomepageController(UserRepository userRepository, TeamService teamService) {
         this.userRepository = userRepository;
+        this.teamService = teamService;
     }
 
     @GetMapping("/homepage")
@@ -34,26 +38,46 @@ public class HomepageController {
     @GetMapping("/admin/homepage")
     public String adminHomepage(
             @RequestParam(value = "search", required = false) String search,
+            @RequestParam(value = "role", required = false) String role,
+            @RequestParam(value = "team", required = false) Long selectedTeamId,
             Model model) {
 
         List<User> allUsers = userRepository.findAll();
-
-        for (User user : allUsers) {
+        allUsers.forEach(user -> {
             String authority = userRepository.findAuthorityByUsername(user.getUsername());
             user.setAuthority(authority);
-        }
+        });
 
-        List<User> usersToShow;
+        List<User> usersToShow = allUsers;
         if (search != null && !search.trim().isEmpty()) {
             String term = search.trim().toLowerCase();
-
             usersToShow = allUsers.stream()
-                    .filter(u ->
-                            (u.getFullName() != null && u.getFullName().toLowerCase().contains(term)) ||
-                                    (u.getUsername() != null && u.getUsername().toLowerCase().contains(term)))
+                    .filter(u -> (u.getFullName() != null && u.getFullName().toLowerCase().contains(term)) ||
+                            (u.getUsername() != null && u.getUsername().toLowerCase().contains(term)))
                     .collect(Collectors.toList());
-        } else {
-            usersToShow = allUsers;
+        }
+
+        List<Team> teams = teamService.getAllTeams();
+        model.addAttribute("teams", teams);
+        model.addAttribute("selectedTeamId", selectedTeamId);
+
+        if (selectedTeamId != null && selectedTeamId > 0) {
+
+            List<User> teamMembers = teamService.getTeamMembers(selectedTeamId);
+
+            List<Long> teamMemberIds = teamMembers.stream()
+                    .map(User::getId)
+                    .collect(Collectors.toList());
+
+            usersToShow = usersToShow.stream()
+                    .filter(u -> teamMemberIds.contains(u.getId()))
+                    .collect(Collectors.toList());
+        }
+
+        if (role != null && !role.isEmpty()) {
+            usersToShow = usersToShow.stream()
+                    .filter(u -> u.getAuthority() != null && u.getAuthority().equals(role))
+                    .collect(Collectors.toList());
         }
 
         model.addAttribute("users", usersToShow);
