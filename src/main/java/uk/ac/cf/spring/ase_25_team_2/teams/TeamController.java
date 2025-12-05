@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsService;
 
 import java.security.Principal;
 
@@ -13,9 +14,12 @@ import java.security.Principal;
 public class TeamController {
 
     private final TeamServiceImpl teamService;
+    private final TransferableSkillsService skillsService;
 
-    public TeamController(TeamServiceImpl teamService) {
+    public TeamController(TeamServiceImpl teamService, TransferableSkillsService skillsService) {
+
         this.teamService = teamService;
+        this.skillsService = skillsService;
     }
 
     /**
@@ -114,6 +118,9 @@ public class TeamController {
         model.addAttribute("team", team);
         model.addAttribute("currentMembers", teamService.getTeamMembers(id));
         model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
+
+        // load the team skill profile in to the model
+        model.addAttribute("teamSkills", skillsService.getTeamSkillProfile(id));
 
         return "teams/manage-team-members";
     }

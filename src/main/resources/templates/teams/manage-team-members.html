@@ -100,45 +100,76 @@
     <!-- VISUAL SEPARATOR -->
     <hr style="margin: 3rem 0; border: 0; border-top: 1px solid #b1b4b6;" />
 
-    <!-- SECTION 2: SKILLS ANALYSIS (Placeholders for Future Sprint) -->
+    <!-- SECTION 2: SKILLS ANALYSIS -->
     <div class="dashboard-grid">
 
-        <!-- LEFT COLUMN: Skills Within Team -->
+        <!-- LEFT COLUMN: Skills Present in Team -->
         <div>
-            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Team Skill Profile (TODO)</h2>
-            <p class="hint">Overview of skills possessed by current members.</p>
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Team Skill Profile</h2>
+            <p class="hint">Skills possessed by at least <strong>1 member</strong> (5+ points).</p>
 
-            <!-- Placeholder Table -->
-            <table style="margin-top: 1rem;">
-                <thead>
-                <tr>
-                    <th style="width: 70%">Skill</th>
-                    <th style="width: 30%">Member Count</th>
-                </tr>
-                </thead>
-                <tbody>
-                <!-- Logic to iterate over team skills will go here -->
-                <tr>
-                    <td colspan="3" style="color: #505a5f;">No skill data available yet.</td>
-                </tr>
-                </tbody>
-            </table>
+            <div style="max-height: 400px; overflow-y: auto; border: 1px solid #b1b4b6; margin-top: 1rem;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 0;">
+                    <thead style="position: sticky; top: 0; background-color: #f3f2f1; z-index: 10; box-shadow: 0 1px 0 #b1b4b6;">
+                    <tr>
+                        <th style="padding: 10px; width: 70%; text-align: left;">Skill</th>
+                        <th style="padding: 10px; width: 30%; text-align: center;">Qualified Members</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(teamSkills)}">
+                        <td colspan="2" style="padding: 10px; color: #505a5f;">
+                            No data available.
+                        </td>
+                    </tr>
+
+                    <!-- LEFT LOGIC: Show if at least 1 person is qualified -->
+                    <tr th:each="skill : ${teamSkills}"
+                        th:if="${skill.score > 0}"
+                        style="border-bottom: 1px solid #e2e2e2;">
+
+                        <td style="padding: 10px;">
+                            <strong th:text="${skill.title}">Skill Title</strong>
+                            <div style="font-size: 0.9em; color: #666;" th:text="${skill.description}">Desc</div>
+                        </td>
+                        <td style="padding: 10px; text-align: center;">
+                            <!-- Shows how many people have >= 5 points -->
+                            <span style="font-weight: bold; font-size: 1.2em;" th:text="${skill.score}">0</span>
+                            <span style="color: #6f777b;"> / </span>
+                            <span style="color: #6f777b;" th:text="${#lists.size(currentMembers)}">Total</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <!-- RIGHT COLUMN: Skills Lacking (Gap Analysis) -->
+        <!-- RIGHT COLUMN: Skills Lacking -->
         <div class="panel" style="border-top-color: #d4351c;">
             <h2 style="font-size: 1.5rem; margin-top:0;">Skills Lacking</h2>
-            <p class="hint">Critical skills missing from the team.</p>
+            <p class="hint">Skills where <strong>0 members</strong> are qualified.</p>
 
-            <!-- Placeholder List -->
-            <ul style="list-style: none; padding: 0; margin-top: 1rem;">
-                <!-- Logic to iterate over missing skills will go here -->
-                <li style="color: #505a5f;">No missing skills identified.</li>
+            <ul style="list-style: none; padding: 0; margin-top: 1rem; max-height: 400px; overflow-y: auto;">
+
+                <!-- RIGHT LOGIC: Show if NO ONE is qualified -->
+                <th:block th:each="skill : ${teamSkills}" th:if="${skill.score == 0}">
+                    <li style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dotted #ccc; padding-right: 10px;">
+                        <strong style="color: #d4351c; font-size: 1.1em;" th:text="${skill.title}">Missing Skill</strong>
+                        <div style="font-size: 0.9em; color: #505a5f; margin-top: 4px;" th:text="${skill.description}">Desc</div>
+                    </li>
+                </th:block>
+
+                <!-- Message if the list is effectively empty (lowest score is > 0) -->
+                <li th:if="${not #lists.isEmpty(teamSkills) and teamSkills[teamSkills.size()-1].score > 0}"
+                    style="color: #00703c; font-weight: bold; padding: 10px 0;">
+                    Good news! At least one person in the team is qualified in every skill.
+                </li>
             </ul>
-
         </div>
 
     </div>
+
+
 
     <a th:href="@{/teams/manage-my-teams}" class="back-link">Back to my teams</a>
 </div>
