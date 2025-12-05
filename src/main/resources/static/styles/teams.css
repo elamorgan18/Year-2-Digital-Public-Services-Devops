@@ -258,8 +258,26 @@ tr:last-child td {
 /*split view */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr; /* 2 parts list, 1 part form */
-    gap: 8rem;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+
+.team-manage-filter-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.team-manage-filter-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.team-manage-filter-btn {
+    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
@@ -329,7 +347,7 @@ a.edit-link {
 .team-manage-filter-label {
     display: block;
     font-size: 1rem;
-    color: #505a5f; /* Gov Dark Grey */
+    color: #505a5f;
     margin-bottom: 5px;
 }
 
@@ -337,13 +355,19 @@ a.edit-link {
 .team-manage-filter-row {
     display: flex;
     gap: 5px;
+    align-items: center; /* Ensures vertical alignment */
 }
 
 /* The Filter Input Field */
 .team-manage-filter-input {
     flex-grow: 1;
     min-width: 0;
-    padding: 6px;
+
+    /* Sizing Fixes */
+    height: 40px;            /* Fixed height to match button */
+    padding: 0 10px;         /* Comfortable text padding */
+    box-sizing: border-box;  /* Ensures padding/border is included in height */
+
     font-size: 1rem;
     border: 2px solid #505a5f;
     border-radius: 0;
@@ -354,19 +378,29 @@ a.edit-link {
     opacity: 1;
 }
 
-/* The Filter Button (Secondary Grey Action) */
+/* The Filter/Clear Button */
 .team-manage-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 15px;
+    min-width: 80px;
+    box-sizing: border-box;
     background-color: #505a5f;
     color: #ffffff;
     border: none;
-    padding: 6px 12px;
     font-weight: bold;
-    cursor: not-allowed; /* Shows it is disabled for now */
     font-family: inherit;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .team-manage-filter-btn:hover {
-    background-color: #383f43; /* Slightly darker on hover */
+    background-color: #383f43;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 /* The User Dropdown Select */
