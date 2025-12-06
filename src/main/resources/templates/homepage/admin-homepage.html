@@ -1,45 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin homepage</title>
-    <link rel="stylesheet" th:href="@{/styles/admin.css}">
-</head>
-
-<body>
-<div th:replace="~{fragments/admin-header :: header}"></div>
-
-<main class="main-container">
-    <h1>Admin dashboard</h1>
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Admin homepage</title><link rel="stylesheet" th:href="@{/styles/admin.css}"></head>
+<body><div th:replace="~{fragments/admin-header :: header}"></div>
+<main class="main-container"><h1>Admin Dashboard</h1>
     <section class="admin-quick-links">
-        <a th:href="@{/homepage}" class="quick-link-card">
-            <span class="quick-link-label">Home</span>
-            <span class="quick-link-description">
-                 View all users of the application
-            </span>
-        </a>
-
         <a th:href="@{/teams}" class="quick-link-card">
             <span class="quick-link-label">Team Management</span>
-            <span class="quick-link-description">
-                Create, edit and manage teams
-            </span>
+            <span class="quick-link-description">Create, edit and manage teams</span>
         </a>
 
         <a th:href="@{/admin/assessments/manage}" class="quick-link-card">
             <span class="quick-link-label">Edit Assessment</span>
-            <span class="quick-link-description">
-                Manage assessments and questions
-            </span>
+            <span class="quick-link-description">Manage assessments and questions</span>
         </a>
     </section>
 
     <div th:if="${successMessage}" class="flash-success">
-        <p>
-            <strong>Success!</strong>
-            <span th:text="${successMessage}">Something good happened.</span>
-        </p>
+        <strong>Success:</strong>
+        <span th:text="${successMessage}"></span>
     </div>
 
     <section class="user-filter-section user-filter-card">
@@ -52,10 +29,25 @@
                        name="search"
                        placeholder="Search by name or username"
                        th:value="${search}">
+
+                <label for="role" class="visually-hidden">Role</label>
+                <select name="role" id="role" class="user-filter-dropdown">
+                    <option value="">All Roles</option>
+                    <option value="ROLE_USER" th:selected="${role == 'ROLE_USER'}">User</option>
+                    <option value="ROLE_MANAGER" th:selected="${role == 'ROLE_MANAGER'}">Manager</option>
+                    <option value="ROLE_ADMIN" th:selected="${role == 'ROLE_ADMIN'}">Admin</option>
+                </select>
+
+                <label for="team" class="visually-hidden">Team</label>
+                <select name="team" id="team" class="user-filter-dropdown">
+                    <option value="">All Teams</option>
+                    <option th:each="team : ${teams}" th:value="${team.id}" th:text="${team.title}" th:selected="${team.id == selectedTeamId}">Team Name</option>
+                </select>
+
                 <button type="submit" class="user-filter-btn">Filter</button>
             </form>
 
-            <a th:if="${search != null and search != ''}"
+            <a th:if="${search != '' or role != '' or selectedTeamId != null}"
                th:href="@{/admin/homepage}"
                class="user-filter-clear">
                 Clear
@@ -63,26 +55,25 @@
         </div>
 
         <div class="user-stats">
+        <span class="user-stat">
+            Total users:
+            <strong th:text="${totalUsers}">0</strong>
+        </span>
             <span class="user-stat">
-                Total users:
-                <strong th:text="${totalUsers}">0</strong>
-            </span>
+            Managers:
+            <strong th:text="${totalManagers}">0</strong>
+        </span>
             <span class="user-stat">
-                Managers:
-                <strong th:text="${totalManagers}">0</strong>
-            </span>
-            <span class="user-stat">
-                Admins:
-                <strong th:text="${totalAdmins}">0</strong>
-            </span>
+            Admins:
+            <strong th:text="${totalAdmins}">0</strong>
+        </span>
         </div>
     </section>
 
     <div class="dashboard-grid">
 
         <section class="admin-panel admin-panel-users">
-
-            <h2 class="admin-section-title">All users</h2>
+            <h2 class="admin-section-title">All Users</h2>
 
             <table>
                 <thead>
@@ -106,28 +97,18 @@
                             <input type="hidden" name="username" th:value="${user.username}" />
 
                             <select name="authority" class="role-select">
-                                <option value="ROLE_USER"
-                                        th:selected="${user.authority == 'ROLE_USER'}">
-                                    User
+                                <option value="ROLE_USER" th:selected="${user.authority == 'ROLE_USER'}">User</option>
+                                <option value="ROLE_MANAGER" th:selected="${user.authority == 'ROLE_MANAGER'}">Manager</option>
+                                <option value="ROLE_ADMIN"
+                                        th:if="${user.authority == 'ROLE_ADMIN'}"
+                                        th:selected="${user.authority == 'ROLE_ADMIN'}">
+                                    Admin
                                 </option>
-
-                                <option value="ROLE_MANAGER"
-                                        th:selected="${user.authority == 'ROLE_MANAGER'}">
-                                    Manager
-                                </option>
-
-                                <th:block th:if="${user.authority == 'ROLE_ADMIN'}">
-                                    <option value="ROLE_ADMIN"
-                                            th:selected="${user.authority == 'ROLE_ADMIN'}">
-                                        Admin
-                                    </option>
-                                </th:block>
                             </select>
 
                             <button type="submit" class="btn-primary role-btn">Update</button>
                         </form>
                     </td>
-
                 </tr>
                 </tbody>
             </table>
@@ -152,8 +133,7 @@
                         </select>
                     </div>
 
-                    <button type="submit"
-                            class="btn-primary team-manage-add-submit-btn">
+                    <button type="submit" class="btn-primary team-manage-add-submit-btn">
                         Promote to admin
                     </button>
                 </form>
@@ -162,6 +142,4 @@
 
     </div>
 </main>
-
-</body>
-</html>
+</body></html>
