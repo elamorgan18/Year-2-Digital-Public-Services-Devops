@@ -1,11 +1,11 @@
 USE digital_skills_wales;
 
 
-INSERT INTO outcome (title, description) VALUES ("Building a Team", "building a team description");
-INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "designing a user journey description");
-INSERT INTO outcome (title, description) VALUES ("Deigning Content", "Designing content description");
-INSERT INTO outcome (title, description) VALUES ("Managing a service", "Managing a service description");
-INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Managing technolofy for a service description");
+INSERT INTO outcome (title, description) VALUES ("Building a Team", "Bringing the right people together to collaborate effectively as a team");
+INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "Analysing user interactions and shaping each step for a smoother experience");
+INSERT INTO outcome (title, description) VALUES ("Designing Content", "Creating clear and accessible content that helps users complete their tasks");
+INSERT INTO outcome (title, description) VALUES ("Managing a service", "Ensuring a service runs smoothly and keeps improving to deliver real value");
+INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Overseeing the technology that keeps a service running effectively");
 
 
 INSERT INTO digital_service_standard (title, description) VALUES ("Focus on the current and future wellbeing of people in Wales", "description of this");
