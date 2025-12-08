@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsService;
 
 import java.security.Principal;
 
@@ -13,9 +14,12 @@ import java.security.Principal;
 public class TeamController {
 
     private final TeamServiceImpl teamService;
+    private final TransferableSkillsService skillsService;
 
-    public TeamController(TeamServiceImpl teamService) {
+    public TeamController(TeamServiceImpl teamService, TransferableSkillsService skillsService) {
+
         this.teamService = teamService;
+        this.skillsService = skillsService;
     }
 
     /**
@@ -98,22 +102,64 @@ public class TeamController {
         return "teams/my-team-list";
     }
 
+//    /**
+//     * View members of a specific team
+//     */
+//    @GetMapping("/manage-my-teams/{id}")
+//    public String viewTeamMembers(@PathVariable Long id, Model model, Principal principal) {
+//        if (principal == null) return "redirect:/login";
+//
+//        // Check if logged-in user manages this team
+//        if (!teamService.isManager(id, principal.getName())) {
+//            return "redirect:/teams/manage-my-teams?error=access_denied";
+//        }
+//
+//        Team team = teamService.getTeamById(id);
+//        model.addAttribute("team", team);
+//        model.addAttribute("currentMembers", teamService.getTeamMembers(id));
+//        model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
+//
+//        // load the team skill profile in to the model
+//        model.addAttribute("teamSkills", skillsService.getTeamSkillProfile(id));
+//
+//        return "teams/manage-team-members";
+//    }
+
     /**
      * View members of a specific team
      */
     @GetMapping("/manage-my-teams/{id}")
-    public String viewTeamMembers(@PathVariable Long id, Model model, Principal principal) {
+    public String viewTeamMembers(@PathVariable Long id,
+                                  @RequestParam(value = "skillFilter", required = false) String skillFilter,
+                                  Model model,
+                                  Principal principal) {
+
+        // 1. Security Check
         if (principal == null) return "redirect:/login";
 
-        // Check if logged-in user manages this team
+        // 2. Check if logged-in user manages this team
         if (!teamService.isManager(id, principal.getName())) {
             return "redirect:/teams/manage-my-teams?error=access_denied";
         }
 
+        // 3. Load Team Data and Current Members
         Team team = teamService.getTeamById(id);
         model.addAttribute("team", team);
         model.addAttribute("currentMembers", teamService.getTeamMembers(id));
-        model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
+
+        // 4. Load Team Skills Profile (for the visual analysis tables)
+        model.addAttribute("teamSkills", skillsService.getTeamSkillProfile(id));
+
+        // 5. Load Available Users (Filter Logic)
+        if (skillFilter != null && !skillFilter.isBlank()) {
+            // Case A: Filter is active - Find users not in team who HAVE the skill (5+ points)
+            model.addAttribute("availableUsers", teamService.getAvailableUsersBySkill(id, skillFilter));
+            model.addAttribute("currentFilter", skillFilter);
+        } else {
+            // Case B: No filter - Load all users not in the team
+            model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
+            model.addAttribute("currentFilter", ""); // Empty string to avoid null checks in Thymeleaf
+        }
 
         return "teams/manage-team-members";
     }

@@ -445,3 +445,144 @@ INSERT INTO team_users (team_id, user_id) VALUES
 
 -- Legal
 (8, 9);  -- User Four
+
+
+-- 1. CLEANUP: Wipe previous assessment data for "user1" to "user5" (IDs 6-10)
+DELETE FROM user_assessment_status WHERE user_id BETWEEN 6 AND 10;
+
+-- =================================================================================
+-- USER 1 (ID 6) - Archetype: "The Diplomat"
+-- Skills: Stakeholder Engagement (1), Empathy (17), Accountability (15)
+-- =================================================================================
+INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
+-- >> Skill: Stakeholder Engagement (ID 1) - Items: 5, 6, 7, 8, 17
+(6, 5, TRUE, 'YES', NOW()),
+(6, 6, TRUE, 'YES', NOW()),
+(6, 7, TRUE, 'YES', NOW()),
+(6, 8, TRUE, 'YES', NOW()),
+(6, 17, TRUE, 'YES', NOW()),
+
+-- >> Skill: Empathy (ID 17) - Items: 10, 11, 12, 15, 24
+(6, 10, TRUE, 'YES', NOW()),
+(6, 11, TRUE, 'YES', NOW()),
+(6, 12, TRUE, 'YES', NOW()),
+(6, 15, TRUE, 'YES', NOW()),
+(6, 24, TRUE, 'YES', NOW()),
+
+-- >> Skill: Accountability (ID 15) - Items: 4, 14, 19, 22, 23
+(6, 4, TRUE, 'YES', NOW()),
+(6, 14, TRUE, 'YES', NOW()),
+(6, 19, TRUE, 'YES', NOW()),
+(6, 22, TRUE, 'YES', NOW()),
+(6, 23, TRUE, 'YES', NOW());
+
+
+-- =================================================================================
+-- USER 2 (ID 7) - Archetype: "The Technical Analyst"
+-- Skills: Attention to Detail (29), Decision-Making (3), Accountability (15)
+-- =================================================================================
+INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
+-- >> Skill: Attention to Detail (ID 29) - Items: 7, 10, 12, 13, 15
+(7, 7, TRUE, 'YES', NOW()),
+(7, 10, TRUE, 'YES', NOW()),
+(7, 12, TRUE, 'YES', NOW()),
+(7, 13, TRUE, 'YES', NOW()),
+(7, 15, TRUE, 'YES', NOW()),
+
+-- >> Skill: Decision-Making (ID 3) - Items: 5, 18, 19, 21, 29
+(7, 5, TRUE, 'YES', NOW()),
+(7, 18, TRUE, 'YES', NOW()),
+(7, 19, TRUE, 'YES', NOW()),
+(7, 21, TRUE, 'YES', NOW()),
+(7, 29, TRUE, 'YES', NOW()),
+
+-- >> Skill: Accountability (ID 15) - Items: 14, 21, 22, 23, 28
+-- (Note: Item 21 counts for both Accountability and Decision-Making in this data set)
+(7, 14, TRUE, 'YES', NOW()),
+(7, 22, TRUE, 'YES', NOW()),
+(7, 23, TRUE, 'YES', NOW()),
+(7, 28, TRUE, 'YES', NOW());
+-- Item 21 is already inserted above for Decision-Making
+
+
+-- =================================================================================
+-- USER 3 (ID 8) - Archetype: "The User Researcher"
+-- Skills: Empathy (17), Attention to Detail (29), Stakeholder Engagement (1)
+-- =================================================================================
+INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
+-- >> Skill: Empathy (ID 17) - Items: 10, 11, 12, 15, 24
+(8, 10, TRUE, 'YES', NOW()),
+(8, 11, TRUE, 'YES', NOW()),
+(8, 12, TRUE, 'YES', NOW()),
+(8, 15, TRUE, 'YES', NOW()),
+(8, 24, TRUE, 'YES', NOW()),
+
+-- >> Skill: Attention to Detail (ID 29) - Items: 7, 13, 14, 20, 26
+(8, 7, TRUE, 'YES', NOW()),
+(8, 13, TRUE, 'YES', NOW()),
+(8, 14, TRUE, 'YES', NOW()),
+(8, 20, TRUE, 'YES', NOW()),
+(8, 26, TRUE, 'YES', NOW()),
+
+-- >> Skill: Stakeholder Engagement (ID 1) - Items: 5, 6, 8, 18, 28
+(8, 5, TRUE, 'YES', NOW()),
+(8, 6, TRUE, 'YES', NOW()),
+(8, 8, TRUE, 'YES', NOW()),
+(8, 18, TRUE, 'YES', NOW()),
+(8, 28, TRUE, 'YES', NOW());
+
+
+-- =================================================================================
+-- USER 4 (ID 9) - Archetype: "The Project Lead"
+-- Skills: Decision-Making (3), Stakeholder Engagement (1), Accountability (15)
+-- =================================================================================
+INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
+-- >> Skill: Decision-Making (ID 3) - Items: 5, 18, 19, 21, 29
+(9, 5, TRUE, 'YES', NOW()),
+(9, 18, TRUE, 'YES', NOW()),
+(9, 19, TRUE, 'YES', NOW()),
+(9, 21, TRUE, 'YES', NOW()),
+(9, 29, TRUE, 'YES', NOW()),
+
+-- >> Skill: Stakeholder Engagement (ID 1) - Items: 6, 7, 8, 16, 23
+-- (Item 5, 18 are already inserted above, so we need others to hit 5 points if distinct,
+-- but since we removed DISTINCT in Java, simply answering YES to shared items counts.
+-- However, for safety, I will add unique items for this skill too).
+(9, 6, TRUE, 'YES', NOW()),
+(9, 7, TRUE, 'YES', NOW()),
+(9, 8, TRUE, 'YES', NOW()),
+(9, 16, TRUE, 'YES', NOW()),
+(9, 23, TRUE, 'YES', NOW()),
+
+-- >> Skill: Accountability (ID 15) - Items: 4, 14, 22, 28, 15
+(9, 4, TRUE, 'YES', NOW()),
+(9, 14, TRUE, 'YES', NOW()),
+(9, 15, TRUE, 'YES', NOW()), -- Adding item 15 (Accountability)
+(9, 22, TRUE, 'YES', NOW()),
+(9, 28, TRUE, 'YES', NOW());
+
+
+-- =================================================================================
+-- USER 5 (ID 10) - Archetype: "The Quality Assurance"
+-- Skills: Attention to Detail (29), Empathy (17), Decision-Making (3)
+-- =================================================================================
+INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
+-- >> Skill: Attention to Detail (ID 29) - Items: 7, 10, 14, 15, 20
+(10, 7, TRUE, 'YES', NOW()),
+(10, 10, TRUE, 'YES', NOW()),
+(10, 14, TRUE, 'YES', NOW()),
+(10, 15, TRUE, 'YES', NOW()),
+(10, 20, TRUE, 'YES', NOW()),
+
+-- >> Skill: Empathy (ID 17) - Items: 11, 12, 24
+-- (Items 10 and 15 are already inserted above)
+(10, 11, TRUE, 'YES', NOW()),
+(10, 12, TRUE, 'YES', NOW()),
+(10, 24, TRUE, 'YES', NOW()),
+
+-- >> Skill: Decision-Making (ID 3) - Items: 5, 18, 19, 21, 29
+(10, 5, TRUE, 'YES', NOW()),
+(10, 18, TRUE, 'YES', NOW()),
+(10, 19, TRUE, 'YES', NOW()),
+(10, 21, TRUE, 'YES', NOW()),
+(10, 29, TRUE, 'YES', NOW());

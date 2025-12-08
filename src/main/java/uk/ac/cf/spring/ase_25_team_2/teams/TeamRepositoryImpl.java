@@ -131,5 +131,34 @@ public class TeamRepositoryImpl implements TeamRepository {
         Integer count = jdbc.queryForObject(sql, Integer.class, teamId, username);
         return count != null && count > 0;
     }
+
+    @Override
+    public List<User> findUsersNotOnTeamWithSkill(Long teamId, String skillNameFilter) {
+        String sql = """
+            SELECT u.* 
+            FROM users u
+            WHERE u.id NOT IN (
+                -- Exclude users already in the team
+                SELECT user_id FROM team_users WHERE team_id = ?
+            )
+            AND u.id IN (
+                -- Include users who have >= 5 points for the matching skill
+                SELECT uas.user_id
+                FROM user_assessment_status uas
+                JOIN assessment_item_transferable_skills aits ON uas.assessment_item_id = aits.assessment_item_id
+                JOIN transferable_skills ts ON aits.transferable_skills_id = ts.id
+                WHERE uas.status_level = 'YES'
+                  AND ts.title LIKE ? -- Filter by skill name input
+                GROUP BY uas.user_id, ts.id
+                HAVING COUNT(uas.assessment_item_id) >= 5 -- The 5-point threshold
+            )
+            ORDER BY u.full_name ASC
+        """;
+
+        // wildcard for partial matching (e.g "comm" finds "Communication")
+        String searchTerm = "%" + skillNameFilter + "%";
+
+        return jdbc.query(sql, userMapper, teamId, searchTerm);
+    }
 }
 
