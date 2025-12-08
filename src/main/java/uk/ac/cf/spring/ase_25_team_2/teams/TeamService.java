@@ -22,4 +22,6 @@ public interface TeamService {
     void addMember(Long teamId, Long userId);
     void removeMember(Long teamId, Long userId);
     boolean isManager(Long teamId, String username);
+
+    List<User> getAvailableUsersBySkill(Long teamId, String skillName);
 }

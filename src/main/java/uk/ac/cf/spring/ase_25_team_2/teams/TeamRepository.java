@@ -19,4 +19,6 @@ public interface TeamRepository {
     void removeUserFromTeam(Long teamId, Long userId);
     boolean isManagerOfTeam(Long teamId, String username);
 
+    List<User> findUsersNotOnTeamWithSkill(Long teamId, String skillNameFilter);
+
 }

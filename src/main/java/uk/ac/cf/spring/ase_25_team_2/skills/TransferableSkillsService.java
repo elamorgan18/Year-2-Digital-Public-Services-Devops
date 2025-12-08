@@ -7,4 +7,6 @@ public interface TransferableSkillsService {
 
     // The method to get scores from the DB
     List<ScoredSkillDTO> getScoredSkillsForUser(Long userId);
+
+    List<ScoredSkillDTO> getTeamSkillProfile(Long teamId);
 }

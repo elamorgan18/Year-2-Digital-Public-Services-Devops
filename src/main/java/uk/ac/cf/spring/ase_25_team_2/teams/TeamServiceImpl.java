@@ -66,4 +66,8 @@ public class TeamServiceImpl implements TeamService {
     public boolean isManager(Long teamId, String username) {
         return teamRepository.isManagerOfTeam(teamId, username);
     }
+
+    public List<User> getAvailableUsersBySkill(Long teamId, String skillName) {
+        return teamRepository.findUsersNotOnTeamWithSkill(teamId, skillName);
+    }
 }

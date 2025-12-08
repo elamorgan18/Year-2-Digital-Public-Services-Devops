@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_25_team_2.skills;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class TransferableSkillsServiceImpl implements TransferableSkillsService {
@@ -44,5 +45,21 @@ public class TransferableSkillsServiceImpl implements TransferableSkillsService 
                 rs.getString("description"),
                 rs.getInt("score")
         ), userId);
+    }
+
+    @Override
+    public List<ScoredSkillDTO> getTeamSkillProfile(Long teamId) {
+        // Call the repository method
+        List<SkillScoreProjection> results = transferableSkillsRepository.findTeamSkillProfile(teamId);
+
+        // Convert the projection to the DTO
+        return results.stream()
+                .map(s -> new ScoredSkillDTO(
+                        s.getId(),
+                        s.getTitle(),
+                        s.getDescription(),
+                        s.getScore()
+                ))
+                .collect(Collectors.toList());
     }
 }
