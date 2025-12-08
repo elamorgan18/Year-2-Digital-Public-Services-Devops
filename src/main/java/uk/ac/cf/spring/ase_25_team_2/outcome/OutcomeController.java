@@ -5,6 +5,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import uk.ac.cf.spring.ase_25_team_2.assessment_item.AssessmentItem;
 import uk.ac.cf.spring.ase_25_team_2.assessment_item.AssessmentItemRepository;
 import uk.ac.cf.spring.ase_25_team_2.assessment_item.UserAssessmentStatus;
@@ -45,45 +46,32 @@ public class OutcomeController {
     }
 
     private String calculateOutcomeStatus(Outcome outcome, User user) {
-        // 1. Get all questions for this outcome
         List<AssessmentItem> allItems = itemRepository.findByOutcomeIdOrderByIdAsc(outcome.getId());
         int totalItems = allItems.size();
 
-        if (totalItems == 0) {
-            return "N/A"; // No questions defined
-        }
+        if (totalItems == 0) return "N/A";
 
-        // 2. Optimization: Get IDs of all items in the outcome for filtering
         Set<Long> itemIdsForOutcome = allItems.stream().map(AssessmentItem::getId).collect(Collectors.toSet());
-
-        // 3. Get all saved status items for the current user across ALL questions
         List<UserAssessmentStatus> allStatuses = statusRepository.findAll();
 
-        // 4. Filter and count completed items
         long completedCount = allStatuses.stream()
                 .filter(status -> status.getUser().getId().equals(user.getId()))
                 .filter(status -> itemIdsForOutcome.contains(status.getAssessmentItem().getId()))
                 .filter(UserAssessmentStatus::isComplete)
                 .count();
 
-        // 5. Determine Status
-        if (completedCount == 0) {
-            return "Not Started";
-        } else if (completedCount < totalItems) {
-            return "To Be Completed";
-        } else {
-            return "Completed";
-        }
+        if (completedCount == 0) return "Not Started";
+        else if (completedCount < totalItems) return "To Be Completed";
+        else return "Completed";
     }
 
-
     @GetMapping("/assessment/dashboard")
-    public String showDashboard(Model model) {
+    public String showDashboard(Model model,
+                                @RequestParam(required = false) String search,
+                                @RequestParam(required = false) String status) {
 
         Optional<User> userOpt = getCurrentUser();
-        if (userOpt.isEmpty()) {
-            return "redirect:/login";
-        }
+        if (userOpt.isEmpty()) return "redirect:/login";
         User user = userOpt.get();
 
         List<Outcome> outcomes = outcomeRepository.findAll();
@@ -92,19 +80,35 @@ public class OutcomeController {
                 .map(outcome -> {
                     Optional<AssessmentItem> firstItem = itemRepository.findFirstByOutcomeIdOrderByIdAsc(outcome.getId());
                     Long startId = firstItem.map(AssessmentItem::getId).orElse(0L);
-
-                    String status = calculateOutcomeStatus(outcome, user);
+                    String outcomeStatus = calculateOutcomeStatus(outcome, user);
 
                     return new AssessmentDashboardItemDTO(
                             outcome.getTitle(),
                             startId,
                             outcome.getId(),
-                            status
+                            outcomeStatus
                     );
+                })
+                .filter(dto -> {
+                    // Filter by Search (Title)
+                    if (search != null && !search.isEmpty()) {
+                        if (!dto.getTitle().toLowerCase().contains(search.toLowerCase())) {
+                            return false;
+                        }
+                    }
+                    // Filter by Status
+                    if (status != null && !status.isEmpty() && !"All".equals(status)) {
+                        if (!dto.getStatus().equalsIgnoreCase(status)) {
+                            return false;
+                        }
+                    }
+                    return true;
                 })
                 .collect(Collectors.toList());
 
         model.addAttribute("assessments", assessments);
+        model.addAttribute("currentSearch", search);
+        model.addAttribute("currentStatus", status);
         return "assessment/dashboard";
     }
 }
