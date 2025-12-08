@@ -34,32 +34,45 @@
     background-color: var(--white);
 }
 
-/* *** FIX: Use the darkest green on hover, as requested *** */
+/* Darkest green on hover */
 .assessment-dashboard-card .btn-outline-cdps-slate:hover,
 .assessment-dashboard-card .btn-outline-cdps-slate:focus {
-    background-color: var(--cdps-dark-slate); /* Use the darkest green */
-    color: var(--white);                 /* Ensure text remains white */
+    background-color: var(--cdps-dark-slate);
+    color: var(--white);
 }
 
-/* FIX: Force Table Header text back to BLACK (it sits on a white row/background .bg-light) */
+/* Force Table Header text back to BLACK */
 .assessment-dashboard-card thead th {
     color: var(--black) !important;
 }
 
 
-/* Custom border color utility */
+/* --- NEW: Filter Dropdown Menu Styles --- */
+/* This styles the menu that appears when you click "Filter" */
+
+.dropdown-item.active, .dropdown-item:active {
+    background-color: var(--cdps-slate); /* Green background for the selected item */
+    color: var(--white);
+}
+
+/* Optional: Make the hover state a lighter green */
+.dropdown-item:hover {
+    background-color: #f0f0f0; /* Light grey hover usually looks best on white menus */
+    color: var(--cdps-slate);
+}
+
+
+/* --- Utilities & Other Pages (Unchanged) --- */
+
 .border-cdps-slate {
     border-color: var(--cdps-slate) !important;
 }
 
-/* Custom background color utility */
 .bg-cdps-slate {
     background-color: var(--cdps-slate) !important;
 }
 
-/* --- Question Page Specific Styles --- */
-
-/* Custom style for the Checkbox to use the dark green accent color */
+/* Checkbox */
 input[type="checkbox"] {
     width: 20px;
     height: 20px;
@@ -68,34 +81,25 @@ input[type="checkbox"] {
     cursor: pointer;
 }
 
-/*
- * --- Results Page Layout ---
- */
-
-/* General panel styling for Strengths and Weaknesses */
+/* Results Page Panels */
 .result-panel-card {
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 20px;
-    /* Uses a subtle shadow for depth, consistent with a card look */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-    /* Ensures balanced columns if content length varies */
-    min-height: 380px; /* Increased slightly for better visual balance */
+    min-height: 380px;
 }
 
-/* Specific styling for Strengths panel: Success/Positive look */
 .panel-strength {
-    background-color: #eaf8ed; /* Light green for a positive colour */
+    background-color: #eaf8ed;
     border-left: 5px solid var(--cdps-medium-green);
 }
 
-/* Specific styling for Weaknesses panel: Warning/Action required look */
 .panel-weakness {
-    background-color: #fceceb; /* Light red/pink for areas needing attention */
+    background-color: #fceceb;
     border-left: 5px solid #dc3545;
 }
 
-/* Styling for the skills list inside the panels */
 .skill-list {
     list-style: none;
     padding: 0;
@@ -104,15 +108,14 @@ input[type="checkbox"] {
 .skill-list li {
     padding: 10px 0;
     border-bottom: 1px dotted var(--grey);
-    display: flex; /* Helps align the icon, text, and badge */
+    display: flex;
     align-items: center;
 }
 .skill-list li:last-child {
     border-bottom: none;
 }
-/* Style for the badges on the list items */
 .badge {
     font-size: 0.8em;
     padding: 0.5em 0.8em;
-    margin-left: auto; /* Pushes the badge to the right */
+    margin-left: auto;
 }
