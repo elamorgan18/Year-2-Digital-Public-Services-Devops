@@ -18,7 +18,6 @@ public class LearningController {
 
     @GetMapping("/learning")
     public String showLearningPage(Model model) {
-        // Use your service instead of going directly to the repository
         List<Outcome> outcomes = learningService.getAllOutcomes();
 
         model.addAttribute("outcomes", outcomes);
