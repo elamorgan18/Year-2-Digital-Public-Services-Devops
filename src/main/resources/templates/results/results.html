@@ -12,6 +12,12 @@
     <style>
         .text-cdps-slate { color: #354e57; }
         .bg-cdps-slate { background-color: #354e57; }
+        .text-cdps-yellow { color: #856404; }
+
+        /* Custom grey for not completed */
+        .bg-grey-subtle { background-color: #e9ecef; }
+        .text-grey-emphasis { color: #495057; }
+        .border-grey { border-color: #ced4da !important; }
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100 bg-light">
@@ -39,8 +45,57 @@
         </p>
     </div>
 
-    <div class="row g-5">
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <h3 class="h5 fw-bold text-black border-bottom border-dark pb-2 mb-2">Assessment Confidence Levels</h3>
+        </div>
 
+        <div class="col-md-6 col-lg-4" th:each="scoreItem : ${outcomeScores}">
+            <div class="card shadow-lg border-2 border-dark rounded-3 h-100">
+
+                <div class="card-header border-bottom border-dark py-3 text-center"
+                     th:classappend="${!scoreItem.completed ? 'bg-secondary text-white' :
+                                     (scoreItem.score >= 4 ? 'bg-cdps-slate text-white' :
+                                     (scoreItem.score == 3 ? 'bg-warning text-dark' :
+                                     'bg-danger text-white'))}">
+                    <h5 class="mb-0 fw-bold" th:text="${scoreItem.outcomeTitle}">Outcome Title</h5>
+                </div>
+
+                <div class="card-body p-4 text-center d-flex flex-column justify-content-center bg-white rounded-bottom-3">
+                    <h6 class="text-secondary fw-bold text-uppercase small mb-2">Confidence Score</h6>
+
+                    <div class="display-3 fw-bold mb-3"
+                         th:classappend="${!scoreItem.completed ? 'text-secondary' :
+                                         (scoreItem.score >= 4 ? 'text-cdps-slate' :
+                                         (scoreItem.score == 3 ? 'text-cdps-yellow' :
+                                         'text-danger'))}">
+
+                        <span th:if="${scoreItem.completed}">
+                            <span th:text="${scoreItem.score}">3</span><span class="fs-4 text-muted">/5</span>
+                        </span>
+                        <span th:unless="${scoreItem.completed}">-</span>
+                    </div>
+
+                    <div>
+                        <span class="badge rounded-pill border border-dark px-3 py-2 fw-bold"
+                              th:classappend="${!scoreItem.completed ? 'bg-grey-subtle text-grey-emphasis border-grey' :
+                                              (scoreItem.score >= 4 ? 'bg-success-subtle text-success-emphasis' :
+                                              (scoreItem.score == 3 ? 'bg-warning-subtle text-warning-emphasis' :
+                                              'bg-danger-subtle text-danger-emphasis'))}"
+                              th:text="${scoreItem.message}">
+                            High Confidence
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12">
+            <h3 class="h5 fw-bold text-black border-bottom border-dark pb-2 mb-2">Assessment Confidence Levels</h3>
+        </div>
         <div class="col-md-6">
             <div class="card shadow-lg border-2 border-dark rounded-3 h-100">
                 <div class="card-header bg-cdps-slate text-white border-bottom border-dark py-3 d-flex justify-content-between align-items-center">
