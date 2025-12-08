@@ -11,6 +11,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
+import uk.ac.cf.spring.ase_25_team_2.teams.TeamRepository;
 
 
 import static org.hamcrest.Matchers.containsString;
@@ -33,6 +34,9 @@ public class ViewTeamSkillsAndFilterTests {
     @Autowired
     private JdbcTemplate jdbc;
 
+    @Autowired
+    private TeamRepository teamRepo;
+
 
     private static final String MANAGER_USERNAME = "manager1";
     private static final String TEAM_NAME = "Java Dev Team";
@@ -45,6 +49,8 @@ public class ViewTeamSkillsAndFilterTests {
 
     /**
      * Setting up for the tests-
+     * The methods to add the data below are not yet developed so I have to insert directly into the database here.
+     * Once these are developed this test could be updated to use instead of directly inserting data here.
      * 1. A Manager exists.
      * 2. A Team exists.
      * 3. A "Java Expert" user exists (Not in team yet).
@@ -136,8 +142,8 @@ public class ViewTeamSkillsAndFilterTests {
     @WithMockUser(username = MANAGER_USERNAME, roles = "MANAGER")
     public void shouldRemoveExpertAndMoveSkillToLacking() throws Exception {
 
-        // manually adding the expert to the team using JDBC so we can test removal
-        jdbc.update("INSERT INTO team_users (team_id, user_id) VALUES (?, ?)", teamId, expertUserId);
+        // adding the expert to the team
+        teamRepo.addUserToTeam(teamId, expertUserId);
 
         // remove the user
         mvc.perform(post("/teams/manage-my-teams/{id}/remove", teamId)
