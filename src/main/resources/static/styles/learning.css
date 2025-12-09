@@ -1,66 +1,139 @@
-
 .learning-outcomes,
 .learning-resources {
     margin: 0 auto 2.5rem;
 }
 
-.learning-outcomes.homepage-card {
-    max-width: 900px;
-    border-radius: 8px;
-}
-
+.learning-outcomes.homepage-card,
 .learning-resources.homepage-card {
-    max-width: 1100px;
+    max-width: 100%;
     border-radius: 8px;
 }
 
-
-.learning-resources .card-subtitle {
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--white);
-}
-
-.learning-resources .list-group {
-    background: transparent;
-    border: 0;
-    margin-bottom: 0.5rem;
-    padding-left: 0;
-}
-
-.learning-resources .list-group-item {
-    background-color: var(--white);
+.homepage-card {
+    background: var(--white);
     border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 6px;
-    margin-bottom: 0.45rem;
-    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    padding: 1.75rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
-.learning-resources .list-group-item a {
-    display: block;
+.homepage-card i {
+    margin-bottom: 0.75rem;
+}
+
+.empty-learning-card {
+    width: 1100px;
+    margin: 0 auto 3rem;
+    background: linear-gradient(180deg, var(--campws-light-accent) 0%, #ffffff 100%);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.empty-learning-card .card-body {
+    padding: 3rem 4rem;
+}
+
+.empty-learning-card .card-body p {
+    color: var(--black);
+    font-size: 1.05rem;
+}
+
+.empty-learning-card .card-footer {
+    padding: 2rem 3rem;
+}
+
+.empty-learning-card .btn {
+    border-radius: 50rem;
+    font-weight: 600;
+    padding: 0.6rem 1.8rem;
+    font-size: 1rem;
+}
+
+.btn-start {
+    background-color: var(--campws-accent-green);
+    color: white;
+    border: 2px solid var(--campws-accent-green);
+}
+
+.btn-start:hover {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-outline-cdps-slate {
+    color: #354e57;
+    border-color: #354e57;
+}
+
+.btn-outline-cdps-slate:hover {
+    background-color: #354e57;
+    color: white;
+}
+
+.learning-grid {
+    margin-bottom: 3rem;
+}
+
+.outcome-card {
+    background: linear-gradient(180deg, #f1faf7 0%, #ffffff 90%);
+    border-top: 6px solid var(--campws-accent-green);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: box-shadow 0.25s ease;
+}
+
+.outcome-card:hover {
+    box-shadow: 0 5px 14px rgba(0,0,0,0.10);
+}
+
+.outcome-description {
+    color: #345054;
+    font-size: 0.95rem;
+}
+
+.confidence-badge span {
+    display: inline-block;
+    background: #ffffff;
+    color: #c0392b;
+    border: 2px solid #c0392b;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.resource-card {
+    border: 1px solid rgba(53, 78, 87, 0.18);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(90deg, #e4f5ee 0%, #d4ece2 100%);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+    background: linear-gradient(90deg, #d9efe6 0%, #c7e3d7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(53, 78, 87, 0.18);
+}
+
+.resource-card a {
     text-decoration: none;
     color: var(--cdps-slate);
     font-weight: 500;
     font-size: 0.95rem;
 }
 
-.learning-resources .list-group-item:hover {
-    background-color: #f7f9f9;
-}
-
-.learning-resources .list-group-item a:hover {
+.resource-card a:hover {
     text-decoration: underline;
 }
 
-
-@media (max-width: 992px) {
-    .learning-outcomes.homepage-card,
-    .learning-resources.homepage-card {
-        max-width: 100%;
-        margin: 0 0 2rem 0;
+@media (max-width: 768px) {
+    .outcome-card {
+        padding: 1.5rem;
+    }
+    .resource-card {
+        padding: 0.6rem 0.9rem;
     }
 }
-
-

@@ -6,10 +6,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import uk.ac.cf.spring.ase_25_team_2.results.OutcomeScoreDTO;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserService;
+import uk.ac.cf.spring.ase_25_team_2.outcome.Outcome;
 
 import java.security.Principal;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 import java.util.stream.Collectors;
 
 @Controller
@@ -34,27 +36,32 @@ public class LearningController {
 
         User user = userService.findByUsername(principal.getName());
 
-        //  Get confidence scores for all Outcomes
+        // Get scores
         List<OutcomeScoreDTO> scores = scoringService.getScoresForUser(user);
 
-        //  Filter to weak outcomes: completed and score <= 2
+        // Filter weak outcomes
         List<OutcomeScoreDTO> weakOutcomes = scores.stream()
                 .filter(OutcomeScoreDTO::isCompleted)
                 .filter(s -> s.getScore() <= 2)
                 .collect(Collectors.toList());
 
-        //  Get all resources
+        // Get all resources
         Map<String, List<Resource>> allResources = learningService.getAllResourcesByOutcome();
 
-        //  Filter resources to only the outcomes that are weak
+        // Filter only weak outcome resources
         Map<String, List<Resource>> resourcesForWeakOutcomes = allResources.entrySet().stream()
                 .filter(entry -> weakOutcomes.stream()
                         .anyMatch(score -> score.getOutcomeTitle().equals(entry.getKey())))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
-        // 5. Add to model
+        Map<String, String> descriptionsByTitle = new HashMap<>();
+        for (Outcome outcome : learningService.getAllOutcomes()) {
+            descriptionsByTitle.put(outcome.getTitle(), outcome.getDescription());
+        }
+
         model.addAttribute("weakOutcomes", weakOutcomes);
         model.addAttribute("resourcesByOutcome", resourcesForWeakOutcomes);
+        model.addAttribute("descriptionsByTitle", descriptionsByTitle);
 
         return "learning/learning";
     }
