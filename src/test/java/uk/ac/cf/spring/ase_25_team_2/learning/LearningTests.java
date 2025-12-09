@@ -37,7 +37,7 @@ class LearningTests {
 
     @Test
     @WithMockUser(username = "testUser", authorities = "ROLE_USER")
-    void learningPageShowsWeakOutcomes() throws Exception {
+    void learningPageShowsVisibleOutcomes() throws Exception {
 
         User mockUser = new User();
         mockUser.setUsername("testUser");
@@ -67,10 +67,10 @@ class LearningTests {
         mvc.perform(get("/learning"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("learning/learning"))
-                .andExpect(model().attributeExists("weakOutcomes"))
+                .andExpect(model().attributeExists("visibleOutcomes"))
                 .andExpect(model().attributeExists("resourcesByOutcome"))
                 .andExpect(model().attributeExists("descriptionsByTitle"))
-                .andExpect(model().attribute("weakOutcomes", List.of(weakOutcome)));
+                .andExpect(model().attribute("visibleOutcomes", List.of(weakOutcome)));
     }
 
     @Test
@@ -80,7 +80,7 @@ class LearningTests {
         User mockUser = new User();
         mockUser.setUsername("testUser");
 
-        OutcomeScoreDTO oldWeak = new OutcomeScoreDTO(
+        OutcomeScoreDTO oldOutcome = new OutcomeScoreDTO(
                 "Building a Team",
                 2,
                 "text-danger",
@@ -88,7 +88,7 @@ class LearningTests {
                 true
         );
 
-        OutcomeScoreDTO newWeak = new OutcomeScoreDTO(
+        OutcomeScoreDTO newOutcome = new OutcomeScoreDTO(
                 "Designing Content",
                 1,
                 "text-danger",
@@ -99,8 +99,8 @@ class LearningTests {
         when(userService.findByUsername("testUser")).thenReturn(mockUser);
 
         when(scoringService.getScoresForUser(mockUser))
-                .thenReturn(List.of(oldWeak))
-                .thenReturn(List.of(newWeak));
+                .thenReturn(List.of(oldOutcome))
+                .thenReturn(List.of(newOutcome));
 
         when(learningService.getAllResourcesByOutcome()).thenReturn(Map.of(
                 "Designing Content",
@@ -115,15 +115,15 @@ class LearningTests {
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
         mvc.perform(get("/learning"))
-                .andExpect(model().attribute("weakOutcomes", List.of(oldWeak)));
+                .andExpect(model().attribute("visibleOutcomes", List.of(oldOutcome)));
 
         mvc.perform(get("/learning"))
-                .andExpect(model().attribute("weakOutcomes", List.of(newWeak)));
+                .andExpect(model().attribute("visibleOutcomes", List.of(newOutcome)));
     }
 
     @Test
     @WithMockUser(username = "testUser", authorities = "ROLE_USER")
-    void learningPageShowsEmptyStateWhenNoWeakOutcomes() throws Exception {
+    void learningPageShowsEmptyStateWhenNoVisibleOutcomes() throws Exception {
 
         User mockUser = new User();
         mockUser.setUsername("testUser");
@@ -142,17 +142,17 @@ class LearningTests {
         mvc.perform(get("/learning"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("learning/learning"))
-                .andExpect(model().attribute("weakOutcomes", List.of()));
+                .andExpect(model().attribute("visibleOutcomes", List.of()));
     }
 
     @Test
     @WithMockUser(username = "testUser", authorities = "ROLE_USER")
-    void learningPageLoadsResourcesForWeakOutcomes() throws Exception {
+    void learningPageLoadsResourcesForVisibleOutcomes() throws Exception {
 
         User mockUser = new User();
         mockUser.setUsername("testUser");
 
-        OutcomeScoreDTO weakOutcome = new OutcomeScoreDTO(
+        OutcomeScoreDTO outcomeScore = new OutcomeScoreDTO(
                 "Designing Content",
                 1,
                 "text-danger",
@@ -161,7 +161,7 @@ class LearningTests {
         );
 
         when(userService.findByUsername("testUser")).thenReturn(mockUser);
-        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(weakOutcome));
+        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(outcomeScore));
 
         Map<String, List<Resource>> resources = Map.of(
                 "Designing Content",
@@ -184,12 +184,12 @@ class LearningTests {
 
     @Test
     @WithMockUser(username = "testUser", authorities = "ROLE_USER")
-    void learningPageHandlesMultipleOutcomes() throws Exception {
+    void learningPageHandlesMultipleVisibleOutcomes() throws Exception {
 
         User mockUser = new User();
         mockUser.setUsername("testUser");
 
-        OutcomeScoreDTO weak1 = new OutcomeScoreDTO(
+        OutcomeScoreDTO o1 = new OutcomeScoreDTO(
                 "Designing Content",
                 1,
                 "text-danger",
@@ -197,44 +197,44 @@ class LearningTests {
                 true
         );
 
-        OutcomeScoreDTO weak2 = new OutcomeScoreDTO(
+        OutcomeScoreDTO o2 = new OutcomeScoreDTO(
                 "Building a Team",
-                2,
-                "text-danger",
-                "Low Confidence",
+                3,
+                "text-warning",
+                "Medium Confidence",
                 true
         );
 
         when(userService.findByUsername("testUser")).thenReturn(mockUser);
-        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(weak1, weak2));
+        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(o1, o2));
 
         when(learningService.getAllResourcesByOutcome()).thenReturn(Map.of());
 
-        Outcome o1 = new Outcome();
-        o1.setId(1L);
-        o1.setTitle("Designing Content");
-        o1.setDescription("Desc 1");
+        Outcome out1 = new Outcome();
+        out1.setId(1L);
+        out1.setTitle("Designing Content");
+        out1.setDescription("Desc 1");
 
-        Outcome o2 = new Outcome();
-        o2.setId(2L);
-        o2.setTitle("Building a Team");
-        o2.setDescription("Desc 2");
+        Outcome out2 = new Outcome();
+        out2.setId(2L);
+        out2.setTitle("Building a Team");
+        out2.setDescription("Desc 2");
 
-        when(learningService.getAllOutcomes()).thenReturn(List.of(o1, o2));
+        when(learningService.getAllOutcomes()).thenReturn(List.of(out1, out2));
 
         mvc.perform(get("/learning"))
                 .andExpect(status().isOk())
-                .andExpect(model().attribute("weakOutcomes", List.of(weak1, weak2)));
+                .andExpect(model().attribute("visibleOutcomes", List.of(o1, o2)));
     }
 
     @Test
     @WithMockUser(username = "testUser", authorities = "ROLE_USER")
-    void learningPageLoadsDescriptionsForOutcomes() throws Exception {
+    void learningPageLoadsDescriptionsForVisibleOutcomes() throws Exception {
 
         User mockUser = new User();
         mockUser.setUsername("testUser");
 
-        OutcomeScoreDTO weakOutcome = new OutcomeScoreDTO(
+        OutcomeScoreDTO outcomeScore = new OutcomeScoreDTO(
                 "Designing Content",
                 1,
                 "text-danger",
@@ -243,7 +243,7 @@ class LearningTests {
         );
 
         when(userService.findByUsername("testUser")).thenReturn(mockUser);
-        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(weakOutcome));
+        when(scoringService.getScoresForUser(mockUser)).thenReturn(List.of(outcomeScore));
 
         when(learningService.getAllResourcesByOutcome()).thenReturn(Map.of());
 

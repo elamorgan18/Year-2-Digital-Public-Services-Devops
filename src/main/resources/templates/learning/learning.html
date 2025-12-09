@@ -23,7 +23,7 @@
 
 <main class="container homepage-main flex-grow-1">
 
-    <div class="empty-learning-wrapper" th:if="${#lists.isEmpty(weakOutcomes)}">
+    <div class="empty-learning-wrapper" th:if="${#lists.isEmpty(visibleOutcomes)}">
 
         <section class="card shadow-lg border-2 border-dark rounded-3 mb-5 empty-learning-card">
 
@@ -61,12 +61,12 @@
 
     </div>
 
-    <section class="learning-grid" th:if="${!#lists.isEmpty(weakOutcomes)}">
+    <section class="learning-grid" th:if="${!#lists.isEmpty(visibleOutcomes)}">
         <h3 class="text-center fw-bold mb-4 text-black">Your personalised learning plan</h3>
 
         <div class="row g-4">
 
-            <div class="col-md-6" th:each="score : ${weakOutcomes}">
+            <div class="col-md-6" th:each="score : ${visibleOutcomes}">
                 <div class="outcome-card shadow-sm border rounded-3 p-4 h-100">
 
                     <div class="d-flex align-items-center mb-3">
@@ -84,6 +84,10 @@
                         <span th:text="'Confidence: ' + ${score.score} + '/5 — ' + ${score.message}">
                             Confidence: 2/5 — Needs development
                         </span>
+                    </div>
+
+                    <div class="moderate-message mt-2" th:if="${score.score == 3}">
+                        You're making good progress. A 3/5 score shows you’ve got a solid start. Explore the resources below to keep improving.
                     </div>
 
                     <h5 class="fw-semibold text-black mb-2">Resources</h5>

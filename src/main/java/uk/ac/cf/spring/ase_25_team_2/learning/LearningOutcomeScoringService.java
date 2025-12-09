@@ -48,7 +48,7 @@ public class LearningOutcomeScoringService {
 
                 Optional<UserAssessmentStatus> status = statusRepository.findById(id);
 
-                if (status.isPresent() && status.get().isComplete()) {
+                if (status.isPresent()) {
                     answered++;
                     if ("Yes".equalsIgnoreCase(status.get().getStatusLevel())) {
                         yesCount++;
