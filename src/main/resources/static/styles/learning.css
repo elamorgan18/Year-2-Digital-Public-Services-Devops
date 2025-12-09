@@ -21,6 +21,15 @@
     margin-bottom: 0.75rem;
 }
 
+.homepage-main {
+    margin-top: 4rem;
+}
+
+.empty-learning-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
 .empty-learning-card {
     width: 1100px;
     margin: 0 auto 3rem;
@@ -135,5 +144,8 @@
     }
     .resource-card {
         padding: 0.6rem 0.9rem;
+    }
+    .homepage-main {
+        margin-top: 3rem;
     }
 }
