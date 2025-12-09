@@ -16,11 +16,12 @@ public class LearningService {
     public LearningService(OutcomeRepository outcomeRepository) {
         this.outcomeRepository = outcomeRepository;
     }
-
+         // Returns all learning outcomes stored in the database
     public List<Outcome> getAllOutcomes() {
         return outcomeRepository.findAll();
     }
 
+        // Returns resources for each outcome to help users improve weak areas.
     public Map<String, List<Resource>> getAllResourcesByOutcome() {
 
         Map<String, List<Resource>> resources = new HashMap<>();

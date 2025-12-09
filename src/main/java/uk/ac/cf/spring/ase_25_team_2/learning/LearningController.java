@@ -34,7 +34,7 @@ public class LearningController {
 
         User user = userService.findByUsername(principal.getName());
 
-        //  Get confidence scores for all outcomes
+        //  Get confidence scores for all Outcomes
         List<OutcomeScoreDTO> scores = scoringService.getScoresForUser(user);
 
         //  Filter to weak outcomes: completed and score <= 2
