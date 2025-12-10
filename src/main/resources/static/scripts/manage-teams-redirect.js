@@ -1,4 +1,3 @@
-
 // 1. When the page loads, check if we have a saved scroll position
 document.addEventListener("DOMContentLoaded", function() {
     var savedScroll = sessionStorage.getItem("scrollPosition");
