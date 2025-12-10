@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsService;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 
@@ -54,6 +55,13 @@ public class TeamController {
         // Load managers for assign manager dropdown
         model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
 
+        // Create manager names map for table display
+        Map<Long, String> teamManagerNames = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+        }
+        model.addAttribute("teamManagerNames", teamManagerNames);
+
         // Prepare team manager data for JavaScript modal
         Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
         for (TeamWithManagers twm : teamsWithManagers) {
@@ -100,6 +108,13 @@ public class TeamController {
         // Load managers for assign manager dropdown
         model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
 
+        // Create manager names map for table display
+        Map<Long, String> teamManagerNames = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+        }
+        model.addAttribute("teamManagerNames", teamManagerNames);
+
         // Prepare team manager data for JavaScript modal
         Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
         for (TeamWithManagers twm : teamsWithManagers) {
@@ -129,13 +144,62 @@ public class TeamController {
      * handle create
      */
     @PostMapping("/create")
-    public String createTeam(@Valid @ModelAttribute Team team, BindingResult bindingResult, Model model) {
+    public String createTeam(@Valid @ModelAttribute("team") Team team,
+                            BindingResult bindingResult,
+                            Model model,
+                            RedirectAttributes redirectAttributes) throws JsonProcessingException {
+
+        // If validation errors, stay on page and show errors
         if (bindingResult.hasErrors()) {
-            model.addAttribute("teams", teamService.getAllTeams());
+            // Re-populate model with all required data for the page
+            List<Team> teams = teamService.getAllTeams();
+            model.addAttribute("teams", teams);
+
+            // Load managers for the assign manager form
+            List<User> managers = userRepository.findUsersByRole("ROLE_MANAGER");
+            model.addAttribute("managers", managers);
+
+            // Load teams with managers for display
+            List<TeamWithManagers> teamsWithManagers = teamService.getAllTeamsWithManagers();
+            model.addAttribute("teamsWithManagers", teamsWithManagers);
+
+            // Build manager names map
+            Map<Long, String> teamManagerNames = new HashMap<>();
+            for (TeamWithManagers twm : teamsWithManagers) {
+                teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+            }
+            model.addAttribute("teamManagerNames", teamManagerNames);
+
+            // Prepare team manager data for JavaScript modal
+            Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
+            for (TeamWithManagers twm : teamsWithManagers) {
+                Map<String, Object> data = new HashMap<>();
+                data.put("title", twm.getTeam().getTitle());
+
+                List<Map<String, Object>> managerList = twm.getManagers().stream()
+                    .map(m -> {
+                        Map<String, Object> mgr = new HashMap<>();
+                        mgr.put("id", m.getId());
+                        mgr.put("fullName", m.getFullName());
+                        mgr.put("email", m.getEmail());
+                        return mgr;
+                    })
+                    .collect(Collectors.toList());
+
+                data.put("managers", managerList);
+                teamManagerData.put(twm.getTeam().getId(), data);
+            }
+            model.addAttribute("teamManagerDataJson", new ObjectMapper().writeValueAsString(teamManagerData));
+
             model.addAttribute("editMode", false);
+
+            // Return to same page (status 200) with validation errors
             return "teams/team-management";
         }
+
+        // If no errors, save team
         teamService.createTeam(team);
+        redirectAttributes.addFlashAttribute("successMessage", "Team created successfully!");
         return "redirect:/teams";
     }
 

@@ -47,31 +47,25 @@
 
                 </thead>
                 <tbody>
-                <tr th:each="twm : ${teamsWithManagers}">
-                    <td th:text="${twm.team.title}" style="font-weight:bold;"></td>
-                    <td th:text="${twm.team.description}"></td>
-                    <td th:text="${#temporals.format(twm.team.createdAt, 'dd/MM/yyyy')}"></td>
-                    <td th:text="${twm.managerNames}" style="color: #505a5f;"></td>
+                <tr th:each="team : ${teams}">
+                    <td th:text="${team.title}" style="font-weight:bold;"></td>
+                    <td th:text="${team.description}"></td>
+                    <td th:text="${#temporals.format(team.createdAt, 'dd/MM/yyyy')}"></td>
+                    <td style="color: #505a5f;" th:text="${teamManagerNames.get(team.id) != null ? teamManagerNames.get(team.id) : 'None assigned'}"></td>
                     <td>
                         <div class="action-cell">
+                            <a th:href="@{/teams/edit/{id}(id=${team.id})}" class="edit-link">Edit</a>
 
-                            <!-- Edit Link -->
-                            <a th:href="@{/teams/edit/{id}(id=${twm.team.id})}" class="edit-link">
-                                Edit
-                            </a>
-
-                            <!-- Manage Managers Button -->
                             <a href="javascript:void(0);" class="edit-link"
-                               th:onclick="'openManagerModal(' + ${twm.team.id} + ')'">
+                               th:onclick="'openManagerModal(' + ${team.id} + ')'">
                                 Manage
                             </a>
 
-                            <!-- Delete Form & Button -->
-                            <form th:action="@{/teams/delete/{id}(id=${twm.team.id})}" method="post"
+                            <form th:action="@{/teams/delete/{id}(id=${team.id})}" method="post"
+                                  style="display:inline;"
                                   onsubmit="return confirm('Delete this team?');">
                                 <button type="submit" class="btn-link">Delete</button>
                             </form>
-
                         </div>
                     </td>
                 </tr>
