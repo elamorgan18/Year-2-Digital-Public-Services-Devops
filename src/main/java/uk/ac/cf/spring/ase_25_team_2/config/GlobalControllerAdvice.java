@@ -26,7 +26,6 @@ public class GlobalControllerAdvice {
         return "light";
     }
 
-    // --- NEW METHOD ---
     @ModelAttribute("userHighContrast")
     public Boolean populateHighContrast(Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()) {
@@ -35,6 +34,18 @@ public class GlobalControllerAdvice {
                 return user.getHighContrast();
             }
         }
-        return false; // Default is OFF
+        return false;
+    }
+
+    // --- NEW METHOD: Get Full Name ---
+    @ModelAttribute("userFullName")
+    public String populateUserFullName(Authentication authentication) {
+        if (authentication != null && authentication.isAuthenticated()) {
+            User user = userService.findByUsername(authentication.getName());
+            if (user != null && user.getFullName() != null) {
+                return user.getFullName(); // Returns "John Smith" instead of "jsmith@email.com"
+            }
+        }
+        return "User"; // Fallback
     }
 }

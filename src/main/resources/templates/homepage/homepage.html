@@ -22,9 +22,10 @@
 
 <main class="container homepage-main flex-grow-1">
     <span sec:authorize="isAuthenticated()">
-        <span class="text-center welcome-heading mb-4 text-black fs-3">
-            <span th:text="#{home.welcome}">Welcome,</span> <span sec:authentication="name"></span>
-        </span>
+        <h1 class="text-center welcome-heading mb-5 display-5 fw-bold text-black">
+            <span th:text="#{home.welcome}">Welcome,</span>
+            <span class="text-accent-green" th:text="${userFullName}">User</span>
+        </h1>
     </span>
 
     <div class="row g-4">
