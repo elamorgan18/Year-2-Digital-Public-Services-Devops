@@ -22,16 +22,13 @@
 
 <div th:replace="~{fragments/header :: app-header}"></div>
 
-<main class="container homepage-main flex-grow-1">
+<main class="container py-5 flex-grow-1">
+
+    <div th:replace="~{fragments/titles :: pageHeader(titleText=#{learning.title})}"></div>
 
     <div class="empty-learning-wrapper" th:if="${#lists.isEmpty(visibleOutcomes)}">
 
         <section class="card shadow-lg border-2 border-dark rounded-3 mb-5 empty-learning-card">
-
-            <div class="card-header bg-light d-flex justify-content-between align-items-center border-bottom border-dark">
-                <h2 class="h6 fw-bold mb-0 text-black" th:text="#{learning.title}">My Learning</h2>
-            </div>
-
             <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
                 <div class="glowing-icon">
                     <i class="bi bi-lightbulb-fill" style="font-size: 4rem; color: #ffc107;"></i>
@@ -60,19 +57,15 @@
                     Start Assessment
                 </a>
             </div>
-
         </section>
-
     </div>
 
     <section class="learning-grid" th:if="${!#lists.isEmpty(visibleOutcomes)}">
         <h3 class="text-center fw-bold mb-4 text-black" th:text="#{learning.plan.title}">Your personalised learning plan</h3>
 
         <div class="row g-4">
-
             <div class="col-md-6" th:each="score : ${visibleOutcomes}">
                 <div class="outcome-card shadow-sm border rounded-3 p-4 h-100">
-
                     <div class="d-flex align-items-center mb-3">
                         <i class="bi bi-bullseye text-accent-green me-2" style="font-size: 1.5rem;"></i>
                         <h4 class="mb-0 text-black fw-bold" th:text="${score.outcomeTitle}">
@@ -92,25 +85,21 @@
 
                     <div class="moderate-message mt-2" th:if="${score.score == 3}"
                          th:text="#{learning.message.progress}">
-                        You're making good progress. A 3/5 score shows you’ve got a solid start. Explore the resources below to keep improving.
+                        You're making good progress.
                     </div>
 
                     <h5 class="fw-semibold text-black mb-2" th:text="#{learning.resources.header}">Resources</h5>
 
                     <div class="resource-list d-flex flex-column gap-2"
                          th:each="resource : ${resourcesByOutcome[score.outcomeTitle]}">
-
                         <div class="resource-card">
                             <a th:href="${resource.url}"
                                th:text="${resource.title}"
                                target="_blank" rel="noopener noreferrer"></a>
                         </div>
-
                     </div>
-
                 </div>
             </div>
-
         </div>
     </section>
 
