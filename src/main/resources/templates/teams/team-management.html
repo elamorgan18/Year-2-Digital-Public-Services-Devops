@@ -12,6 +12,12 @@
 <div th:replace="~{fragments/admin-header :: header}"></div>
 
 <main class="main-container">
+
+    <!-- Success Message -->
+    <div th:if="${successMessage}" style="background: #7FFFD6; color: #0b0c0c; padding: 1rem; margin-bottom: 1rem; border-left: 5px solid #175C4CFF;">
+        <strong>Success:</strong> <span th:text="${successMessage}"></span>
+    </div>
+
     <h1>Teams Management</h1>
 
     <div class="dashboard-grid">
@@ -104,6 +110,44 @@
 
                 </form>
             </div>
+
+            <!-- ASSIGN MANAGER TO TEAM -->
+            <div class="panel" style="border-top: 5px solid #7FFFD6; margin-top: 2rem;">
+
+                <h2 style="margin-top:0">Assign Manager to Team</h2>
+
+                <form th:action="@{/teams/assign-manager}" method="post">
+
+                    <!-- Team Selection -->
+                    <div class="form-group">
+                        <label for="teamId">Select Team</label>
+                        <select id="teamId" name="teamId" class="team-manage-user-select" required>
+                            <option value="">-- Select a team --</option>
+                            <option th:each="t : ${teams}"
+                                    th:value="${t.id}"
+                                    th:text="${t.title}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Manager Selection -->
+                    <div class="form-group">
+                        <label for="managerId">Select Manager</label>
+                        <select id="managerId" name="managerId" class="team-manage-user-select" required>
+                            <option value="">-- Select a manager --</option>
+                            <option th:each="manager : ${managers}"
+                                    th:value="${manager.id}"
+                                    th:text="${manager.fullName + ' (' + manager.username + ')'}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary" style="width:100%;">
+                        Assign Manager
+                    </button>
+
+                </form>
+            </div>
+
         </aside>
 
     </div>

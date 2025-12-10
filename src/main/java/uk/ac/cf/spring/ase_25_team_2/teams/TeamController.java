@@ -15,11 +15,15 @@ public class TeamController {
 
     private final TeamServiceImpl teamService;
     private final TransferableSkillsService skillsService;
+    private final uk.ac.cf.spring.ase_25_team_2.users.UserRepository userRepository;
 
-    public TeamController(TeamServiceImpl teamService, TransferableSkillsService skillsService) {
+    public TeamController(TeamServiceImpl teamService,
+                         TransferableSkillsService skillsService,
+                         uk.ac.cf.spring.ase_25_team_2.users.UserRepository userRepository) {
 
         this.teamService = teamService;
         this.skillsService = skillsService;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -33,6 +37,8 @@ public class TeamController {
         model.addAttribute("team", new Team());
         // Set mode flag
         model.addAttribute("editMode", false);
+        // Load managers for assign manager dropdown
+        model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
 
         return "teams/team-management";
     }
@@ -48,6 +54,8 @@ public class TeamController {
         model.addAttribute("team", teamService.getTeamById(id));
         // Set mode flag to TRUE
         model.addAttribute("editMode", true);
+        // Load managers for assign manager dropdown
+        model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
 
         return "teams/team-management";
     }
@@ -195,5 +203,17 @@ public class TeamController {
             teamService.removeMember(teamId, userId);
         }
         return "redirect:/teams/manage-my-teams/" + teamId;
+    }
+
+    /**
+     * Assign manager to team
+     */
+    @PostMapping("/assign-manager")
+    public String assignManager(@RequestParam Long teamId,
+                               @RequestParam Long managerId,
+                               org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        teamService.assignManager(teamId, managerId);
+        redirectAttributes.addFlashAttribute("successMessage", "Manager assigned successfully!");
+        return "redirect:/teams";
     }
 }
