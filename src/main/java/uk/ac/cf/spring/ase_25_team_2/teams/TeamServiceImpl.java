@@ -70,4 +70,8 @@ public class TeamServiceImpl implements TeamService {
     public List<User> getAvailableUsersBySkill(Long teamId, String skillName) {
         return teamRepository.findUsersNotOnTeamWithSkill(teamId, skillName);
     }
+
+    public void assignManager(Long teamId, Long userId) {
+        teamRepository.assignManagerToTeam(teamId, userId);
+    }
 }

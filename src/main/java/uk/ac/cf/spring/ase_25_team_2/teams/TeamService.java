@@ -24,4 +24,6 @@ public interface TeamService {
     boolean isManager(Long teamId, String username);
 
     List<User> getAvailableUsersBySkill(Long teamId, String skillName);
+
+    void assignManager(Long teamId, Long userId);
 }
