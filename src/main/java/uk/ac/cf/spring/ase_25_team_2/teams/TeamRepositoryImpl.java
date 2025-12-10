@@ -135,7 +135,7 @@ public class TeamRepositoryImpl implements TeamRepository {
     @Override
     public List<User> findUsersNotOnTeamWithSkill(Long teamId, String skillNameFilter) {
         String sql = """
-            SELECT u.* 
+            SELECT u.*
             FROM users u
             WHERE u.id NOT IN (
                 -- Exclude users already in the team
@@ -159,6 +159,13 @@ public class TeamRepositoryImpl implements TeamRepository {
         String searchTerm = "%" + skillNameFilter + "%";
 
         return jdbc.query(sql, userMapper, teamId, searchTerm);
+    }
+
+    @Override
+    public void assignManagerToTeam(Long teamId, Long userId) {
+        String sql = "INSERT INTO team_managers (team_id, user_id) VALUES (?, ?) " +
+                     "ON DUPLICATE KEY UPDATE team_id = team_id";
+        jdbc.update(sql, teamId, userId);
     }
 }
 
