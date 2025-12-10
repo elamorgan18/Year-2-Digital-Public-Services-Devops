@@ -30,4 +30,6 @@ public interface TeamService {
     boolean isManagerAlreadyAssigned(Long teamId, Long userId);
 
     List<TeamWithManagers> getAllTeamsWithManagers();
+
+    void removeManager(Long teamId, Long userId);
 }

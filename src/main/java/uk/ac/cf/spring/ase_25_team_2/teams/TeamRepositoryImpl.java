@@ -188,5 +188,11 @@ public class TeamRepositoryImpl implements TeamRepository {
                 """;
         return jdbc.query(sql, userMapper, teamId);
     }
+
+    @Override
+    public void removeManagerFromTeam(Long teamId, Long userId) {
+        String sql = "DELETE FROM team_managers WHERE team_id = ? AND user_id = ?";
+        jdbc.update(sql, teamId, userId);
+    }
 }
 

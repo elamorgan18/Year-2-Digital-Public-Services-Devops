@@ -31,11 +31,11 @@
         <section>
             <h2 style="margin-top:0">Existing Teams</h2>
 
-            <div th:if="${teamsWithManagers.empty}" style="padding: 1rem; background: #f3f2f1;">
+            <div th:if="${teams == null or teams.empty}" style="padding: 1rem; background: #f3f2f1;">
                 <p>No teams found yet.</p>
             </div>
 
-            <table th:unless="${teamsWithManagers.empty}">
+            <table th:unless="${teams == null or teams.empty}">
                 <thead>
                 <tr>
                     <th>Name</th>
@@ -58,6 +58,12 @@
                             <!-- Edit Link -->
                             <a th:href="@{/teams/edit/{id}(id=${twm.team.id})}" class="edit-link">
                                 Edit
+                            </a>
+
+                            <!-- Manage Managers Button -->
+                            <a href="javascript:void(0);" class="edit-link"
+                               th:onclick="'openManagerModal(' + ${twm.team.id} + ')'">
+                                Manage
                             </a>
 
                             <!-- Delete Form & Button -->
@@ -159,6 +165,82 @@
 
     </div>
 </main>
+
+<!-- Manager Management Modal -->
+<div id="managerModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeManagerModal()">&times;</span>
+
+        <h2>Manage Managers</h2>
+        <p id="modalTeamName" style="color: #505a5f; font-weight: bold;"></p>
+
+        <div id="managerList">
+            <!-- Dynamically populated -->
+        </div>
+
+        <button onclick="closeManagerModal()" class="btn-primary" style="margin-top: 1rem;">Close</button>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    // Team manager data from server
+    const teamManagerData = /*[[${teamManagerDataJson}]]*/ '{}';
+    const teamData = JSON.parse(teamManagerData);
+
+    function openManagerModal(teamId) {
+        const modal = document.getElementById('managerModal');
+        const team = teamData[teamId];
+
+        if (!team) {
+            alert('Team data not found');
+            return;
+        }
+
+        document.getElementById('modalTeamName').textContent = 'Team: ' + team.title;
+
+        const managerList = document.getElementById('managerList');
+        managerList.innerHTML = '';
+
+        if (team.managers.length === 0) {
+            managerList.innerHTML = '<p style="color: #505a5f; padding: 1rem; background: #f3f2f1;">No managers assigned to this team.</p>';
+        } else {
+            team.managers.forEach(manager => {
+                const div = document.createElement('div');
+                div.className = 'manager-item';
+                div.innerHTML = `
+                    <div style="flex: 1;">
+                        <strong>${manager.fullName}</strong><br>
+                        <span style="color: #505a5f; font-size: 0.9rem;">${manager.email}</span>
+                    </div>
+                    <form method="post" action="/teams/remove-manager"
+                          style="display:inline;"
+                          onsubmit="return confirm('Remove ${manager.fullName} from this team?');">
+                        <input type="hidden" name="teamId" value="${teamId}">
+                        <input type="hidden" name="managerId" value="${manager.id}">
+                        <button type="submit" class="btn-danger">Remove</button>
+                    </form>
+                `;
+                managerList.appendChild(div);
+            });
+        }
+
+        modal.style.display = 'block';
+    }
+
+    function closeManagerModal() {
+        document.getElementById('managerModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('managerModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+    /*]]>*/
+</script>
 
 </body>
 </html>

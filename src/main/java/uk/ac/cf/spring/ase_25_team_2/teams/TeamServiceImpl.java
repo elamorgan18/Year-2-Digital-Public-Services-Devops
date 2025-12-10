@@ -88,4 +88,8 @@ public class TeamServiceImpl implements TeamService {
                 })
                 .collect(Collectors.toList());
     }
+
+    public void removeManager(Long teamId, Long userId) {
+        teamRepository.removeManagerFromTeam(teamId, userId);
+    }
 }

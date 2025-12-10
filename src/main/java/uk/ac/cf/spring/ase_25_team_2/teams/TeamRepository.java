@@ -27,4 +27,6 @@ public interface TeamRepository {
 
     List<User> findManagersByTeamId(Long teamId);
 
+    void removeManagerFromTeam(Long teamId, Long userId);
+
 }

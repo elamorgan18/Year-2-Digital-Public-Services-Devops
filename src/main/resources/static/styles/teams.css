@@ -418,3 +418,81 @@ a.edit-link {
     width: 100%;
     margin-top: 1rem;
 }
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #ffffff;
+    margin: 5% auto;
+    padding: 30px;
+    border: 2px solid #0b0c0c;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 0;
+}
+
+.close {
+    color: #505a5f;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.close:hover,
+.close:focus {
+    color: #0b0c0c;
+}
+
+.manager-item {
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #b1b4b6;
+    border-radius: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f3f2f1;
+}
+
+.manager-item span {
+    flex: 1;
+}
+
+.btn-danger {
+    background-color: #d4351c;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #942514;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-danger:hover {
+    background-color: #942514;
+}
+
+.btn-danger:focus {
+    outline: 3px solid #ffdd00;
+    background-color: #942514;
+}
+
+.btn-danger:active {
+    top: 2px;
+    box-shadow: none;
+    transform: translateY(2px);
+}
