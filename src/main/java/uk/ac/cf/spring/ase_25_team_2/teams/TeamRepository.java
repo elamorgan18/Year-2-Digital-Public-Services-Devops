@@ -23,4 +23,6 @@ public interface TeamRepository {
 
     void assignManagerToTeam(Long teamId, Long userId);
 
+    boolean isManagerAlreadyAssigned(Long teamId, Long userId);
+
 }

@@ -74,4 +74,8 @@ public class TeamServiceImpl implements TeamService {
     public void assignManager(Long teamId, Long userId) {
         teamRepository.assignManagerToTeam(teamId, userId);
     }
+
+    public boolean isManagerAlreadyAssigned(Long teamId, Long userId) {
+        return teamRepository.isManagerAlreadyAssigned(teamId, userId);
+    }
 }

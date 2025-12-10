@@ -212,6 +212,12 @@ public class TeamController {
     public String assignManager(@RequestParam Long teamId,
                                @RequestParam Long managerId,
                                org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+
+        if (teamService.isManagerAlreadyAssigned(teamId, managerId)) {
+            redirectAttributes.addFlashAttribute("errorMessage", "This manager is already assigned to this team");
+            return "redirect:/teams";
+        }
+
         teamService.assignManager(teamId, managerId);
         redirectAttributes.addFlashAttribute("successMessage", "Manager assigned successfully!");
         return "redirect:/teams";

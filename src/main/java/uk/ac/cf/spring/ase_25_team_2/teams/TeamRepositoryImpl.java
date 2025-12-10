@@ -167,5 +167,15 @@ public class TeamRepositoryImpl implements TeamRepository {
                      "ON DUPLICATE KEY UPDATE team_id = team_id";
         jdbc.update(sql, teamId, userId);
     }
+
+    @Override
+    public boolean isManagerAlreadyAssigned(Long teamId, Long userId) {
+        String sql = """
+                SELECT COUNT(*) FROM team_managers
+                WHERE team_id = ? AND user_id = ?
+                """;
+        Integer count = jdbc.queryForObject(sql, Integer.class, teamId, userId);
+        return count != null && count > 0;
+    }
 }
 
