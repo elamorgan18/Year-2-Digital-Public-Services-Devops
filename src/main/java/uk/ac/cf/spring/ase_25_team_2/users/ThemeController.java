@@ -32,4 +32,12 @@ public class ThemeController {
         }
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/api/language")
+    public ResponseEntity<Void> updateLanguage(@RequestParam("lang") String lang, Principal principal) {
+        if (principal != null) {
+            userService.updateUserLanguage(principal.getName(), lang);
+        }
+        return ResponseEntity.ok().build();
+    }
 }

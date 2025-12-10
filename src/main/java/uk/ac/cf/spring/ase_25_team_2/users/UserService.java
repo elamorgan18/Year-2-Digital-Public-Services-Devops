@@ -6,7 +6,8 @@ public interface UserService {
     void registerNewUser(RegisterUserForm form, BindingResult bindingResult);
     User findByUsername(String username);
     void updateUserTheme(String username, String theme);
+    void updateUserHighContrast(String username, Boolean enabled);
 
     // --- NEW METHOD ---
-    void updateUserHighContrast(String username, Boolean enabled);
+    void updateUserLanguage(String username, String language);
 }

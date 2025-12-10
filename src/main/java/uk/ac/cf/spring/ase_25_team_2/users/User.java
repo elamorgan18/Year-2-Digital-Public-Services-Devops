@@ -46,10 +46,13 @@ public class User {
     @Column(name = "theme")
     private String theme = "light";
 
-    // Explicit Getters/Setters if Lombok misses them
-    // --- NEW FIELD ---
+    // --- EXPLICIT GETTERS/SETTERS (Required if Lombok fails) ---
     @Column(name = "high_contrast")
     private Boolean highContrast = false;
+
+    // --- ADD THIS MISSING FIELD ---
+    @Column(name = "language")
+    private String language = "en";
 
     @Transient
     private String authority;
@@ -64,4 +67,5 @@ public class User {
         this.email = email;
         this.telephone = telephone;
     }
+
 }

@@ -1,9 +1,13 @@
 document.addEventListener('DOMContentLoaded', function() {
 
+    // 1. Get all buttons
     const hcToggle = document.getElementById('hc-toggle');
     const themeToggle = document.getElementById('theme-toggle');
+    const langEn = document.getElementById('lang-en'); // Added this
+    const langCy = document.getElementById('lang-cy'); // Added this
 
-    // Helper Function: Save High Contrast to Database
+    // --- HELPER FUNCTIONS ---
+
     function saveHighContrast(enabled) {
         fetch('/api/high-contrast', {
             method: 'POST',
@@ -12,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }).catch(err => console.error("Failed to save high contrast", err));
     }
 
-    // Helper Function: Save Theme to Database
     function saveTheme(theme) {
         fetch('/api/theme', {
             method: 'POST',
@@ -21,58 +24,76 @@ document.addEventListener('DOMContentLoaded', function() {
         }).catch(err => console.error("Failed to save theme", err));
     }
 
-    // --- 1. HANDLE HIGH CONTRAST CLICK ---
+    // --- NEW FUNCTION: Save Language and Reload ---
+    function setLanguage(lang) {
+        fetch('/api/language', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ 'lang': lang })
+        }).then(() => {
+            // Force reload with the ?lang parameter so Spring updates the session locale
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set('lang', lang);
+            window.location.href = currentUrl.toString();
+        }).catch(err => console.error("Language save failed", err));
+    }
+
+    // --- EVENT LISTENERS ---
+
+    // 1. High Contrast Logic
     if (hcToggle) {
         hcToggle.addEventListener('click', function(e) {
-            e.preventDefault(); // Prevent default button behavior
-
-            // A. Calculate the New State for High Contrast
+            e.preventDefault();
             const currentHC = document.documentElement.getAttribute('data-high-contrast');
-            const isHCEnabled = (currentHC === 'true'); // Current state
-            const newHCState = !isHCEnabled;            // Toggle it
+            const isHCEnabled = (currentHC === 'true');
+            const newHCState = !isHCEnabled;
 
-            // B. MUTUAL EXCLUSIVITY LOGIC
-            // If we are turning High Contrast ON, force Dark Mode OFF
             if (newHCState === true) {
                 const currentTheme = document.documentElement.getAttribute('data-bs-theme');
                 if (currentTheme === 'dark') {
-                    // 1. Visually turn off Dark Mode
                     document.documentElement.setAttribute('data-bs-theme', 'light');
-                    // 2. Save 'light' to the database so it remembers
                     saveTheme('light');
                 }
             }
 
-            // C. Apply and Save High Contrast Change
             document.documentElement.setAttribute('data-high-contrast', newHCState);
             saveHighContrast(newHCState);
         });
     }
 
-    // --- 2. HANDLE DARK MODE CLICK ---
+    // 2. Dark Mode Logic
     if (themeToggle) {
         themeToggle.addEventListener('click', function(e) {
             e.preventDefault();
-
-            // A. Calculate the New Theme
             const currentTheme = document.documentElement.getAttribute('data-bs-theme');
             const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
 
-            // B. MUTUAL EXCLUSIVITY LOGIC
-            // If we are turning Dark Mode ON, force High Contrast OFF
             if (newTheme === 'dark') {
                 const currentHC = document.documentElement.getAttribute('data-high-contrast');
                 if (currentHC === 'true') {
-                    // 1. Visually turn off High Contrast
                     document.documentElement.setAttribute('data-high-contrast', 'false');
-                    // 2. Save 'false' to the database so it remembers
                     saveHighContrast(false);
                 }
             }
 
-            // C. Apply and Save Theme Change
             document.documentElement.setAttribute('data-bs-theme', newTheme);
             saveTheme(newTheme);
+        });
+    }
+
+    // 3. Language Logic (English)
+    if (langEn) {
+        langEn.addEventListener('click', function(e) {
+            e.preventDefault();
+            setLanguage('en');
+        });
+    }
+
+    // 4. Language Logic (Welsh)
+    if (langCy) {
+        langCy.addEventListener('click', function(e) {
+            e.preventDefault();
+            setLanguage('cy');
         });
     }
 });

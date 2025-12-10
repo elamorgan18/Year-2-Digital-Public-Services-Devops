@@ -65,10 +65,11 @@ CREATE TABLE users (
                        username VARCHAR(255) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        email VARCHAR(255) NOT NULL UNIQUE,
-                       full_name VARCHAR(255) NOT NULL, -- FIX: Changed from fullName to full_name
+                       full_name VARCHAR(255) NOT NULL,
                        telephone VARCHAR(25),
                        theme VARCHAR(20) DEFAULT 'light',
                        high_contrast BOOLEAN DEFAULT FALSE,
+                       language VARCHAR(5) DEFAULT 'en',
                        PRIMARY KEY (id)
 );
 

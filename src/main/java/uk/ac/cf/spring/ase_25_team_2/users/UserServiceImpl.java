@@ -93,4 +93,14 @@ public class UserServiceImpl implements UserService {
             userRepository.save(user);
         }
     }
+
+    @Override
+    @Transactional
+    public void updateUserLanguage(String username, String language) {
+        User user = userRepository.findUserByUsername(username);
+        if (user != null) {
+            user.setLanguage(language);
+            userRepository.save(user);
+        }
+    }
 }

@@ -54,6 +54,7 @@ body {
     background-color: #2b3035;
     color: var(--black);
 }
+
 /* 1. Reset the Card Background */
 [data-bs-theme="dark"] .homepage-card,
 [data-bs-theme="dark"] .skills-card {
@@ -169,20 +170,6 @@ body {
     box-shadow: none !important;
 }
 
-/* 6. Buttons - Outline Style */
-[data-high-contrast="true"] .btn {
-    background-color: #000000 !important;
-    color: var(--hc-highlight) !important; /* Yellow Text */
-    border: 2px solid var(--hc-highlight) !important;
-    text-decoration: none !important;
-    font-weight: bold !important;
-}
-
-[data-high-contrast="true"] .btn:hover {
-    background-color: var(--hc-highlight) !important; /* Yellow Background */
-    color: #000000 !important; /* Black Text */
-}
-
 /* 7. Form Inputs */
 [data-high-contrast="true"] .form-control,
 [data-high-contrast="true"] .form-select {
@@ -204,4 +191,180 @@ body {
 /* 9. Images - Grayscale */
 [data-high-contrast="true"] img {
     filter: grayscale(100%) contrast(120%);
+}
+
+/* ======================================================
+   SPECIFIC OVERRIDE: Green Boxes in High Contrast Mode
+   ====================================================== */
+
+/* Target the green homepage and skills cards only when in High Contrast mode */
+[data-high-contrast="true"] .homepage-card,
+[data-high-contrast="true"] .skills-card {
+    background-color: #000000 !important;
+    border: 3px solid #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+[data-high-contrast="true"] .homepage-card .card-title,
+[data-high-contrast="true"] .skills-card .card-title {
+    color: #ffffff !important;
+}
+
+/* ======================================================
+   1. GLOBAL HIGH CONTRAST BUTTONS (Yellow & Black)
+   ====================================================== */
+/* Forces ALL buttons to be Black bg / Yellow text / Yellow border */
+[data-high-contrast="true"] .btn,
+[data-high-contrast="true"] .btn-home,
+[data-high-contrast="true"] .btn-primary-home,
+[data-high-contrast="true"] .btn-secondary-home {
+    background-color: #000000 !important;
+    color: #ffff00 !important;       /* Bright Yellow Text */
+    border: 3px solid #ffff00 !important; /* Thick Yellow Border */
+    font-weight: bold !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+/* Invert on Hover */
+[data-high-contrast="true"] .btn:hover,
+[data-high-contrast="true"] .btn-home:hover,
+[data-high-contrast="true"] .btn-primary-home:hover,
+[data-high-contrast="true"] .btn-secondary-home:hover {
+    background-color: #ffff00 !important; /* Yellow Background */
+    color: #000000 !important;       /* Black Text */
+    border-color: #ffff00 !important;
+}
+
+/* ======================================================
+   2. LEARNING PAGE - DARK MODE SUPPORT
+   ====================================================== */
+/* Outcome Cards */
+[data-bs-theme="dark"] .outcome-card {
+    background-color: #212529 !important; /* Dark Grey */
+    border: 1px solid #495057 !important;
+    color: #ffffff !important;
+    background-image: none !important; /* Remove gradient */
+}
+
+/* Resource Cards */
+[data-bs-theme="dark"] .resource-card {
+    background-color: #2b3035 !important;
+    background-image: none !important; /* Remove gradient */
+    border: 1px solid #495057;
+}
+
+/* Links inside Resource Cards */
+[data-bs-theme="dark"] .resource-card a {
+    color: #6ea8fe !important; /* Light Blue */
+}
+
+/* Empty State Card */
+[data-bs-theme="dark"] .empty-learning-card {
+    background-color: #212529 !important;
+    background-image: none !important;
+    border-color: #495057 !important;
+}
+[data-bs-theme="dark"] .empty-learning-card .card-header,
+[data-bs-theme="dark"] .empty-learning-card .card-footer {
+    background-color: #2b3035 !important;
+    border-color: #495057 !important;
+}
+
+/* Text Overrides */
+[data-bs-theme="dark"] .learning-grid h3,
+[data-bs-theme="dark"] .learning-grid h4,
+[data-bs-theme="dark"] .learning-grid h5,
+[data-bs-theme="dark"] .empty-learning-card h1,
+[data-bs-theme="dark"] .empty-learning-card h2 {
+    color: #ffffff !important;
+}
+
+/* ======================================================
+   3. LEARNING PAGE - HIGH CONTRAST SUPPORT
+   ====================================================== */
+/* Force Black Background / White Text Structure */
+[data-high-contrast="true"] .outcome-card,
+[data-high-contrast="true"] .resource-card,
+[data-high-contrast="true"] .empty-learning-card {
+    background-color: #000000 !important;
+    background-image: none !important; /* Remove gradients */
+    border: 3px solid #ffffff !important; /* White Outline */
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Fix Header/Footer in Empty Card */
+[data-high-contrast="true"] .empty-learning-card .card-header,
+[data-high-contrast="true"] .empty-learning-card .card-footer {
+    background-color: #000000 !important;
+    border-top: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+
+/* Make Icons White */
+[data-high-contrast="true"] .bi-bullseye,
+[data-high-contrast="true"] .bi-lightbulb-fill {
+    color: #ffffff !important;
+}
+
+/* Links in Resources - Yellow to match buttons */
+[data-high-contrast="true"] .resource-card a {
+    color: #ffff00 !important;
+    text-decoration: underline !important;
+}
+
+/* 1. High Contrast Mode: Yellow Text on Black Background */
+[data-high-contrast="true"] .confidence-badge span {
+    background-color: #000000 !important;
+    color: #ffff00 !important;       /* Yellow Text */
+    border: 2px solid #ffff00 !important; /* Yellow Border */
+}
+
+/* 2. Dark Mode: Ensure it doesn't get lost */
+[data-bs-theme="dark"] .confidence-badge span {
+    background-color: #2b3035 !important; /* Dark Grey */
+    color: #ffffff !important;            /* White Text */
+    border: 1px solid #495057 !important;
+}
+
+/* --- DARK MODE TABLES --- */
+[data-bs-theme="dark"] .table {
+    --bs-table-color: #ffffff;
+    --bs-table-bg: #212529;
+    --bs-table-border-color: #495057; /* Lighter grey for visibility */
+    --bs-table-hover-bg: #2b3035;
+}
+
+[data-bs-theme="dark"] .table thead th {
+    background-color: #2b3035; /* Slightly lighter header */
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff; /* Explicit white line under header */
+}
+
+/* --- HIGH CONTRAST TABLES (Maximum Visibility) --- */
+[data-high-contrast="true"] .table {
+    border: 3px solid #ffffff !important; /* Thick outer border */
+}
+
+[data-high-contrast="true"] .table th,
+[data-high-contrast="true"] .table td {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important; /* Solid grid lines for every cell */
+}
+
+[data-high-contrast="true"] .table thead th {
+    background-color: #000000 !important;
+    color: #ffff00 !important;       /* Yellow Text for Headers */
+    border-bottom: 4px solid #ffff00 !important; /* Thick Yellow Line under header */
+    font-size: 1.1rem; /* Slightly larger text */
+}
+
+/* Hover Effect in High Contrast */
+[data-high-contrast="true"] .table-hover tbody tr:hover td {
+    background-color: #ffff00 !important; /* Yellow Background on Hover */
+    color: #000000 !important;            /* Black Text on Hover */
+    cursor: pointer;
 }
