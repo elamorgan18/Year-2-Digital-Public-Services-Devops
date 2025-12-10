@@ -21,4 +21,12 @@ public interface TeamRepository {
 
     List<User> findUsersNotOnTeamWithSkill(Long teamId, String skillNameFilter);
 
+    void assignManagerToTeam(Long teamId, Long userId);
+
+    boolean isManagerAlreadyAssigned(Long teamId, Long userId);
+
+    List<User> findManagersByTeamId(Long teamId);
+
+    void removeManagerFromTeam(Long teamId, Long userId);
+
 }

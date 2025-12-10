@@ -1,13 +1,21 @@
 package uk.ac.cf.spring.ase_25_team_2.teams;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.ase_25_team_2.skills.TransferableSkillsService;
+import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.security.Principal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/teams")
@@ -15,24 +23,66 @@ public class TeamController {
 
     private final TeamServiceImpl teamService;
     private final TransferableSkillsService skillsService;
+    private final uk.ac.cf.spring.ase_25_team_2.users.UserRepository userRepository;
 
-    public TeamController(TeamServiceImpl teamService, TransferableSkillsService skillsService) {
+    public TeamController(TeamServiceImpl teamService,
+                         TransferableSkillsService skillsService,
+                         uk.ac.cf.spring.ase_25_team_2.users.UserRepository userRepository) {
 
         this.teamService = teamService;
         this.skillsService = skillsService;
+        this.userRepository = userRepository;
     }
 
     /**
      * The default view which is view teams and create team
      */
     @GetMapping
-    public String getTeamsPage(Model model) {
-        // Load the list
+    public String getTeamsPage(Model model) throws JsonProcessingException {
+        // Load the list with managers
+        List<TeamWithManagers> teamsWithManagers = teamService.getAllTeamsWithManagers();
+        model.addAttribute("teamsWithManagers", teamsWithManagers);
+
+        // Load all teams for dropdowns
         model.addAttribute("teams", teamService.getAllTeams());
+
         // Setup empty form for "Create"
         model.addAttribute("team", new Team());
+
         // Set mode flag
         model.addAttribute("editMode", false);
+
+        // Load managers for assign manager dropdown
+        model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
+
+        // Create manager names map for table display
+        Map<Long, String> teamManagerNames = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+        }
+        model.addAttribute("teamManagerNames", teamManagerNames);
+
+        // Prepare team manager data for JavaScript modal
+        Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("title", twm.getTeam().getTitle());
+
+            List<Map<String, Object>> managerList = twm.getManagers().stream()
+                .map(m -> {
+                    Map<String, Object> mgr = new HashMap<>();
+                    mgr.put("id", m.getId());
+                    mgr.put("fullName", m.getFullName());
+                    mgr.put("email", m.getEmail());
+                    return mgr;
+                })
+                .collect(Collectors.toList());
+
+            data.put("managers", managerList);
+            teamManagerData.put(twm.getTeam().getId(), data);
+        }
+
+        model.addAttribute("teamManagerDataJson", new ObjectMapper().writeValueAsString(teamManagerData));
 
         return "teams/team-management";
     }
@@ -41,13 +91,51 @@ public class TeamController {
      * edit view - populates the form with existing data.
      */
     @GetMapping("/edit/{id}")
-    public String loadEditData(@PathVariable Long id, Model model) {
-        // Load the list (so the table is still there)
+    public String loadEditData(@PathVariable Long id, Model model) throws JsonProcessingException {
+        // Load the list with managers (so the table is still there)
+        List<TeamWithManagers> teamsWithManagers = teamService.getAllTeamsWithManagers();
+        model.addAttribute("teamsWithManagers", teamsWithManagers);
+
+        // Load all teams for dropdowns
         model.addAttribute("teams", teamService.getAllTeams());
+
         // Load the specific team to edit
         model.addAttribute("team", teamService.getTeamById(id));
+
         // Set mode flag to TRUE
         model.addAttribute("editMode", true);
+
+        // Load managers for assign manager dropdown
+        model.addAttribute("managers", userRepository.findUsersByRole("ROLE_MANAGER"));
+
+        // Create manager names map for table display
+        Map<Long, String> teamManagerNames = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+        }
+        model.addAttribute("teamManagerNames", teamManagerNames);
+
+        // Prepare team manager data for JavaScript modal
+        Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
+        for (TeamWithManagers twm : teamsWithManagers) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("title", twm.getTeam().getTitle());
+
+            List<Map<String, Object>> managerList = twm.getManagers().stream()
+                .map(m -> {
+                    Map<String, Object> mgr = new HashMap<>();
+                    mgr.put("id", m.getId());
+                    mgr.put("fullName", m.getFullName());
+                    mgr.put("email", m.getEmail());
+                    return mgr;
+                })
+                .collect(Collectors.toList());
+
+            data.put("managers", managerList);
+            teamManagerData.put(twm.getTeam().getId(), data);
+        }
+
+        model.addAttribute("teamManagerDataJson", new ObjectMapper().writeValueAsString(teamManagerData));
 
         return "teams/team-management";
     }
@@ -56,13 +144,62 @@ public class TeamController {
      * handle create
      */
     @PostMapping("/create")
-    public String createTeam(@Valid @ModelAttribute Team team, BindingResult bindingResult, Model model) {
+    public String createTeam(@Valid @ModelAttribute("team") Team team,
+                            BindingResult bindingResult,
+                            Model model,
+                            RedirectAttributes redirectAttributes) throws JsonProcessingException {
+
+        // If validation errors, stay on page and show errors
         if (bindingResult.hasErrors()) {
-            model.addAttribute("teams", teamService.getAllTeams());
+            // Re-populate model with all required data for the page
+            List<Team> teams = teamService.getAllTeams();
+            model.addAttribute("teams", teams);
+
+            // Load managers for the assign manager form
+            List<User> managers = userRepository.findUsersByRole("ROLE_MANAGER");
+            model.addAttribute("managers", managers);
+
+            // Load teams with managers for display
+            List<TeamWithManagers> teamsWithManagers = teamService.getAllTeamsWithManagers();
+            model.addAttribute("teamsWithManagers", teamsWithManagers);
+
+            // Build manager names map
+            Map<Long, String> teamManagerNames = new HashMap<>();
+            for (TeamWithManagers twm : teamsWithManagers) {
+                teamManagerNames.put(twm.getTeam().getId(), twm.getManagerNames());
+            }
+            model.addAttribute("teamManagerNames", teamManagerNames);
+
+            // Prepare team manager data for JavaScript modal
+            Map<Long, Map<String, Object>> teamManagerData = new HashMap<>();
+            for (TeamWithManagers twm : teamsWithManagers) {
+                Map<String, Object> data = new HashMap<>();
+                data.put("title", twm.getTeam().getTitle());
+
+                List<Map<String, Object>> managerList = twm.getManagers().stream()
+                    .map(m -> {
+                        Map<String, Object> mgr = new HashMap<>();
+                        mgr.put("id", m.getId());
+                        mgr.put("fullName", m.getFullName());
+                        mgr.put("email", m.getEmail());
+                        return mgr;
+                    })
+                    .collect(Collectors.toList());
+
+                data.put("managers", managerList);
+                teamManagerData.put(twm.getTeam().getId(), data);
+            }
+            model.addAttribute("teamManagerDataJson", new ObjectMapper().writeValueAsString(teamManagerData));
+
             model.addAttribute("editMode", false);
+
+            // Return to same page (status 200) with validation errors
             return "teams/team-management";
         }
+
+        // If no errors, save team
         teamService.createTeam(team);
+        redirectAttributes.addFlashAttribute("successMessage", "Team created successfully!");
         return "redirect:/teams";
     }
 
@@ -195,5 +332,36 @@ public class TeamController {
             teamService.removeMember(teamId, userId);
         }
         return "redirect:/teams/manage-my-teams/" + teamId;
+    }
+
+    /**
+     * Assign manager to team
+     */
+    @PostMapping("/assign-manager")
+    public String assignManager(@RequestParam Long teamId,
+                               @RequestParam Long managerId,
+                               org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+
+        if (teamService.isManagerAlreadyAssigned(teamId, managerId)) {
+            redirectAttributes.addFlashAttribute("errorMessage", "This manager is already assigned to this team");
+            return "redirect:/teams";
+        }
+
+        teamService.assignManager(teamId, managerId);
+        redirectAttributes.addFlashAttribute("successMessage", "Manager assigned successfully!");
+        return "redirect:/teams";
+    }
+
+    /**
+     * Remove manager from team
+     */
+    @PostMapping("/remove-manager")
+    public String removeManager(@RequestParam Long teamId,
+                               @RequestParam Long managerId,
+                               org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+
+        teamService.removeManager(teamId, managerId);
+        redirectAttributes.addFlashAttribute("successMessage", "Manager removed from team successfully!");
+        return "redirect:/teams";
     }
 }

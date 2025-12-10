@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -44,4 +45,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
             nativeQuery = true
     )
     void updateUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
+
+    @Query(value = "SELECT u.* FROM users u " +
+                   "JOIN users_roles ur ON u.id = ur.user_id " +
+                   "JOIN roles r ON ur.role_id = r.id " +
+                   "WHERE r.name = :roleName " +
+                   "ORDER BY u.full_name ASC",
+           nativeQuery = true)
+    List<User> findUsersByRole(@Param("roleName") String roleName);
 }

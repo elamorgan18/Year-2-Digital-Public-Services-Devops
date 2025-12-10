@@ -6,12 +6,8 @@
     <meta charset="UTF-8">
     <title>My learning</title>
 
-    <!-- Bootstrap -->
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            crossorigin="anonymous"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" crossorigin="anonymous" />
 
     <link rel="stylesheet" th:href="@{/styles/campws-colours.css}"/>
     <link rel="stylesheet" th:href="@{/styles/campws.css}"/>
@@ -20,204 +16,114 @@
 
     <link rel="stylesheet" th:href="@{/styles/learning.css}"/>
     <script th:src="@{/scripts/theme.js}"></script>
+    <link rel="stylesheet" th:href="@{/styles/campws-colours.css}" />
+    <link rel="stylesheet" th:href="@{/styles/campws.css}" />
+    <link rel="stylesheet" th:href="@{/styles/homepage.css}" />
+    <link rel="stylesheet" th:href="@{/styles/assessment.css}" />
+    <link rel="stylesheet" th:href="@{/styles/learning.css}" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="homepage-body d-flex flex-column min-vh-100">
 
-<!-- header -->
 <div th:replace="~{fragments/header :: app-header}"></div>
 
 <main class="container homepage-main flex-grow-1">
 
-    <!-- heading -->
-    <h2 class="text-center welcome-heading mb-4 text-black">
-        My learning
-    </h2>
+    <div class="empty-learning-wrapper" th:if="${#lists.isEmpty(visibleOutcomes)}">
 
-    <!-- Learning outcomes -->
-    <section class="homepage-card learning-outcomes">
-        <h3 class="card-title">Learning outcomes</h3>
-        <p class="card-text">
-            These are the skills you're currently working on.
-        </p>
+        <section class="card shadow-lg border-2 border-dark rounded-3 mb-5 empty-learning-card">
 
-        <ul class="list-group mt-3">
-            <li class="list-group-item"
-                th:each="outcome : ${outcomes}">
-                <h4 class="mb-1" th:text="${outcome.title}">Outcome title</h4>
-                <p class="mb-0" th:text="${outcome.description}">
-                    Outcome description
+            <div class="card-header bg-light d-flex justify-content-between align-items-center border-bottom border-dark">
+                <h2 class="h6 fw-bold mb-0 text-black">My Learning</h2>
+            </div>
+
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                <div class="glowing-icon">
+                    <i class="bi bi-lightbulb-fill" style="font-size: 4rem; color: #ffc107;"></i>
+                </div>
+                <h1 class="h3 text-black fw-bold mb-3 mt-3">Start your learning journey</h1>
+                <p class="fs-5 mb-4">
+                    Take the <strong>digital skills assessment</strong> to discover which areas you can improve.
+                    Once you’ve completed it, this page will show <strong>personalised resources</strong> to help you grow.
                 </p>
-            </li>
+                <p>
+                    Your <strong>learning recommendations</strong> will appear here after you finish the assessment.
+                </p>
+            </div>
 
-            <!-- fallback if there are no outcomes -->
-            <li class="list-group-item text-muted"
-                th:if="${#lists.isEmpty(outcomes)}">
-                No learning outcomes are available at the moment.
-            </li>
-        </ul>
-    </section>
+            <div class="card-footer bg-white border-top border-dark d-flex justify-content-center gap-3 mt-auto">
+                <a href="/homepage"
+                   class="btn btn-outline-cdps-slate border-2 rounded-pill fw-bold px-4">
+                    Return to homepage
+                </a>
 
-    <!-- Resources -->
-    <section class="homepage-card learning-resources">
-        <h3 class="card-title">Resources</h3>
-        <p class="card-text">
-            Use these resources to learn more about each outcome before or after you complete the assessment.
-        </p>
+                <a href="/assessment/dashboard"
+                   class="btn btn-start rounded-pill fw-bold px-4">
+                    Start Assessment
+                </a>
+            </div>
 
-        <div class="mt-3">
+        </section>
 
-            <!-- Building a Team -->
-            <h4 class="card-subtitle mb-2">Building a Team</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/service-manual/the-team/set-up-a-service-team"
-                       target="_blank" rel="noopener noreferrer">
-                        Set up a service team at each phase – GOV.UK
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/create-digital-teams"
-                       target="_blank" rel="noopener noreferrer">
-                        Create digital teams – Digital Public Services Wales
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team"
-                       target="_blank" rel="noopener noreferrer">
-                        What each role does in a service team – GOV.UK
-                    </a>
-                </li>
-            </ul>
+    </div>
 
-            <!-- Designing a user journey -->
-            <h4 class="card-subtitle mb-2">Designing a user journey</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/service-manual/design/map-a-users-whole-problem"
-                       target="_blank" rel="noopener noreferrer">
-                        Map and understand a user’s whole problem – GOV.UK Service Manual
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/service-design-tools/journey-map"
-                       target="_blank" rel="noopener noreferrer">
-                        Service design tools: Journey map – Digital Public Services Wales
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://www.nngroup.com/articles/journey-mapping-101/"
-                       target="_blank" rel="noopener noreferrer">
-                        Journey Mapping 101 – Nielsen Norman Group
-                    </a>
-                </li>
-            </ul>
+    <section class="learning-grid" th:if="${!#lists.isEmpty(visibleOutcomes)}">
+        <h3 class="text-center fw-bold mb-4 text-black">Your personalised learning plan</h3>
 
-            <!-- Designing Content -->
-            <h4 class="card-subtitle mb-2">Designing Content</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/considering-user-needs-content-design"
-                       target="_blank" rel="noopener noreferrer">
-                        Considering user needs in content design – Digital Public Services Wales
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/guidance/content-design"
-                       target="_blank" rel="noopener noreferrer">
-                        Content design: planning, writing and managing content – GOV.UK
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/designing-bilingual-user-centred-services"
-                       target="_blank" rel="noopener noreferrer">
-                        Designing bilingual user-centred services – Digital Public Services Wales
-                    </a>
-                </li>
-            </ul>
+        <div class="row g-4">
 
-            <!-- Managing a service -->
-            <h4 class="card-subtitle mb-2">Managing a service</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/meet-user-needs/service-design-introduction"
-                       target="_blank" rel="noopener noreferrer">
-                        Service design: an introduction – Digital Public Services Wales
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/service-manual/service-standard/point-14-operate-a-reliable-service"
-                       target="_blank" rel="noopener noreferrer">
-                        Operate a reliable service (Point 14) – GOV.UK Service Standard
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/our-work/service-patterns"
-                       target="_blank" rel="noopener noreferrer">
-                        Service patterns – Digital Public Services Wales
-                    </a>
-                </li>
-            </ul>
+            <div class="col-md-6" th:each="score : ${visibleOutcomes}">
+                <div class="outcome-card shadow-sm border rounded-3 p-4 h-100">
 
-            <!-- Managing technology for a service -->
-            <h4 class="card-subtitle mb-2">Managing technology for a service</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://digitalpublicservices.gov.wales/guidance-and-standards/service-manual"
-                       target="_blank" rel="noopener noreferrer">
-                        Service Manual – Centre for Digital Public Services (Wales)
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/guidance/the-technology-code-of-practice"
-                       target="_blank" rel="noopener noreferrer">
-                        Technology Code of Practice – GOV.UK
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://cdps-wales.github.io/knowledge-hub/en/service-standard.html"
-                       target="_blank" rel="noopener noreferrer">
-                        Service Standard for Wales (Use scalable technology) – CDPS Knowledge Hub
-                    </a>
-                </li>
-            </ul>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-bullseye text-accent-green me-2" style="font-size: 1.5rem;"></i>
+                        <h4 class="mb-0 text-black fw-bold" th:text="${score.outcomeTitle}">
+                            Outcome title
+                        </h4>
+                    </div>
 
-            <!-- Managing data for a service -->
-            <h4 class="card-subtitle mb-2">Managing data for a service</h4>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">
-                    <a href="https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction"
-                       target="_blank" rel="noopener noreferrer">
-                        Using performance data to improve your service – GOV.UK Service Manual
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/"
-                       target="_blank" rel="noopener noreferrer">
-                        A guide to the data protection principles – ICO
-                    </a>
-                </li>
-                <li class="list-group-item">
-                    <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/data-sharing-a-code-of-practice/"
-                       target="_blank" rel="noopener noreferrer">
-                        Data sharing: a code of practice – ICO
-                    </a>
-                </li>
-            </ul>
+                    <p class="text-muted small mb-3"
+                       th:text="${descriptionsByTitle[score.outcomeTitle]}">
+                    </p>
+
+                    <div class="confidence-badge mb-3">
+                        <span th:text="'Confidence: ' + ${score.score} + '/5 — ' + ${score.message}">
+                            Confidence: 2/5 — Needs development
+                        </span>
+                    </div>
+
+                    <div class="moderate-message mt-2" th:if="${score.score == 3}">
+                        You're making good progress. A 3/5 score shows you’ve got a solid start. Explore the resources below to keep improving.
+                    </div>
+
+                    <h5 class="fw-semibold text-black mb-2">Resources</h5>
+
+                    <div class="resource-list d-flex flex-column gap-2"
+                         th:each="resource : ${resourcesByOutcome[score.outcomeTitle]}">
+
+                        <div class="resource-card">
+                            <a th:href="${resource.url}"
+                               th:text="${resource.title}"
+                               target="_blank" rel="noopener noreferrer"></a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
 
         </div>
     </section>
+
 </main>
 
-<!-- footer -->
 <div th:replace="~{fragments/footer :: app-footer}"></div>
 
-
-<script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
 
 </body>
 </html>
-

@@ -135,7 +135,7 @@ public class TeamRepositoryImpl implements TeamRepository {
     @Override
     public List<User> findUsersNotOnTeamWithSkill(Long teamId, String skillNameFilter) {
         String sql = """
-            SELECT u.* 
+            SELECT u.*
             FROM users u
             WHERE u.id NOT IN (
                 -- Exclude users already in the team
@@ -159,6 +159,40 @@ public class TeamRepositoryImpl implements TeamRepository {
         String searchTerm = "%" + skillNameFilter + "%";
 
         return jdbc.query(sql, userMapper, teamId, searchTerm);
+    }
+
+    @Override
+    public void assignManagerToTeam(Long teamId, Long userId) {
+        String sql = "INSERT INTO team_managers (team_id, user_id) VALUES (?, ?) " +
+                     "ON DUPLICATE KEY UPDATE team_id = team_id";
+        jdbc.update(sql, teamId, userId);
+    }
+
+    @Override
+    public boolean isManagerAlreadyAssigned(Long teamId, Long userId) {
+        String sql = """
+                SELECT COUNT(*) FROM team_managers
+                WHERE team_id = ? AND user_id = ?
+                """;
+        Integer count = jdbc.queryForObject(sql, Integer.class, teamId, userId);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public List<User> findManagersByTeamId(Long teamId) {
+        String sql = """
+                SELECT u.* FROM users u
+                JOIN team_managers tm ON u.id = tm.user_id
+                WHERE tm.team_id = ?
+                ORDER BY u.full_name ASC
+                """;
+        return jdbc.query(sql, userMapper, teamId);
+    }
+
+    @Override
+    public void removeManagerFromTeam(Long teamId, Long userId) {
+        String sql = "DELETE FROM team_managers WHERE team_id = ? AND user_id = ?";
+        jdbc.update(sql, teamId, userId);
     }
 }
 

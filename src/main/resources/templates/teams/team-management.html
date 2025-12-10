@@ -12,6 +12,17 @@
 <div th:replace="~{fragments/admin-header :: header}"></div>
 
 <main class="main-container">
+
+    <!-- Success Message -->
+    <div th:if="${successMessage}" style="background: #7FFFD6; color: #0b0c0c; padding: 1rem; margin-bottom: 1rem; border-left: 5px solid #175C4CFF;">
+        <strong>Success:</strong> <span th:text="${successMessage}"></span>
+    </div>
+
+    <!-- Error Message -->
+    <div th:if="${errorMessage}" style="background: #f8d7da; color: #721c24; padding: 1rem; margin-bottom: 1rem; border-left: 5px solid #d30731;">
+        <strong>Error:</strong> <span th:text="${errorMessage}"></span>
+    </div>
+
     <h1>Teams Management</h1>
 
     <div class="dashboard-grid">
@@ -20,39 +31,41 @@
         <section>
             <h2 style="margin-top:0">Existing Teams</h2>
 
-            <div th:if="${teams.empty}" style="padding: 1rem; background: #f3f2f1;">
+            <div th:if="${teams == null or teams.empty}" style="padding: 1rem; background: #f3f2f1;">
                 <p>No teams found yet.</p>
             </div>
 
-            <table th:unless="${teams.empty}">
+            <table th:unless="${teams == null or teams.empty}">
                 <thead>
                 <tr>
                     <th>Name</th>
                     <th>Description</th>
                     <th>Created</th>
+                    <th>Manager(s)</th>
                     <th>Action</th>
                 </tr>
 
                 </thead>
                 <tbody>
-                <tr th:each="t : ${teams}">
-                    <td th:text="${t.title}" style="font-weight:bold;"></td>
-                    <td th:text="${t.description}"></td>
-                    <td th:text="${#temporals.format(t.createdAt, 'dd/MM/yyyy')}"></td>
+                <tr th:each="team : ${teams}">
+                    <td th:text="${team.title}" style="font-weight:bold;"></td>
+                    <td th:text="${team.description}"></td>
+                    <td th:text="${#temporals.format(team.createdAt, 'dd/MM/yyyy')}"></td>
+                    <td style="color: #505a5f;" th:text="${teamManagerNames.get(team.id) != null ? teamManagerNames.get(team.id) : 'None assigned'}"></td>
                     <td>
                         <div class="action-cell">
+                            <a th:href="@{/teams/edit/{id}(id=${team.id})}" class="edit-link">Edit</a>
 
-                            <!-- Edit Link -->
-                            <a th:href="@{/teams/edit/{id}(id=${t.id})}" class="edit-link">
-                                Edit
+                            <a href="javascript:void(0);" class="edit-link"
+                               th:onclick="'openManagerModal(' + ${team.id} + ')'">
+                                Manage
                             </a>
 
-                            <!-- Delete Form & Button -->
-                            <form th:action="@{/teams/delete/{id}(id=${t.id})}" method="post"
+                            <form th:action="@{/teams/delete/{id}(id=${team.id})}" method="post"
+                                  style="display:inline;"
                                   onsubmit="return confirm('Delete this team?');">
                                 <button type="submit" class="btn-link">Delete</button>
                             </form>
-
                         </div>
                     </td>
                 </tr>
@@ -104,10 +117,124 @@
 
                 </form>
             </div>
+
+            <!-- ASSIGN MANAGER TO TEAM -->
+            <div class="panel" style="border-top: 5px solid #7FFFD6; margin-top: 2rem;">
+
+                <h2 style="margin-top:0">Assign Manager to Team</h2>
+
+                <form th:action="@{/teams/assign-manager}" method="post">
+
+                    <!-- Team Selection -->
+                    <div class="form-group">
+                        <label for="teamId">Select Team</label>
+                        <select id="teamId" name="teamId" class="team-manage-user-select" required>
+                            <option value="">-- Select a team --</option>
+                            <option th:each="t : ${teams}"
+                                    th:value="${t.id}"
+                                    th:text="${t.title}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Manager Selection -->
+                    <div class="form-group">
+                        <label for="managerId">Select Manager</label>
+                        <select id="managerId" name="managerId" class="team-manage-user-select" required>
+                            <option value="">-- Select a manager --</option>
+                            <option th:each="manager : ${managers}"
+                                    th:value="${manager.id}"
+                                    th:text="${manager.fullName + ' (' + manager.username + ')'}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary" style="width:100%;">
+                        Assign Manager
+                    </button>
+
+                </form>
+            </div>
+
         </aside>
 
     </div>
 </main>
+
+<!-- Manager Management Modal -->
+<div id="managerModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeManagerModal()">&times;</span>
+
+        <h2>Manage Managers</h2>
+        <p id="modalTeamName" style="color: #505a5f; font-weight: bold;"></p>
+
+        <div id="managerList">
+            <!-- Dynamically populated -->
+        </div>
+
+        <button onclick="closeManagerModal()" class="btn-primary" style="margin-top: 1rem;">Close</button>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    // Team manager data from server
+    const teamManagerData = /*[[${teamManagerDataJson}]]*/ '{}';
+    const teamData = JSON.parse(teamManagerData);
+
+    function openManagerModal(teamId) {
+        const modal = document.getElementById('managerModal');
+        const team = teamData[teamId];
+
+        if (!team) {
+            alert('Team data not found');
+            return;
+        }
+
+        document.getElementById('modalTeamName').textContent = 'Team: ' + team.title;
+
+        const managerList = document.getElementById('managerList');
+        managerList.innerHTML = '';
+
+        if (team.managers.length === 0) {
+            managerList.innerHTML = '<p style="color: #505a5f; padding: 1rem; background: #f3f2f1;">No managers assigned to this team.</p>';
+        } else {
+            team.managers.forEach(manager => {
+                const div = document.createElement('div');
+                div.className = 'manager-item';
+                div.innerHTML = `
+                    <div style="flex: 1;">
+                        <strong>${manager.fullName}</strong><br>
+                        <span style="color: #505a5f; font-size: 0.9rem;">${manager.email}</span>
+                    </div>
+                    <form method="post" action="/teams/remove-manager"
+                          style="display:inline;"
+                          onsubmit="return confirm('Remove ${manager.fullName} from this team?');">
+                        <input type="hidden" name="teamId" value="${teamId}">
+                        <input type="hidden" name="managerId" value="${manager.id}">
+                        <button type="submit" class="btn-danger">Remove</button>
+                    </form>
+                `;
+                managerList.appendChild(div);
+            });
+        }
+
+        modal.style.display = 'block';
+    }
+
+    function closeManagerModal() {
+        document.getElementById('managerModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('managerModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+    /*]]>*/
+</script>
 
 </body>
 </html>

@@ -6,6 +6,7 @@
     <title>Create New Question</title>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/styles/teams.css}">
+    <link rel="stylesheet" th:href="@{/styles/admin.css}">
 </head>
 <body>
 
@@ -46,33 +47,51 @@
         </div>
 
         <!-- Transferable Skills -->
-        <div class="form-group">
-            <label>Transferable Skills</label>
-            <p class="hint">Select all skills that apply to this question</p>
-            <div style="background: #f3f2f1; padding: 1rem; max-height: 200px; overflow-y: auto;">
-                <div th:each="skill : ${allTransferableSkills}" style="margin-bottom: 0.5rem;">
-                    <input type="checkbox"
-                           th:id="'skill-' + ${skill.id}"
-                           name="transferableSkillIds"
-                           th:value="${skill.id}" />
-                    <label th:for="'skill-' + ${skill.id}" th:text="${skill.title}" style="font-weight: normal; margin-left: 0.5rem;"></label>
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    <h3>Transferable Skills</h3>
+                </legend>
+                <p class="hint">Select all skills that apply to this question</p>
+                <div class="govuk-checkboxes">
+                    <div class="govuk-checkboxes__item" th:each="skill : ${allTransferableSkills}">
+                        <input class="govuk-checkboxes__input"
+                               type="checkbox"
+                               th:id="'skill-' + ${skill.id}"
+                               name="transferableSkillIds"
+                               th:value="${skill.id}" />
+                        <label class="govuk-checkboxes__label"
+                               th:for="'skill-' + ${skill.id}"
+                               th:text="${skill.title}">
+                            Skill Name
+                        </label>
+                    </div>
                 </div>
-            </div>
+            </fieldset>
         </div>
 
         <!-- Digital Service Standard -->
-        <div class="form-group">
-            <label>Digital Service Standard</label>
-            <p class="hint">Select all standards that apply to this question</p>
-            <div style="background: #f3f2f1; padding: 1rem; max-height: 200px; overflow-y: auto;">
-                <div th:each="standard : ${allStandards}" style="margin-bottom: 0.5rem;">
-                    <input type="checkbox"
-                           th:id="'standard-' + ${standard.id}"
-                           name="standardIds"
-                           th:value="${standard.id}" />
-                    <label th:for="'standard-' + ${standard.id}" th:text="${standard.title}" style="font-weight: normal; margin-left: 0.5rem;"></label>
+        <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    <h3>Digital Service Standard</h3>
+                </legend>
+                <p class="hint">Select all standards that apply to this question</p>
+                <div class="govuk-checkboxes">
+                    <div class="govuk-checkboxes__item" th:each="standard : ${allStandards}">
+                        <input class="govuk-checkboxes__input"
+                               type="checkbox"
+                               th:id="'standard-' + ${standard.id}"
+                               name="standardIds"
+                               th:value="${standard.id}" />
+                        <label class="govuk-checkboxes__label"
+                               th:for="'standard-' + ${standard.id}"
+                               th:text="${standard.title}">
+                            Standard Name
+                        </label>
+                    </div>
                 </div>
-            </div>
+            </fieldset>
         </div>
 
         <!-- Buttons -->
