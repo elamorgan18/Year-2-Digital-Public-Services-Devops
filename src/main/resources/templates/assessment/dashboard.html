@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      th:data-bs-theme="${userTheme}"
+      th:data-high-contrast="${userHighContrast}">
 <head>
     <meta charset="UTF-8">
-    <title>Assessment Dashboard</title>
+    <title th:text="#{dashboard.title}">Assessment Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
     <link rel="stylesheet" th:href="@{/styles/campws.css}">
     <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+    <script th:src="@{/scripts/theme.js}"></script>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
 
 <div th:replace="fragments/header :: app-header"></div>
 
 <div class="container my-5 assessment-dashboard-card flex-grow-1">
 
     <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-        <h2 class="text-black">Assessment Dashboard</h2>
+        <h2 class="text-black" th:text="#{dashboard.title}">Assessment Dashboard</h2>
     </div>
 
     <div class="d-flex gap-2 mb-4">
@@ -25,23 +29,25 @@
                    name="search"
                    class="form-control"
                    th:value="${currentSearch}"
-                   placeholder="Search Assessment"
+                   placeholder="Search..."
                    aria-label="Search Assessment"
-                   onchange="this.form.submit()"> </form>
+                   onchange="this.form.submit()">
+        </form>
 
         <div class="dropdown">
             <button class="btn btn-outline-cdps-slate border-2 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Filter
+                <span th:text="#{dashboard.filter}">Filter</span>
                 <span th:if="${currentStatus != null and currentStatus != 'All'}"
                       th:text="'(' + ${currentStatus} + ')'"
                       class="fw-bold"></span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><h6 class="dropdown-header">Filter by Status</h6></li>
+                <li><h6 class="dropdown-header" th:text="#{dashboard.filter.header}">Filter by Status</h6></li>
                 <li>
                     <a class="dropdown-item"
                        th:classappend="${currentStatus == 'All' || currentStatus == null} ? 'active'"
-                       th:href="@{/assessment/dashboard(status='All', search=${currentSearch})}">
+                       th:href="@{/assessment/dashboard(status='All', search=${currentSearch})}"
+                       th:text="#{dashboard.filter.all}">
                         Show All
                     </a>
                 </li>
@@ -49,21 +55,24 @@
                 <li>
                     <a class="dropdown-item"
                        th:classappend="${currentStatus == 'Not Started'} ? 'active'"
-                       th:href="@{/assessment/dashboard(status='Not Started', search=${currentSearch})}">
+                       th:href="@{/assessment/dashboard(status='Not Started', search=${currentSearch})}"
+                       th:text="#{dashboard.filter.notstarted}">
                         Not Started
                     </a>
                 </li>
                 <li>
                     <a class="dropdown-item"
                        th:classappend="${currentStatus == 'To Be Completed'} ? 'active'"
-                       th:href="@{/assessment/dashboard(status='To Be Completed', search=${currentSearch})}">
+                       th:href="@{/assessment/dashboard(status='To Be Completed', search=${currentSearch})}"
+                       th:text="#{dashboard.filter.tobecompleted}">
                         To Be Completed
                     </a>
                 </li>
                 <li>
                     <a class="dropdown-item"
                        th:classappend="${currentStatus == 'Completed'} ? 'active'"
-                       th:href="@{/assessment/dashboard(status='Completed', search=${currentSearch})}">
+                       th:href="@{/assessment/dashboard(status='Completed', search=${currentSearch})}"
+                       th:text="#{dashboard.filter.completed}">
                         Completed
                     </a>
                 </li>
@@ -75,17 +84,16 @@
         <table class="table table-striped table-hover align-middle mb-0">
             <thead>
             <tr class="bg-light text-black">
-                <th class="border-bottom border-cdps-slate">Assessment</th>
-                <th class="status-cell border-bottom border-cdps-slate" style="width: 150px;">Status</th>
+                <th class="border-bottom border-cdps-slate" th:text="#{dashboard.table.assessment}">Assessment</th>
+                <th class="status-cell border-bottom border-cdps-slate" style="width: 150px;" th:text="#{dashboard.table.status}">Status</th>
             </tr>
             </thead>
             <tbody>
             <tr th:if="${#lists.isEmpty(assessments)}">
-                <td colspan="2" class="text-center py-4 text-muted">
+                <td colspan="2" class="text-center py-4 text-muted" th:text="#{dashboard.empty}">
                     No assessments found matching your filter.
                 </td>
             </tr>
-
             <tr th:each="assessment : ${assessments}">
                 <td>
                     <a th:href="@{'/assessment/question/0?outcomeId=' + ${assessment.outcomeId}}" class="text-black text-decoration-none fw-bold">
@@ -102,11 +110,9 @@
             </tbody>
         </table>
     </div>
-
 </div>
 
 <div th:replace="fragments/footer :: app-footer"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

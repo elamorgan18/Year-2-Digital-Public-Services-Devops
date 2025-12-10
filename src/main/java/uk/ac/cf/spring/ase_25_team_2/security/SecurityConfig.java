@@ -1,8 +1,8 @@
 package uk.ac.cf.spring.ase_25_team_2.security;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -14,6 +14,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.logout.LogoutHandler;
+import org.springframework.web.servlet.LocaleResolver;
+import uk.ac.cf.spring.ase_25_team_2.users.UserService;
 
 import javax.sql.DataSource;
 
@@ -22,9 +24,14 @@ import javax.sql.DataSource;
 public class SecurityConfig {
 
     private final DataSource dataSource;
+    private final UserService userService;       // 1. Added
+    private final LocaleResolver localeResolver; // 2. Added
 
-    public SecurityConfig(DataSource dataSource) {
+    // 3. Updated Constructor
+    public SecurityConfig(DataSource dataSource, @Lazy UserService userService, LocaleResolver localeResolver) {
         this.dataSource = dataSource;
+        this.userService = userService;
+        this.localeResolver = localeResolver;
     }
 
     @Bean
@@ -33,13 +40,8 @@ public class SecurityConfig {
     }
 
     private static final String[] ENDPOINTS_WHITELIST = {
-            "/images/**",
-            "/scripts/**",
-            "/styles/**",
-            "/login/**",
-            "/register/**"
-
-
+            "/images/**", "/scripts/**", "/styles/**", "/login/**", "/register/**",
+            "/api/theme", "/api/high-contrast", "/api/language" // Ensure APIs are open
     };
 
     @Bean
@@ -47,31 +49,30 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/homepage",  "/transferable-skills", "/assessment/dashboard", "/results", "/learning", "/assessment/", "/assessment/question/", "/assessment/submit", "/personal-details")
+                        .requestMatchers("/homepage", "/transferable-skills", "/assessment/dashboard", "/results", "/learning", "/assessment/**", "/personal-details")
                         .hasAuthority("ROLE_USER")
                         .requestMatchers("/manager/homepage", "/teams/manage-my-teams/**")
                         .hasAuthority("ROLE_MANAGER")
-                        .requestMatchers("/admin/homepage", "/teams", "/teams/create/**", "/teams/update/**", "/admin/assessments/**")
+                        .requestMatchers("/admin/homepage", "/teams/**", "/admin/assessments/**")
                         .hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-                        .successHandler(authenticationSuccessHandler())
+                        .successHandler(authenticationSuccessHandler()) // Calls method below
                         .failureHandler(authenticationFailureHandler())
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .addLogoutHandler(logoutHandler()) // logout handler
+                        .addLogoutHandler(logoutHandler())
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
                 )
                 .exceptionHandling(ex -> ex
-                        .accessDeniedHandler((request, response, accessDeniedException) -> response.sendRedirect("/access-denied")) // 403 handler
+                        .accessDeniedHandler((request, response, accessDeniedException) -> response.sendRedirect("/access-denied"))
                 )
                 .csrf(AbstractHttpConfigurer::disable);
-
 
         return http.build();
     }
@@ -80,8 +81,9 @@ public class SecurityConfig {
         return new CustomLogoutHandler();
     }
 
+    // 4. Updated Method to pass dependencies
     private AuthenticationSuccessHandler authenticationSuccessHandler() {
-        return new CustomAuthenticationSuccessHandler();
+        return new CustomAuthenticationSuccessHandler(userService, localeResolver);
     }
 
     private AuthenticationFailureHandler authenticationFailureHandler() {
@@ -90,24 +92,10 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        // Initialise JdbcDaoImpl and give it access to the DataSource.
         JdbcDaoImpl userDetailsDao = new JdbcDaoImpl();
         userDetailsDao.setDataSource(dataSource);
-
-
-        userDetailsDao.setUsersByUsernameQuery(
-                "SELECT username, password, 1 as enabled FROM users WHERE username = ?"
-        );
-
-
-        userDetailsDao.setAuthoritiesByUsernameQuery(
-                "SELECT username, authority FROM user_authorities WHERE username = ?"
-        );
-
+        userDetailsDao.setUsersByUsernameQuery("SELECT username, password, 1 as enabled FROM users WHERE username = ?");
+        userDetailsDao.setAuthoritiesByUsernameQuery("SELECT username, authority FROM user_authorities WHERE username = ?");
         return userDetailsDao;
     }
-
-
-
-
 }

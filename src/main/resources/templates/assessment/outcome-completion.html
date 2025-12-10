@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      th:data-bs-theme="${userTheme}"
+      th:data-high-contrast="${userHighContrast}">
 <head>
   <meta charset="UTF-8">
   <title>Assessment Section Complete</title>
@@ -9,6 +11,8 @@
   <link rel="stylesheet" th:href="@{/styles/campws-colours.css}">
   <link rel="stylesheet" th:href="@{/styles/campws.css}">
   <link rel="stylesheet" th:href="@{/styles/assessment.css}">
+
+  <script th:src="@{/scripts/theme.js}"></script>
   <style>
     .text-cdps-slate { color: #354e57; }
     .bg-cdps-slate { background-color: #354e57; }

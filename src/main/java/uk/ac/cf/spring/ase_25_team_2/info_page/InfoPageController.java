@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.security.Principal;
@@ -66,6 +67,42 @@ public class InfoPageController {
             model.addAttribute("phone", trimmedPhone);
             return "info-page/info";
         }
+        return "redirect:/personal-details";
+    }
+
+    // --- CHANGE PASSWORD ENDPOINT ---
+    @PostMapping("/personal-details/change-password")
+    public String changePassword(@RequestParam String currentPassword,
+                                 @RequestParam String newPassword,
+                                 @RequestParam String confirmNewPassword,
+                                 Principal principal,
+                                 RedirectAttributes redirectAttributes) {
+        String username = principal == null ? null : principal.getName();
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        // 1. Client-side check failed or was bypassed? Check again.
+        if (!newPassword.equals(confirmNewPassword)) {
+            redirectAttributes.addFlashAttribute("passwordError", "New passwords do not match.");
+            return "redirect:/personal-details";
+        }
+
+        if (newPassword.length() < 8) {
+            redirectAttributes.addFlashAttribute("passwordError", "New password must be at least 8 characters.");
+            return "redirect:/personal-details";
+        }
+
+        // 2. Validate Current Password
+        boolean success = service.changePassword(username, currentPassword, newPassword);
+
+        if (success) {
+            redirectAttributes.addFlashAttribute("passwordSuccess", "Password changed successfully.");
+        } else {
+            // This specific message targets the "current password is correct" requirement
+            redirectAttributes.addFlashAttribute("passwordError", "The current password you entered is incorrect.");
+        }
+
         return "redirect:/personal-details";
     }
 }

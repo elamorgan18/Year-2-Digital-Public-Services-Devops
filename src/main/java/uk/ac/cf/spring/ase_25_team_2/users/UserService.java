@@ -4,7 +4,10 @@ import org.springframework.validation.BindingResult;
 
 public interface UserService {
     void registerNewUser(RegisterUserForm form, BindingResult bindingResult);
-
-    // ADD THIS LINE:
     User findByUsername(String username);
+    void updateUserTheme(String username, String theme);
+    void updateUserHighContrast(String username, Boolean enabled);
+
+    // --- NEW METHOD ---
+    void updateUserLanguage(String username, String language);
 }

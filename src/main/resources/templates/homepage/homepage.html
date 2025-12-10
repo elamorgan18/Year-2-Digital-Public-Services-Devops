@@ -1,32 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml"
+      th:data-bs-theme="${userTheme}"
+      th:data-high-contrast="${userHighContrast}">
+
 <head>
     <meta charset="UTF-8" />
-    <title>Digital Skills Capability Tool - Home</title>
+    <title th:text="#{header.title} + ' - ' + #{header.home}">Digital Skills Capability Tool - Home</title>
 
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-            crossorigin="anonymous"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/styles/campws-colours.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/campws.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/homepage.css}"/>
+    <link rel="stylesheet" th:href="@{/styles/assessment.css}"/>
 
-    <link
-            rel="stylesheet"
-            th:href="@{/styles/campws-colours.css}"
-    />
-    <link
-            rel="stylesheet"
-            th:href="@{/styles/campws.css}"
-    />
-    <link
-            rel="stylesheet"
-            th:href="@{/styles/homepage.css}"
-    />
-    <link
-            rel="stylesheet"
-            th:href="@{/styles/assessment.css}"
-    />
+    <script th:src="@{/scripts/theme.js}"></script>
 </head>
 
 <body class="homepage-body d-flex flex-column min-vh-100">
@@ -35,20 +22,21 @@
 
 <main class="container homepage-main flex-grow-1">
     <span sec:authorize="isAuthenticated()">
-        <span class="text-center welcome-heading mb-4 text-black fs-3">
-            Welcome, <span sec:authentication="name"></span>
-        </span>
+        <h1 class="text-center welcome-heading mb-5 display-5 fw-bold text-black">
+            <span th:text="#{home.welcome}">Welcome,</span>
+            <span class="text-accent-green" th:text="${userFullName}">User</span>
+        </h1>
     </span>
 
     <div class="row g-4">
         <div class="col-lg-6">
             <section class="homepage-card h-100">
-                <h3 class="card-title">Take assessment</h3>
-                <p class="card-text">
+                <h3 class="card-title" th:text="#{home.card.assessment.title}">Take assessment</h3>
+                <p class="card-text" th:text="#{home.card.assessment.text}">
                     Take this assessment to understand and assess your skills.
                 </p>
 
-                <a th:href="@{/assessment/dashboard}" class="btn-home btn-primary-home">
+                <a th:href="@{/assessment/dashboard}" class="btn-home btn-primary-home" th:text="#{home.card.assessment.btn}">
                     Go to Assessment Dashboard
                 </a>
             </section>
@@ -56,17 +44,17 @@
 
         <div class="col-lg-6">
             <section class="homepage-card h-100">
-                <h3 class="card-title">My information</h3>
-                <p class="card-text">
+                <h3 class="card-title" th:text="#{home.card.info.title}">My information</h3>
+                <p class="card-text" th:text="#{home.card.info.text}">
                     Click here to view and edit your details.
                 </p>
 
                 <div class="d-flex flex-wrap gap-2">
-                    <a th:href="@{/team-details}" class="btn-home btn-secondary-home">
+                    <a th:href="@{/team-details}" class="btn-home btn-secondary-home" th:text="#{home.card.info.btn.team}">
                         Team details
                     </a>
 
-                    <a th:href="@{/personal-details}" class="btn-home btn-secondary-home">
+                    <a th:href="@{/personal-details}" class="btn-home btn-secondary-home" th:text="#{home.card.info.btn.personal}">
                         Personal details
                     </a>
                 </div>
@@ -75,12 +63,12 @@
 
         <div class="col-lg-6">
             <section class="homepage-card h-100">
-                <h3 class="card-title">My results</h3>
-                <p class="card-text">
+                <h3 class="card-title" th:text="#{home.card.results.title}">My results</h3>
+                <p class="card-text" th:text="#{home.card.results.text}">
                     Click here to view your results.
                 </p>
 
-                <a th:href="@{/results}" class="btn-home btn-primary-home">
+                <a th:href="@{/results}" class="btn-home btn-primary-home" th:text="#{home.card.results.btn}">
                     View results
                 </a>
             </section>
@@ -88,26 +76,24 @@
 
         <div class="col-lg-6">
             <section class="homepage-card h-100">
-                <h3 class="card-title">My learning</h3>
-                <p class="card-text">
+                <h3 class="card-title" th:text="#{home.card.learning.title}">My learning</h3>
+                <p class="card-text" th:text="#{home.card.learning.text}">
                     Track what you’ve learned and next steps.
                 </p>
 
-                <a th:href="@{/learning}" class="btn-home btn-primary-home">
+                <a th:href="@{/learning}" class="btn-home btn-primary-home" th:text="#{home.card.learning.btn}">
                     View learning
                 </a>
             </section>
         </div>
     </div>
 
-    <section
-            class="homepage-card homepage-card-full mt-4 text-center mx-auto"
-    >
-        <h3 class="card-title mb-2">All transferable skills</h3>
-        <p class="card-text mb-3">
+    <section class="homepage-card homepage-card-full mt-4 text-center mx-auto">
+        <h3 class="card-title mb-2" th:text="#{home.transferable.title}">All transferable skills</h3>
+        <p class="card-text mb-3" th:text="#{home.transferable.text}">
             View all transferable skills in one place
         </p>
-        <a th:href="@{'/transferable-skills'}" class="btn-home btn-primary-home text-center text-decoration-none d-inline-block">
+        <a th:href="@{'/transferable-skills'}" class="btn-home btn-primary-home text-center text-decoration-none d-inline-block" th:text="#{home.transferable.btn}">
             View Skills
         </a>
     </section>
@@ -115,10 +101,6 @@
 
 <div th:replace="fragments/footer :: app-footer"></div>
 
-<script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
