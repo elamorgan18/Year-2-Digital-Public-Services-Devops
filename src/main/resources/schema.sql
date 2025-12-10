@@ -67,6 +67,8 @@ CREATE TABLE users (
                        email VARCHAR(255) NOT NULL UNIQUE,
                        full_name VARCHAR(255) NOT NULL, -- FIX: Changed from fullName to full_name
                        telephone VARCHAR(25),
+                       theme VARCHAR(20) DEFAULT 'light',
+                       high_contrast BOOLEAN DEFAULT FALSE,
                        PRIMARY KEY (id)
 );
 

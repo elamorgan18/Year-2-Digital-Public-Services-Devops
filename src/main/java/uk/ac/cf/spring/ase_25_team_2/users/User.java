@@ -8,7 +8,6 @@ import lombok.*;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-
 @Entity
 @Table(name = "users")
 @Data
@@ -31,13 +30,11 @@ public class User {
     private String password;
 
     @NotBlank(message = "{user.fullname.notblank}")
-    // FIX: Removed @Column(name = "fullName") to allow JPA to default to full_name
     private String fullName;
 
     @NotBlank(message = "{user.email.notblank}")
     @Email(message = "{user.email.invalid}")
     private String email;
-
 
     @NotBlank(message = "{user.telephone.notblank}")
     @Pattern(
@@ -46,14 +43,19 @@ public class User {
     )
     private String telephone;
 
+    @Column(name = "theme")
+    private String theme = "light";
+
+    // Explicit Getters/Setters if Lombok misses them
+    // --- NEW FIELD ---
+    @Column(name = "high_contrast")
+    private Boolean highContrast = false;
+
     @Transient
     private String authority;
 
-
-    // FIX: Marked as @Transient to ensure it is not included in the SQL SELECT query
     @Transient
     private LocalDateTime createdAt = LocalDateTime.now();
-
 
     public User(String username, String password, String fullName, String email, String telephone) {
         this.username = username;

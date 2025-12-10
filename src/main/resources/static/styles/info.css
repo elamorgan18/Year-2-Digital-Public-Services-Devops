@@ -1,0 +1,89 @@
+/* --- Settings & Form Toggles --- */
+.form-check-input:checked {
+    background-color: var(--cdps-slate);
+    border-color: var(--cdps-slate);
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+/* --- Password Hint Box --- */
+.password-hint {
+    font-size: 0.875rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+    margin-top: 0.5rem;
+}
+
+.password-hint.active {
+    display: block;
+}
+
+.password-hint-title {
+    color: var(--white);
+    margin-bottom: 0.25rem;
+}
+
+/* --- Password Validation List --- */
+.password-requirements {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.password-requirements li {
+    color: #d1d1d1;
+    transition: color 0.2s;
+    font-size: 0.85rem;
+    padding-left: 1.2em;
+    position: relative;
+}
+
+/* Icons */
+.password-requirements li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: inherit;
+}
+
+/* Valid (Green) */
+.password-requirements li.pw-valid {
+    color: #198754;
+    font-weight: 600;
+}
+.password-requirements li.pw-valid::before {
+    content: "✓";
+}
+
+/* Invalid (Red) */
+.password-requirements li.pw-invalid {
+    color: #dc3545;
+}
+.password-requirements li.pw-invalid::before {
+    content: "✕";
+}
+
+/* --- Password Visibility --- */
+.password-wrapper {
+    position: relative;
+}
+
+.password-visibility-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 0;
+}
+
+.password-visibility-btn:hover {
+    color: var(--cdps-slate);
+}

@@ -1,21 +1,36 @@
 :root {
-    /* Main Brand Colors (Green) */
-    --cdps-slate: #175C4C;               /* Dark Green Accent (Main Dominant Color) */
-    --cdps-dark-slate: #0f4033;           /* Darker Green for Hover */
-    --cdps-medium-green: #349074;        /* Medium Green for secondary accents/highlights */
-    --cdps-light-text: #eef1ff;           /* Light text color for dark backgrounds */
+    /* --- Light Mode Defaults --- */
+    --cdps-slate: #175C4C;               /* Dark Green */
+    --cdps-dark-slate: #0f4033;           /* Darker Green */
+    --cdps-medium-green: #349074;        /* Medium Green */
+    --cdps-light-text: #eef1ff;
 
-    /* Text and Background Defaults */
-    --black: #000000;                    /* Primary Text Color */
-    --white: #ffffff;                    /* White */
+    --black: #000000;                    /* Text */
+    --white: #ffffff;                    /* Backgrounds */
 
-    /* Renamed UI Component Mappings to reflect Green */
     --campws-accent-green: var(--cdps-slate);
     --campws-action-green: var(--cdps-slate);
     --campws-light-accent: var(--cdps-medium-green);
 
-    /* Auxiliary */
     --cdps-yellow: #fdd300;
     --grey: #E5E5E5;
-    --page-bg: var(--white);
+
+    /* Variable for the main page background */
+    --page-bg: #ffffff;
+}
+
+/* --- DARK MODE VARIABLES --- */
+/* These automatically apply when data-bs-theme="dark" is set on <html> */
+[data-bs-theme="dark"] {
+    /* Swap Text Colors */
+    --black: #f8f9fa;                    /* Text becomes White */
+    --white: #212529;                    /* Backgrounds become Dark Grey */
+
+    /* Darken specific areas */
+    --page-bg: #121212;                  /* Main background becomes almost black */
+    --grey: #495057;                     /* Borders become darker grey */
+
+    /* Adjust Greens for better contrast on dark */
+    --cdps-slate: #349074;
+    --cdps-dark-slate: #2ca58d;
 }

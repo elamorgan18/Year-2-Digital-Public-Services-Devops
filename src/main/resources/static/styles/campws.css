@@ -1,30 +1,207 @@
-/* Background helpers */
-.bg-accent-green {
-    background-color: var(--campws-accent-green);
-}
-.bg-light-accent {
-    background-color: var(--campws-light-accent);
-}
-.bg-action-green {
-    background-color: var(--campws-action-green);
-}
-.bg-white {
-    background-color: var(--white);
+/* --- Global Resets --- */
+body {
+    background-color: var(--page-bg) !important; /* Forces body to dark in dark mode */
+    color: var(--black) !important;              /* Forces text to white in dark mode */
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Text helpers */
+/* --- Bootstrap Override Logic --- */
+
+/* 1. Force .bg-light to adapt */
+.bg-light {
+    background-color: var(--page-bg) !important;
+    color: var(--black) !important;
+}
+
+/* 2. Force .bg-white to adapt */
+.bg-white {
+    background-color: var(--white) !important;
+    color: var(--black) !important;
+}
+
+/* 3. Force Text Colors to adapt */
 .text-black {
-    color: var(--black);
-}
-.text-accent-green {
-    color: var(--cdps-slate);
-}
-.text-light-accent {
-    color: var(--campws-light-accent);
-}
-.text-action-green {
-    color: var(--campws-action-green);
+    color: var(--black) !important; /* Turns white in dark mode */
 }
 .text-white {
-    color: var(--white);
+    color: var(--white) !important; /* Turns dark grey in dark mode */
+}
+
+/* --- Custom Helpers --- */
+.text-accent-green { color: var(--cdps-slate); }
+.text-light-accent { color: var(--campws-light-accent); }
+.text-action-green { color: var(--campws-action-green); }
+
+.bg-accent-green { background-color: var(--campws-accent-green); }
+.bg-light-accent { background-color: var(--campws-light-accent); }
+.bg-action-green { background-color: var(--campws-action-green); }
+
+/* --- Global Dark Mode Component Fixes --- */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .list-group-item,
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: var(--white); /* Dark Grey */
+    color: var(--black);            /* White Text */
+    border-color: var(--grey);
+}
+
+/* Fix input text appearing dark on dark background */
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: #adb5bd;
+}
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #2b3035;
+    color: var(--black);
+}
+/* 1. Reset the Card Background */
+[data-bs-theme="dark"] .homepage-card,
+[data-bs-theme="dark"] .skills-card {
+    background-color: #212529 !important; /* Dark Grey (Bootstrap standard) */
+    color: #ffffff !important;            /* White Text */
+    border: 1px solid #495057;            /* Subtle Grey Border */
+    box-shadow: none;
+}
+
+/* 2. Fix the Titles */
+[data-bs-theme="dark"] .homepage-card .card-title,
+[data-bs-theme="dark"] .skills-card .card-title {
+    color: #ffffff !important;
+}
+
+/* 3. Fix the Body Text */
+[data-bs-theme="dark"] .homepage-card .card-text,
+[data-bs-theme="dark"] .skills-card .card-text {
+    color: #dee2e6 !important; /* Light Grey for better readability */
+}
+
+/* 4. Fix the Buttons inside the cards */
+[data-bs-theme="dark"] .btn-primary-home {
+    background-color: transparent;
+    border: 1px solid var(--cdps-slate); /* Keep Green Border */
+    color: var(--cdps-slate);            /* Keep Green Text */
+}
+
+[data-bs-theme="dark"] .btn-primary-home:hover {
+    background-color: var(--cdps-slate);
+    color: #ffffff;
+}
+
+/* 5. Secondary Buttons (if used) */
+[data-bs-theme="dark"] .btn-secondary-home {
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-secondary-home:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* =========================================
+   IMPROVED HIGH CONTRAST MODE (White on Black)
+   ========================================= */
+
+/* 1. Define Variables - PURE Black/White/Yellow */
+[data-high-contrast="true"] {
+    --hc-bg: #000000;
+    --hc-text: #ffffff;
+    --hc-highlight: #ffff00; /* Pure Yellow */
+}
+
+/* 2. Force Backgrounds & Text */
+[data-high-contrast="true"] body,
+[data-high-contrast="true"] main,
+[data-high-contrast="true"] header,
+[data-high-contrast="true"] footer,
+[data-high-contrast="true"] .card,
+[data-high-contrast="true"] .list-group-item,
+[data-high-contrast="true"] .dropdown-menu,
+[data-high-contrast="true"] .modal-content,
+[data-high-contrast="true"] .assessment-dashboard-card,
+[data-high-contrast="true"] .panel-strength, /* Fix Results Page Green */
+[data-high-contrast="true"] .panel-weakness, /* Fix Results Page Red */
+[data-high-contrast="true"] .bg-light,
+[data-high-contrast="true"] .bg-white {
+    background-color: var(--hc-bg) !important;
+    background-image: none !important;
+    color: var(--hc-text) !important;
+    border-color: var(--hc-text) !important;
+}
+
+/* 3. Text Colors (Override all "text-accent-green" etc) */
+[data-high-contrast="true"] h1, [data-high-contrast="true"] h2,
+[data-high-contrast="true"] h3, [data-high-contrast="true"] h4,
+[data-high-contrast="true"] h5, [data-high-contrast="true"] h6,
+[data-high-contrast="true"] p, [data-high-contrast="true"] span,
+[data-high-contrast="true"] label, [data-high-contrast="true"] th,
+[data-high-contrast="true"] td, [data-high-contrast="true"] li,
+[data-high-contrast="true"] .text-accent-green,
+[data-high-contrast="true"] .text-success,
+[data-high-contrast="true"] .text-black {
+    color: var(--hc-text) !important; /* Force White */
+}
+
+/* 4. Links - Changed to Yellow (Standard HC) */
+[data-high-contrast="true"] a {
+    color: var(--hc-highlight) !important;
+    text-decoration: underline !important;
+}
+[data-high-contrast="true"] a:hover {
+    background-color: var(--hc-highlight) !important;
+    color: #000000 !important;
+    text-decoration: none !important;
+}
+
+/* 5. Borders - Structured Box Look */
+[data-high-contrast="true"] .card,
+[data-high-contrast="true"] .border,
+[data-high-contrast="true"] .border-bottom,
+[data-high-contrast="true"] .dropdown-menu,
+[data-high-contrast="true"] input,
+[data-high-contrast="true"] select,
+[data-high-contrast="true"] textarea,
+[data-high-contrast="true"] .panel-strength,
+[data-high-contrast="true"] .panel-weakness {
+    border: 2px solid var(--hc-text) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 6. Buttons - Outline Style */
+[data-high-contrast="true"] .btn {
+    background-color: #000000 !important;
+    color: var(--hc-highlight) !important; /* Yellow Text */
+    border: 2px solid var(--hc-highlight) !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+}
+
+[data-high-contrast="true"] .btn:hover {
+    background-color: var(--hc-highlight) !important; /* Yellow Background */
+    color: #000000 !important; /* Black Text */
+}
+
+/* 7. Form Inputs */
+[data-high-contrast="true"] .form-control,
+[data-high-contrast="true"] .form-select {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid var(--hc-text) !important;
+}
+[data-high-contrast="true"] .form-control:focus {
+    outline: 3px solid var(--hc-highlight) !important;
+}
+
+/* 8. Fix specific Assessment Dashboard Badges */
+[data-high-contrast="true"] .badge {
+    background-color: #000000 !important;
+    border: 1px solid var(--hc-text) !important;
+    color: var(--hc-text) !important;
+}
+
+/* 9. Images - Grayscale */
+[data-high-contrast="true"] img {
+    filter: grayscale(100%) contrast(120%);
 }

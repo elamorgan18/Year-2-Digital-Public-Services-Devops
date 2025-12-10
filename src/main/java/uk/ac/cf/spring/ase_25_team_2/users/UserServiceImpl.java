@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_25_team_2.users;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
+import jakarta.transaction.Transactional; // Ensure this import is here
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -18,7 +19,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void registerNewUser(RegisterUserForm form, BindingResult bindingResult) {
-
         String username = form.getUsername().trim();
         String email = form.getEmail().trim();
         String telephone = form.getTelephone().trim();
@@ -61,17 +61,36 @@ public class UserServiceImpl implements UserService {
 
         user = userRepository.save(user);
 
-        // look up ROLE_USER id
         Long roleUserId = userRepository.findRoleIdByName("ROLE_USER");
 
-        // link user to ROLE_USER
         if (roleUserId != null && user.getId() != null) {
             userRepository.addUserRole(user.getId(), roleUserId);
         }
     }
+
     @Override
     public User findByUsername(String username) {
-        // This calls the Repository to run the SQL query: SELECT * FROM users WHERE username = ?
         return userRepository.findUserByUsername(username);
+    }
+
+    @Override
+    @Transactional
+    public void updateUserTheme(String username, String theme) {
+        User user = userRepository.findUserByUsername(username);
+        if (user != null) {
+            user.setTheme(theme);
+            userRepository.save(user);
+        }
+    }
+
+    // --- NEW IMPLEMENTATION ---
+    @Override
+    @Transactional
+    public void updateUserHighContrast(String username, Boolean enabled) {
+        User user = userRepository.findUserByUsername(username);
+        if (user != null) {
+            user.setHighContrast(enabled);
+            userRepository.save(user);
+        }
     }
 }

@@ -3,22 +3,20 @@
  */
 
 /* --- Custom Bootstrap Class Overrides for Green Theme --- */
-
-/* Defines a new button style for Green Outline/White Fill with Green Hover */
 .btn-outline-cdps-slate {
     --bs-btn-color: var(--cdps-slate);
     --bs-btn-border-color: var(--cdps-slate);
     --bs-btn-hover-bg: var(--cdps-slate);
     --bs-btn-hover-border-color: var(--cdps-slate);
-    --bs-btn-hover-color: var(--white);
+    --bs-btn-hover-color: #ffffff; /* Always white text on hover */
     --bs-btn-active-bg: var(--cdps-dark-slate);
     --bs-btn-active-border-color: var(--cdps-dark-slate);
 }
 
-/* --- ASSESSMENT DASHBOARD SPECIFIC STYLES (THE GREEN CARD) --- */
+/* --- ASSESSMENT DASHBOARD SPECIFIC STYLES --- */
 .assessment-dashboard-card {
-    background-color: var(--cdps-slate);
-    color: var(--white); /* Sets default text to white inside the card */
+    background-color: var(--cdps-slate); /* Default Green */
+    color: #ffffff; /* Default White text inside green card */
     border: none !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     border-radius: 18px !important;
@@ -26,44 +24,66 @@
 }
 
 .assessment-dashboard-card h2.text-black {
-    color: var(--white) !important;
+    color: #ffffff !important; /* Force header to white inside the green card */
 }
 
-/* Base state of button inside the card (White button, Dark Green Text) */
+/* Button inside the green card */
 .assessment-dashboard-card .btn-outline-cdps-slate {
-    background-color: var(--white);
+    background-color: #ffffff;
+    color: var(--cdps-slate);
+    border-color: #ffffff;
 }
 
-/* Darkest green on hover */
-.assessment-dashboard-card .btn-outline-cdps-slate:hover,
-.assessment-dashboard-card .btn-outline-cdps-slate:focus {
+.assessment-dashboard-card .btn-outline-cdps-slate:hover {
     background-color: var(--cdps-dark-slate);
-    color: var(--white);
+    color: #ffffff;
+    border-color: var(--cdps-dark-slate);
 }
 
-/* Force Table Header text back to BLACK */
+/* Table Header inside the card */
 .assessment-dashboard-card thead th {
+    color: #000000 !important; /* Keep table headers black for readability on light row */
+}
+
+/* --- DARK MODE OVERRIDES for Assessment Dashboard --- */
+[data-bs-theme="dark"] .assessment-dashboard-card {
+    background-color: var(--white); /* Becomes Dark Grey */
+    color: var(--black);            /* Becomes White */
+    border: 1px solid var(--grey) !important;
+}
+
+[data-bs-theme="dark"] .assessment-dashboard-card h2.text-black {
+    color: var(--black) !important; /* Becomes White */
+}
+
+/* Button inside dark mode card */
+[data-bs-theme="dark"] .assessment-dashboard-card .btn-outline-cdps-slate {
+    background-color: transparent;
+    color: var(--cdps-slate); /* Lighter green in dark mode */
+    border-color: var(--cdps-slate);
+}
+
+[data-bs-theme="dark"] .assessment-dashboard-card .btn-outline-cdps-slate:hover {
+    background-color: var(--cdps-slate);
+    color: var(--black); /* White text */
+}
+
+/* Table in dark mode */
+[data-bs-theme="dark"] .assessment-dashboard-card .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--black);
+    color: var(--black);
+}
+
+[data-bs-theme="dark"] .assessment-dashboard-card thead tr.bg-light {
+    background-color: #2c3034 !important; /* Slightly lighter grey for header row */
+}
+
+[data-bs-theme="dark"] .assessment-dashboard-card thead th {
     color: var(--black) !important;
 }
 
-
-/* --- NEW: Filter Dropdown Menu Styles --- */
-/* This styles the menu that appears when you click "Filter" */
-
-.dropdown-item.active, .dropdown-item:active {
-    background-color: var(--cdps-slate); /* Green background for the selected item */
-    color: var(--white);
-}
-
-/* Optional: Make the hover state a lighter green */
-.dropdown-item:hover {
-    background-color: #f0f0f0; /* Light grey hover usually looks best on white menus */
-    color: var(--cdps-slate);
-}
-
-
-/* --- Utilities & Other Pages (Unchanged) --- */
-
+/* --- Utilities --- */
 .border-cdps-slate {
     border-color: var(--cdps-slate) !important;
 }
@@ -90,14 +110,26 @@ input[type="checkbox"] {
     min-height: 380px;
 }
 
+/* Ensure panels look good in dark mode */
+[data-bs-theme="dark"] .result-panel-card {
+    background-color: var(--white); /* Dark Grey */
+    border: 1px solid var(--grey);
+}
+
 .panel-strength {
     background-color: #eaf8ed;
     border-left: 5px solid var(--cdps-medium-green);
+}
+[data-bs-theme="dark"] .panel-strength {
+    background-color: rgba(23, 92, 76, 0.2); /* Dark transparent green */
 }
 
 .panel-weakness {
     background-color: #fceceb;
     border-left: 5px solid #dc3545;
+}
+[data-bs-theme="dark"] .panel-weakness {
+    background-color: rgba(220, 53, 69, 0.1); /* Dark transparent red */
 }
 
 .skill-list {
