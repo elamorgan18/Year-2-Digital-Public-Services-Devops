@@ -20,12 +20,10 @@
 
 <div th:replace="fragments/header :: app-header"></div>
 
-<main class="container homepage-main flex-grow-1">
+<main class="container py-5 flex-grow-1">
+
     <span sec:authorize="isAuthenticated()">
-        <h1 class="text-center welcome-heading mb-5 display-5 fw-bold text-black">
-            <span th:text="#{home.welcome}">Welcome,</span>
-            <span class="text-accent-green" th:text="${userFullName}">User</span>
-        </h1>
+        <div th:replace="~{fragments/titles :: pageHeader(titleText=#{home.welcome} + ' ' + ${userFullName})}"></div>
     </span>
 
     <div class="row g-4">
@@ -35,7 +33,6 @@
                 <p class="card-text" th:text="#{home.card.assessment.text}">
                     Take this assessment to understand and assess your skills.
                 </p>
-
                 <a th:href="@{/assessment/dashboard}" class="btn-home btn-primary-home" th:text="#{home.card.assessment.btn}">
                     Go to Assessment Dashboard
                 </a>
@@ -48,12 +45,10 @@
                 <p class="card-text" th:text="#{home.card.info.text}">
                     Click here to view and edit your details.
                 </p>
-
                 <div class="d-flex flex-wrap gap-2">
                     <a th:href="@{/team-details}" class="btn-home btn-secondary-home" th:text="#{home.card.info.btn.team}">
                         Team details
                     </a>
-
                     <a th:href="@{/personal-details}" class="btn-home btn-secondary-home" th:text="#{home.card.info.btn.personal}">
                         Personal details
                     </a>
@@ -67,7 +62,6 @@
                 <p class="card-text" th:text="#{home.card.results.text}">
                     Click here to view your results.
                 </p>
-
                 <a th:href="@{/results}" class="btn-home btn-primary-home" th:text="#{home.card.results.btn}">
                     View results
                 </a>
@@ -80,7 +74,6 @@
                 <p class="card-text" th:text="#{home.card.learning.text}">
                     Track what you’ve learned and next steps.
                 </p>
-
                 <a th:href="@{/learning}" class="btn-home btn-primary-home" th:text="#{home.card.learning.btn}">
                     View learning
                 </a>

@@ -27,16 +27,67 @@ body {
     color: var(--white) !important; /* Turns dark grey in dark mode */
 }
 
-/* --- Custom Helpers --- */
-.text-accent-green { color: var(--cdps-slate); }
+/* =========================================
+   GLOBAL BUTTON STYLES
+   ========================================= */
+/* Light Mode: Standard Green Outline */
+.btn-outline-cdps-slate {
+    --bs-btn-color: var(--cdps-slate);
+    --bs-btn-border-color: var(--cdps-slate);
+    --bs-btn-hover-bg: var(--cdps-slate);
+    --bs-btn-hover-border-color: var(--cdps-slate);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--cdps-dark-slate);
+    --bs-btn-active-border-color: var(--cdps-dark-slate);
+    background-color: transparent;
+    transition: all 0.3s ease;
+    border-width: 2px;
+    font-weight: 500;
+}
+
+.btn-outline-cdps-slate:hover {
+    background-color: var(--cdps-slate);
+    color: #ffffff !important;
+}
+
+/* --- Global Header/Footer Tweaks --- */
+header .nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+header .nav-link:hover {
+    color: var(--cdps-slate) !important;
+}
+
+/* --- Custom Helpers (Updated) --- */
+.text-accent-green {
+    color: var(--cdps-slate) !important;
+}
 .text-light-accent { color: var(--campws-light-accent); }
 .text-action-green { color: var(--campws-action-green); }
 
-.bg-accent-green { background-color: var(--campws-accent-green); }
+/* FIX: Ensure green boxes ALWAYS have white text (Fixes invisible text in Dark Mode) */
+.bg-accent-green {
+    background-color: var(--cdps-slate) !important;
+    color: #ffffff !important;
+}
+
+/* Force all children of a green box to be white */
+.bg-accent-green h1, .bg-accent-green h2, .bg-accent-green h3,
+.bg-accent-green h4, .bg-accent-green h5, .bg-accent-green h6,
+.bg-accent-green p, .bg-accent-green span, .bg-accent-green div,
+.bg-accent-green label, .bg-accent-green .form-text {
+    color: #ffffff !important;
+}
+
 .bg-light-accent { background-color: var(--campws-light-accent); }
 .bg-action-green { background-color: var(--campws-action-green); }
 
-/* --- Global Dark Mode Component Fixes --- */
+
+/* =========================================
+   GLOBAL DARK MODE COMPONENT FIXES
+   ========================================= */
 [data-bs-theme="dark"] .card,
 [data-bs-theme="dark"] .form-control,
 [data-bs-theme="dark"] .list-group-item,
@@ -44,6 +95,29 @@ body {
     background-color: var(--white); /* Dark Grey */
     color: var(--black);            /* White Text */
     border-color: var(--grey);
+}
+
+/* Dark Mode Button Overrides - CHANGED TO WHITE */
+[data-bs-theme="dark"] .btn-outline-cdps-slate {
+    --bs-btn-color: #ffffff;
+    --bs-btn-border-color: #ffffff;
+    color: #ffffff !important;
+
+    /* FIX: Lock size so it doesn't grow */
+    border-width: 2px !important;
+    font-weight: 500 !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-cdps-slate:hover {
+    background-color: #ffffff;
+    color: #000000 !important;
+}
+
+/* Dark Mode Background Helper Override */
+[data-bs-theme="dark"] .bg-accent-green {
+    background-color: #1a2e35 !important; /* Darker slate for background */
+    border: 1px solid var(--cdps-slate);
+    color: #ffffff !important; /* Keep text white */
 }
 
 /* Fix input text appearing dark on dark background */
@@ -121,17 +195,18 @@ body {
 [data-high-contrast="true"] .dropdown-menu,
 [data-high-contrast="true"] .modal-content,
 [data-high-contrast="true"] .assessment-dashboard-card,
-[data-high-contrast="true"] .panel-strength, /* Fix Results Page Green */
-[data-high-contrast="true"] .panel-weakness, /* Fix Results Page Red */
+[data-high-contrast="true"] .panel-strength,
+[data-high-contrast="true"] .panel-weakness,
 [data-high-contrast="true"] .bg-light,
-[data-high-contrast="true"] .bg-white {
+[data-high-contrast="true"] .bg-white,
+[data-high-contrast="true"] .bg-accent-green {
     background-color: var(--hc-bg) !important;
     background-image: none !important;
     color: var(--hc-text) !important;
     border-color: var(--hc-text) !important;
 }
 
-/* 3. Text Colors (Override all "text-accent-green" etc) */
+/* 3. Text Colors */
 [data-high-contrast="true"] h1, [data-high-contrast="true"] h2,
 [data-high-contrast="true"] h3, [data-high-contrast="true"] h4,
 [data-high-contrast="true"] h5, [data-high-contrast="true"] h6,
@@ -140,11 +215,13 @@ body {
 [data-high-contrast="true"] td, [data-high-contrast="true"] li,
 [data-high-contrast="true"] .text-accent-green,
 [data-high-contrast="true"] .text-success,
-[data-high-contrast="true"] .text-black {
+[data-high-contrast="true"] .text-black,
+[data-high-contrast="true"] .bg-accent-green p,
+[data-high-contrast="true"] .bg-accent-green strong {
     color: var(--hc-text) !important; /* Force White */
 }
 
-/* 4. Links - Changed to Yellow (Standard HC) */
+/* 4. Links */
 [data-high-contrast="true"] a {
     color: var(--hc-highlight) !important;
     text-decoration: underline !important;
@@ -155,7 +232,7 @@ body {
     text-decoration: none !important;
 }
 
-/* 5. Borders - Structured Box Look */
+/* 5. Borders */
 [data-high-contrast="true"] .card,
 [data-high-contrast="true"] .border,
 [data-high-contrast="true"] .border-bottom,
@@ -188,7 +265,7 @@ body {
     color: var(--hc-text) !important;
 }
 
-/* 9. Images - Grayscale */
+/* 9. Images */
 [data-high-contrast="true"] img {
     filter: grayscale(100%) contrast(120%);
 }
@@ -196,8 +273,6 @@ body {
 /* ======================================================
    SPECIFIC OVERRIDE: Green Boxes in High Contrast Mode
    ====================================================== */
-
-/* Target the green homepage and skills cards only when in High Contrast mode */
 [data-high-contrast="true"] .homepage-card,
 [data-high-contrast="true"] .skills-card {
     background-color: #000000 !important;
@@ -212,13 +287,13 @@ body {
 }
 
 /* ======================================================
-   1. GLOBAL HIGH CONTRAST BUTTONS (Yellow & Black)
+   1. GLOBAL HIGH CONTRAST BUTTONS
    ====================================================== */
-/* Forces ALL buttons to be Black bg / Yellow text / Yellow border */
 [data-high-contrast="true"] .btn,
 [data-high-contrast="true"] .btn-home,
 [data-high-contrast="true"] .btn-primary-home,
-[data-high-contrast="true"] .btn-secondary-home {
+[data-high-contrast="true"] .btn-secondary-home,
+[data-high-contrast="true"] .btn-outline-cdps-slate {
     background-color: #000000 !important;
     color: #ffff00 !important;       /* Bright Yellow Text */
     border: 3px solid #ffff00 !important; /* Thick Yellow Border */
@@ -227,11 +302,11 @@ body {
     box-shadow: none !important;
 }
 
-/* Invert on Hover */
 [data-high-contrast="true"] .btn:hover,
 [data-high-contrast="true"] .btn-home:hover,
 [data-high-contrast="true"] .btn-primary-home:hover,
-[data-high-contrast="true"] .btn-secondary-home:hover {
+[data-high-contrast="true"] .btn-secondary-home:hover,
+[data-high-contrast="true"] .btn-outline-cdps-slate:hover {
     background-color: #ffff00 !important; /* Yellow Background */
     color: #000000 !important;       /* Black Text */
     border-color: #ffff00 !important;
@@ -240,27 +315,23 @@ body {
 /* ======================================================
    2. LEARNING PAGE - DARK MODE SUPPORT
    ====================================================== */
-/* Outcome Cards */
 [data-bs-theme="dark"] .outcome-card {
     background-color: #212529 !important; /* Dark Grey */
     border: 1px solid #495057 !important;
     color: #ffffff !important;
-    background-image: none !important; /* Remove gradient */
+    background-image: none !important;
 }
 
-/* Resource Cards */
 [data-bs-theme="dark"] .resource-card {
     background-color: #2b3035 !important;
-    background-image: none !important; /* Remove gradient */
+    background-image: none !important;
     border: 1px solid #495057;
 }
 
-/* Links inside Resource Cards */
 [data-bs-theme="dark"] .resource-card a {
     color: #6ea8fe !important; /* Light Blue */
 }
 
-/* Empty State Card */
 [data-bs-theme="dark"] .empty-learning-card {
     background-color: #212529 !important;
     background-image: none !important;
@@ -272,7 +343,6 @@ body {
     border-color: #495057 !important;
 }
 
-/* Text Overrides */
 [data-bs-theme="dark"] .learning-grid h3,
 [data-bs-theme="dark"] .learning-grid h4,
 [data-bs-theme="dark"] .learning-grid h5,
@@ -284,18 +354,16 @@ body {
 /* ======================================================
    3. LEARNING PAGE - HIGH CONTRAST SUPPORT
    ====================================================== */
-/* Force Black Background / White Text Structure */
 [data-high-contrast="true"] .outcome-card,
 [data-high-contrast="true"] .resource-card,
 [data-high-contrast="true"] .empty-learning-card {
     background-color: #000000 !important;
-    background-image: none !important; /* Remove gradients */
-    border: 3px solid #ffffff !important; /* White Outline */
+    background-image: none !important;
+    border: 3px solid #ffffff !important;
     color: #ffffff !important;
     box-shadow: none !important;
 }
 
-/* Fix Header/Footer in Empty Card */
 [data-high-contrast="true"] .empty-learning-card .card-header,
 [data-high-contrast="true"] .empty-learning-card .card-footer {
     background-color: #000000 !important;
@@ -303,29 +371,25 @@ body {
     border-bottom: 2px solid #ffffff !important;
 }
 
-/* Make Icons White */
 [data-high-contrast="true"] .bi-bullseye,
 [data-high-contrast="true"] .bi-lightbulb-fill {
     color: #ffffff !important;
 }
 
-/* Links in Resources - Yellow to match buttons */
 [data-high-contrast="true"] .resource-card a {
     color: #ffff00 !important;
     text-decoration: underline !important;
 }
 
-/* 1. High Contrast Mode: Yellow Text on Black Background */
 [data-high-contrast="true"] .confidence-badge span {
     background-color: #000000 !important;
-    color: #ffff00 !important;       /* Yellow Text */
-    border: 2px solid #ffff00 !important; /* Yellow Border */
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
 }
 
-/* 2. Dark Mode: Ensure it doesn't get lost */
 [data-bs-theme="dark"] .confidence-badge span {
-    background-color: #2b3035 !important; /* Dark Grey */
-    color: #ffffff !important;            /* White Text */
+    background-color: #2b3035 !important;
+    color: #ffffff !important;
     border: 1px solid #495057 !important;
 }
 
@@ -333,38 +397,37 @@ body {
 [data-bs-theme="dark"] .table {
     --bs-table-color: #ffffff;
     --bs-table-bg: #212529;
-    --bs-table-border-color: #495057; /* Lighter grey for visibility */
+    --bs-table-border-color: #495057;
     --bs-table-hover-bg: #2b3035;
 }
 
 [data-bs-theme="dark"] .table thead th {
-    background-color: #2b3035; /* Slightly lighter header */
+    background-color: #2b3035;
     color: #ffffff;
-    border-bottom: 2px solid #ffffff; /* Explicit white line under header */
+    border-bottom: 2px solid #ffffff;
 }
 
-/* --- HIGH CONTRAST TABLES (Maximum Visibility) --- */
+/* --- HIGH CONTRAST TABLES --- */
 [data-high-contrast="true"] .table {
-    border: 3px solid #ffffff !important; /* Thick outer border */
+    border: 3px solid #ffffff !important;
 }
 
 [data-high-contrast="true"] .table th,
 [data-high-contrast="true"] .table td {
     background-color: #000000 !important;
     color: #ffffff !important;
-    border: 2px solid #ffffff !important; /* Solid grid lines for every cell */
+    border: 2px solid #ffffff !important;
 }
 
 [data-high-contrast="true"] .table thead th {
     background-color: #000000 !important;
-    color: #ffff00 !important;       /* Yellow Text for Headers */
-    border-bottom: 4px solid #ffff00 !important; /* Thick Yellow Line under header */
-    font-size: 1.1rem; /* Slightly larger text */
+    color: #ffff00 !important;
+    border-bottom: 4px solid #ffff00 !important;
+    font-size: 1.1rem;
 }
 
-/* Hover Effect in High Contrast */
 [data-high-contrast="true"] .table-hover tbody tr:hover td {
-    background-color: #ffff00 !important; /* Yellow Background on Hover */
-    color: #000000 !important;            /* Black Text on Hover */
+    background-color: #ffff00 !important;
+    color: #000000 !important;
     cursor: pointer;
 }
