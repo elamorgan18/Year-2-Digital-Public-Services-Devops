@@ -177,5 +177,16 @@ public class TeamRepositoryImpl implements TeamRepository {
         Integer count = jdbc.queryForObject(sql, Integer.class, teamId, userId);
         return count != null && count > 0;
     }
+
+    @Override
+    public List<User> findManagersByTeamId(Long teamId) {
+        String sql = """
+                SELECT u.* FROM users u
+                JOIN team_managers tm ON u.id = tm.user_id
+                WHERE tm.team_id = ?
+                ORDER BY u.full_name ASC
+                """;
+        return jdbc.query(sql, userMapper, teamId);
+    }
 }
 

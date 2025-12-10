@@ -31,35 +31,37 @@
         <section>
             <h2 style="margin-top:0">Existing Teams</h2>
 
-            <div th:if="${teams.empty}" style="padding: 1rem; background: #f3f2f1;">
+            <div th:if="${teamsWithManagers.empty}" style="padding: 1rem; background: #f3f2f1;">
                 <p>No teams found yet.</p>
             </div>
 
-            <table th:unless="${teams.empty}">
+            <table th:unless="${teamsWithManagers.empty}">
                 <thead>
                 <tr>
                     <th>Name</th>
                     <th>Description</th>
                     <th>Created</th>
+                    <th>Manager(s)</th>
                     <th>Action</th>
                 </tr>
 
                 </thead>
                 <tbody>
-                <tr th:each="t : ${teams}">
-                    <td th:text="${t.title}" style="font-weight:bold;"></td>
-                    <td th:text="${t.description}"></td>
-                    <td th:text="${#temporals.format(t.createdAt, 'dd/MM/yyyy')}"></td>
+                <tr th:each="twm : ${teamsWithManagers}">
+                    <td th:text="${twm.team.title}" style="font-weight:bold;"></td>
+                    <td th:text="${twm.team.description}"></td>
+                    <td th:text="${#temporals.format(twm.team.createdAt, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${twm.managerNames}" style="color: #505a5f;"></td>
                     <td>
                         <div class="action-cell">
 
                             <!-- Edit Link -->
-                            <a th:href="@{/teams/edit/{id}(id=${t.id})}" class="edit-link">
+                            <a th:href="@{/teams/edit/{id}(id=${twm.team.id})}" class="edit-link">
                                 Edit
                             </a>
 
                             <!-- Delete Form & Button -->
-                            <form th:action="@{/teams/delete/{id}(id=${t.id})}" method="post"
+                            <form th:action="@{/teams/delete/{id}(id=${twm.team.id})}" method="post"
                                   onsubmit="return confirm('Delete this team?');">
                                 <button type="submit" class="btn-link">Delete</button>
                             </form>

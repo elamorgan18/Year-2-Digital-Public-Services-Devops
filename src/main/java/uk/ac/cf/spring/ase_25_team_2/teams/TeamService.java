@@ -28,4 +28,6 @@ public interface TeamService {
     void assignManager(Long teamId, Long userId);
 
     boolean isManagerAlreadyAssigned(Long teamId, Long userId);
+
+    List<TeamWithManagers> getAllTeamsWithManagers();
 }

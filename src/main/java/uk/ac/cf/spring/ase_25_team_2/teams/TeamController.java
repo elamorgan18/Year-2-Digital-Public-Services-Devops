@@ -31,7 +31,9 @@ public class TeamController {
      */
     @GetMapping
     public String getTeamsPage(Model model) {
-        // Load the list
+        // Load the list with managers
+        model.addAttribute("teamsWithManagers", teamService.getAllTeamsWithManagers());
+        // Load all teams for dropdowns
         model.addAttribute("teams", teamService.getAllTeams());
         // Setup empty form for "Create"
         model.addAttribute("team", new Team());
@@ -48,7 +50,9 @@ public class TeamController {
      */
     @GetMapping("/edit/{id}")
     public String loadEditData(@PathVariable Long id, Model model) {
-        // Load the list (so the table is still there)
+        // Load the list with managers (so the table is still there)
+        model.addAttribute("teamsWithManagers", teamService.getAllTeamsWithManagers());
+        // Load all teams for dropdowns
         model.addAttribute("teams", teamService.getAllTeams());
         // Load the specific team to edit
         model.addAttribute("team", teamService.getTeamById(id));

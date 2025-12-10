@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class TeamServiceImpl implements TeamService {
@@ -77,5 +78,14 @@ public class TeamServiceImpl implements TeamService {
 
     public boolean isManagerAlreadyAssigned(Long teamId, Long userId) {
         return teamRepository.isManagerAlreadyAssigned(teamId, userId);
+    }
+
+    public List<TeamWithManagers> getAllTeamsWithManagers() {
+        return teamRepository.findAll().stream()
+                .map(team -> {
+                    List<User> managers = teamRepository.findManagersByTeamId(team.getId());
+                    return new TeamWithManagers(team, managers);
+                })
+                .collect(Collectors.toList());
     }
 }

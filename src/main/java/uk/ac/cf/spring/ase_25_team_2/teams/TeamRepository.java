@@ -25,4 +25,6 @@ public interface TeamRepository {
 
     boolean isManagerAlreadyAssigned(Long teamId, Long userId);
 
+    List<User> findManagersByTeamId(Long teamId);
+
 }
