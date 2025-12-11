@@ -53,7 +53,8 @@
 
                     <div class="d-flex gap-2 flex-wrap">
                         <button class="btn-home btn-primary-home bg-white text-cdps-slate border-0" id="edit-info-btn" style="width: auto;" th:text="#{info.btn.edit}">Edit Information</button>
-                        <button class="btn-home btn-secondary-home text-white border-white" id="change-pass-btn" style="width: auto; background: transparent;" th:text="#{info.btn.password}">Change Password</button>
+
+                        <button class="btn btn-on-green" id="change-pass-btn" style="width: auto;" th:text="#{info.btn.password}">Change Password</button>
                     </div>
                 </div>
 
@@ -73,7 +74,7 @@
                     </div>
                     <div class="mt-4 d-flex gap-2">
                         <button type="submit" class="btn-home btn-primary-home bg-white text-cdps-slate border-0" id="save-btn" style="width: auto;" th:text="#{info.btn.save}">Save</button>
-                        <button type="button" class="btn btn-outline-light" id="cancel-edit-btn" th:text="#{info.btn.cancel}">Cancel</button>
+                        <button type="button" class="btn btn-on-green" id="cancel-edit-btn" th:text="#{info.btn.cancel}">Cancel</button>
                     </div>
                 </form>
 
@@ -119,7 +120,7 @@
 
                     <div class="mt-4 d-flex gap-2">
                         <button type="submit" class="btn-home btn-primary-home bg-white text-cdps-slate border-0" id="save-pass-btn" style="width: auto;" disabled th:text="#{info.btn.updatepass}">Update Password</button>
-                        <button type="button" class="btn btn-outline-light" id="cancel-pass-btn" th:text="#{info.btn.cancel}">Cancel</button>
+                        <button type="button" class="btn btn-on-green" id="cancel-pass-btn" th:text="#{info.btn.cancel}">Cancel</button>
                     </div>
                 </form>
             </div>
