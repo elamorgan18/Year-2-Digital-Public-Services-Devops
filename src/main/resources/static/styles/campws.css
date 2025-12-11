@@ -431,3 +431,11 @@ header .nav-link:hover {
     color: #000000 !important;
     cursor: pointer;
 }
+[data-high-contrast="true"] .btn-on-green {
+    border-color: #ffff00 !important;
+    color: #ffff00 !important;
+}
+[data-high-contrast="true"] .btn-on-green:hover {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
