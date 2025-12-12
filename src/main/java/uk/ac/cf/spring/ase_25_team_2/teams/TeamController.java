@@ -239,28 +239,6 @@ public class TeamController {
         return "teams/my-team-list";
     }
 
-//    /**
-//     * View members of a specific team
-//     */
-//    @GetMapping("/manage-my-teams/{id}")
-//    public String viewTeamMembers(@PathVariable Long id, Model model, Principal principal) {
-//        if (principal == null) return "redirect:/login";
-//
-//        // Check if logged-in user manages this team
-//        if (!teamService.isManager(id, principal.getName())) {
-//            return "redirect:/teams/manage-my-teams?error=access_denied";
-//        }
-//
-//        Team team = teamService.getTeamById(id);
-//        model.addAttribute("team", team);
-//        model.addAttribute("currentMembers", teamService.getTeamMembers(id));
-//        model.addAttribute("availableUsers", teamService.getAvailableUsers(id));
-//
-//        // load the team skill profile in to the model
-//        model.addAttribute("teamSkills", skillsService.getTeamSkillProfile(id));
-//
-//        return "teams/manage-team-members";
-//    }
 
     /**
      * View members of a specific team
