@@ -88,7 +88,7 @@ public class ResultsPageScoringLogicTests {
         // Items 33, 34, 35 are NOT mocked, so repository returns Optional.empty(), simulating unanswered
 
         // 5. Run Test
-        mockMvc.perform(get("/results"))
+        mockMvc.perform(get("/results").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("results/results"))
                 .andExpect(model().attributeExists("outcomeScores"))

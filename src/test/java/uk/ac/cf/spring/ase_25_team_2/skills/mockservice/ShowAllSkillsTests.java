@@ -49,7 +49,7 @@ public class ShowAllSkillsTests {
         Mockito.when(skillServiceImpl.getAllSkills()).thenReturn(mockSkills);
 
         MvcResult result = mvc
-                .perform(get("/transferable-skills"))
+                .perform(get("/transferable-skills").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

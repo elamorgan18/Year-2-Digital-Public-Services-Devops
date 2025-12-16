@@ -29,7 +29,7 @@ public class RegisterUserTests {
 
     @Test
     public void shouldShowRegistrationForm() throws Exception {
-        mvc.perform(get("/register"))
+        mvc.perform(get("/register").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("username")))
@@ -38,7 +38,7 @@ public class RegisterUserTests {
 
     @Test
     public void shouldRegisterNewUserSuccessfully() throws Exception {
-        mvc.perform(post("/register")
+        mvc.perform(post("/register").secure(true)
                         .param("username", "newuser123")
                         .param("fullName", "New User")
                         .param("email", "newuser@example.com")
@@ -57,7 +57,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectDuplicateUsername() throws Exception {
         // First registration
-        mvc.perform(post("/register")
+        mvc.perform(post("/register").secure(true)
                 .param("username", "duplicate123")
                 .param("fullName", "First User")
                 .param("email", "first@example.com")
@@ -66,7 +66,7 @@ public class RegisterUserTests {
                 .param("confirmPassword", "Password123!"));
 
         // Attempt duplicate
-        MvcResult result = mvc.perform(post("/register")
+        MvcResult result = mvc.perform(post("/register").secure(true)
                         .param("username", "duplicate123")
                         .param("fullName", "Second User")
                         .param("email", "second@example.com")
@@ -85,7 +85,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectDuplicateEmail() throws Exception {
         // First registration
-        mvc.perform(post("/register")
+        mvc.perform(post("/register").secure(true)
                 .param("username", "firstuser123")
                 .param("fullName", "First User")
                 .param("email", "duplicate@example.com")
@@ -94,7 +94,7 @@ public class RegisterUserTests {
                 .param("confirmPassword", "Password123!"));
 
         // Attempt duplicate
-        MvcResult result = mvc.perform(post("/register")
+        MvcResult result = mvc.perform(post("/register").secure(true)
                         .param("username", "seconduser123")
                         .param("fullName", "Second User")
                         .param("email", "duplicate@example.com")
@@ -112,7 +112,7 @@ public class RegisterUserTests {
 
     @Test
     public void shouldRejectPasswordMismatch() throws Exception {
-        MvcResult result = mvc.perform(post("/register")
+        MvcResult result = mvc.perform(post("/register").secure(true)
                         .param("username", "mismatch123")
                         .param("fullName", "Test User")
                         .param("email", "test@example.com")
@@ -131,7 +131,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectInvalidInputs() throws Exception {
         // Test multiple validation failures at once
-        MvcResult result = mvc.perform(post("/register")
+        MvcResult result = mvc.perform(post("/register").secure(true)
                         .param("username", "short")  // Too short
                         .param("fullName", "")  // Blank
                         .param("email", "not-an-email")  // Invalid

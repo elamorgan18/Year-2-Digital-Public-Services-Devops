@@ -65,7 +65,7 @@ public class RemoveUserFromTeamTests {
         Mockito.when(teamServiceImpl.getAvailableUsers(teamId)).thenReturn(new ArrayList<>());
 
 
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/remove", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/remove", teamId).secure(true)
                         .param("userId", String.valueOf(userIdToRemove))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -81,7 +81,7 @@ public class RemoveUserFromTeamTests {
         Mockito.when(teamServiceImpl.getTeamMembers(teamId)).thenReturn(emptyTeamList);
 
 
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -103,7 +103,7 @@ public class RemoveUserFromTeamTests {
         // manager1 is not the manager of this team
         Mockito.when(teamServiceImpl.isManager(eq(teamId), anyString())).thenReturn(false);
 
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/remove", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/remove", teamId).secure(true)
                         .param("userId", String.valueOf(userIdToRemove))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())

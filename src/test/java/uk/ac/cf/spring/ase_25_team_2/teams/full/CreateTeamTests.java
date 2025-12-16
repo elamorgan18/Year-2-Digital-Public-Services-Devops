@@ -37,7 +37,7 @@ public class CreateTeamTests {
     @Test
     public void shouldCreateTeamAndDisplayIt() throws Exception {
 
-        mvc.perform(post("/teams/create")
+        mvc.perform(post("/teams/create").secure(true)
                         .param("title", "Team 10")
                         .param("description", "Team 10 description")
                         .with(csrf()))
@@ -45,7 +45,7 @@ public class CreateTeamTests {
                 .andExpect(redirectedUrl("/teams"));
 
 
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -67,7 +67,7 @@ public class CreateTeamTests {
     @Test
     public void shouldNotCreateTeamNoTitle() throws Exception {
 
-        MvcResult postResult = mvc.perform(post("/teams/create")
+        MvcResult postResult = mvc.perform(post("/teams/create").secure(true)
                         .param("title", "") // Invalid Empty Title
                         .param("description", "Team 10 description")
                         .with(csrf()))

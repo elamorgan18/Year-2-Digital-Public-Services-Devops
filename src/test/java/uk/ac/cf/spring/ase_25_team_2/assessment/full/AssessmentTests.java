@@ -44,7 +44,7 @@ public class AssessmentTests {
     public void shouldDisplayDashboardAndQuestionInfo() throws Exception {
 
         // 1. Check Dashboard Load and Initial Status
-        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard"))
+        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -57,7 +57,7 @@ public class AssessmentTests {
 
 
         // 2. Check Question Page Load and associated skills content
-        mvc.perform(get("/assessment/question/0")
+        mvc.perform(get("/assessment/question/0").secure(true)
                         .param("outcomeId", String.valueOf(OUTCOME_ID_1)))
                 .andDo(print())
                 .andExpect(status().isOk())
@@ -76,7 +76,7 @@ public class AssessmentTests {
     public void shouldSubmitAnswerAndSaveStatusAndUpdateDashboard() throws Exception {
 
         // 1. Submit an answer for the first question (saves data linked to the 'robbie11' user ID)
-        mvc.perform(post("/assessment/submit")
+        mvc.perform(post("/assessment/submit").secure(true)
                         .param("currentIndex", "0")
                         .param("outcomeId", String.valueOf(OUTCOME_ID_1))
                         .param("questionId", String.valueOf(QUESTION_ID_1))
@@ -87,7 +87,7 @@ public class AssessmentTests {
                 .andExpect(redirectedUrl("/assessment/question/1?outcomeId=" + OUTCOME_ID_1));
 
         // 2. Verify the Dashboard status is now "To Be Completed"
-        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard"))
+        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

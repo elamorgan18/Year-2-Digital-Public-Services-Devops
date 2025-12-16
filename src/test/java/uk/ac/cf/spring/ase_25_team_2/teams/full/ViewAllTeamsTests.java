@@ -36,7 +36,7 @@ public class ViewAllTeamsTests {
     @Test
     public void viewAllTeams() throws Exception {
         MvcResult result = mvc
-                .perform(get("/teams"))
+                .perform(get("/teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

@@ -57,7 +57,7 @@ public class AddUserToTeamTests {
 
         // when
         // the manager posts the request to add user 8 to team 1
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId).secure(true)
                         .param("userId", String.valueOf(userIdToAdd))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -74,7 +74,7 @@ public class AddUserToTeamTests {
 
 
         // then - html check
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -98,7 +98,7 @@ public class AddUserToTeamTests {
 
         // when
         // the manager clicks "Add" but did not select a user (userId param is missing)
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId).secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams/manage-my-teams/" + teamId + "?error=no_user_selected"));
@@ -110,7 +110,7 @@ public class AddUserToTeamTests {
 
         // then - html check
         // Verify the specific error message appears on the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId)
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId).secure(true)
                         .param("error", "no_user_selected"))
                 .andExpect(status().isOk())
                 .andReturn();

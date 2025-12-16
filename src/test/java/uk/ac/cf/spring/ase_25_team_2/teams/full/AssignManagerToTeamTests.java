@@ -53,7 +53,7 @@ public class AssignManagerToTeamTests {
 
         // when
         // Admin assigns Manager 5 to Team 4
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -69,7 +69,7 @@ public class AssignManagerToTeamTests {
         assertTrue(isNowAssigned, "Manager should be assigned to team in database");
 
         // then - html check
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -99,7 +99,7 @@ public class AssignManagerToTeamTests {
 
         // when
         // Admin tries to assign the same manager again
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -120,7 +120,7 @@ public class AssignManagerToTeamTests {
         // given - Teams table exists with data
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -141,7 +141,7 @@ public class AssignManagerToTeamTests {
         // given - Teams exist in database
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -166,7 +166,7 @@ public class AssignManagerToTeamTests {
         Long secondManagerId = 5L; // Manager 3
 
         // when - assign first manager
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(firstManagerId))
                         .with(csrf()))
@@ -174,7 +174,7 @@ public class AssignManagerToTeamTests {
                 .andExpect(redirectedUrl("/teams"));
 
         // when - assign second manager
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(secondManagerId))
                         .with(csrf()))
@@ -193,7 +193,7 @@ public class AssignManagerToTeamTests {
         assertTrue(hasSecondManager, "Team should have second assigned manager");
 
         // then - html check
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

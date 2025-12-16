@@ -72,7 +72,7 @@ public class AddUserToTeamTests {
 
 
         // simulate clicking the "Add" button
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId).secure(true)
                         .param("userId", String.valueOf(newUserId))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -86,7 +86,7 @@ public class AddUserToTeamTests {
 
 
         // follow the redirect to view the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -126,7 +126,7 @@ public class AddUserToTeamTests {
 
 
         // not providing the 'userId' parameter
-        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{teamId}/add", teamId).secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams/manage-my-teams/" + teamId + "?error=no_user_selected"));
@@ -134,7 +134,7 @@ public class AddUserToTeamTests {
 
         // perform the get on the specific URL with the error parameter
         // this simulates the browser following the redirect
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId)
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{teamId}", teamId).secure(true)
                         .param("error", "no_user_selected"))
                 .andExpect(status().isOk())
                 .andReturn();

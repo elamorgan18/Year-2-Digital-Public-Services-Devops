@@ -9,8 +9,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -27,9 +29,9 @@ public class LoginManagerTests {
     @Test
     public void shouldLoginSuccessfullyAsTeamManager() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "teammanager1")
-                        .password("password", "Password!123"))
+        mvc.perform(post("/login")
+                        .param("username", "teammanager1")
+                        .param("password", "Password!123").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams/manage-my-teams"))
                 .andExpect(authenticated().withUsername("teammanager1"));
@@ -38,9 +40,9 @@ public class LoginManagerTests {
     @Test
     public void shouldNotLoginManagerWithInvalidCredentials() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "teammanager1")
-                        .password("password", "wrongpassword"))
+        mvc.perform(post("/login")
+                        .param("username", "teammanager1")
+                        .param("password", "wrongpassword").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login?error"))
                 .andExpect(unauthenticated());
@@ -49,14 +51,14 @@ public class LoginManagerTests {
     @Test
     public void shouldShowErrorMessageOnFailedManagerLogin() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "teammanager1")
-                        .password("password", "wrongpassword"))
+        mvc.perform(post("/login")
+                        .param("username", "teammanager1")
+                        .param("password", "wrongpassword").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login?error"))
                 .andExpect(unauthenticated());
 
-        mvc.perform(get("/login?error"))
+        mvc.perform(get("/login?error").secure(true).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("login-invalid-error")))
                 .andExpect(content().string(containsString("Invalid username or password")));

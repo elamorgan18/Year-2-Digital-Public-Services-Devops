@@ -64,7 +64,7 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("learning/learning"))
                 .andExpect(model().attributeExists("visibleOutcomes"))
@@ -114,10 +114,10 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(model().attribute("visibleOutcomes", List.of(oldOutcome)));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(model().attribute("visibleOutcomes", List.of(newOutcome)));
     }
 
@@ -139,7 +139,7 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("learning/learning"))
                 .andExpect(model().attribute("visibleOutcomes", List.of()));
@@ -177,7 +177,7 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("resourcesByOutcome", resources));
     }
@@ -222,7 +222,7 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(out1, out2));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("visibleOutcomes", List.of(o1, o2)));
     }
@@ -254,7 +254,7 @@ class LearningTests {
 
         when(learningService.getAllOutcomes()).thenReturn(List.of(outcome));
 
-        mvc.perform(get("/learning"))
+        mvc.perform(get("/learning").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(model().attributeExists("descriptionsByTitle"))
                 .andExpect(model().attribute("descriptionsByTitle",

@@ -6,6 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import uk.ac.cf.spring.ase_25_team_2.assessment_item.AssessmentItemRepository;
@@ -40,7 +41,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldShowManagementPage() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/assessments/manage"))
+        MvcResult result = mvc.perform(get("/admin/assessments/manage").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -53,13 +54,13 @@ public class AdminAssessmentManagementTests {
     @Test
     @WithMockUser(username = "user", roles = "USER")
     public void shouldDenyAccessToNonAdmin() throws Exception {
-        mvc.perform(get("/admin/assessments/manage"))
+        mvc.perform(get("/admin/assessments/manage").secure(true))
                 .andExpect(status().is3xxRedirection());
     }
 
     @Test
     public void shouldShowEditAssessmentPage() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/assessments/edit/1"))
+        MvcResult result = mvc.perform(get("/admin/assessments/edit/1").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -70,7 +71,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldCreateNewAssessment() throws Exception {
-        mvc.perform(post("/admin/assessments/outcome/create")
+        mvc.perform(post("/admin/assessments/outcome/create").secure(true)
                         .param("title", "Test Assessment")
                         .param("description", "Test description")
                         .with(csrf()))
@@ -84,7 +85,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldUpdateAssessment() throws Exception {
-        mvc.perform(post("/admin/assessments/outcome/edit/1")
+        mvc.perform(post("/admin/assessments/outcome/edit/1").secure(true)
                         .param("title", "Updated Title")
                         .param("description", "Updated description")
                         .with(csrf()))
@@ -97,7 +98,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldDeleteAssessment() throws Exception {
-        mvc.perform(post("/admin/assessments/outcome/delete/5")
+        mvc.perform(post("/admin/assessments/outcome/delete/5").secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/assessments/manage"));
@@ -107,7 +108,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldShowCreateQuestionPage() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/assessments/question/create")
+        MvcResult result = mvc.perform(get("/admin/assessments/question/create").secure(true)
                         .param("outcomeId", "1"))
                 .andDo(print())
                 .andExpect(status().isOk())
@@ -122,7 +123,7 @@ public class AdminAssessmentManagementTests {
     public void shouldCreateNewQuestion() throws Exception {
         long initialCount = assessmentItemRepository.findByOutcomeIdOrderByIdAsc(1L).size();
 
-        mvc.perform(post("/admin/assessments/question/create")
+        mvc.perform(post("/admin/assessments/question/create").secure(true)
                         .param("outcomeId", "1")
                         .param("title", "Test Question")
                         .param("capability", "Test Capability")
@@ -137,7 +138,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldShowEditQuestionPage() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/assessments/question/edit/1"))
+        MvcResult result = mvc.perform(get("/admin/assessments/question/edit/1").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -148,7 +149,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldUpdateQuestion() throws Exception {
-        mvc.perform(post("/admin/assessments/question/edit/1")
+        mvc.perform(post("/admin/assessments/question/edit/1").secure(true)
                         .param("title", "Updated Question Title")
                         .param("capability", "Updated Capability")
                         .param("description", "Updated description")
@@ -160,7 +161,7 @@ public class AdminAssessmentManagementTests {
 
     @Test
     public void shouldDeleteQuestion() throws Exception {
-        mvc.perform(post("/admin/assessments/question/delete/1")
+        mvc.perform(post("/admin/assessments/question/delete/1").secure(true)
                         .param("outcomeId", "1")
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())

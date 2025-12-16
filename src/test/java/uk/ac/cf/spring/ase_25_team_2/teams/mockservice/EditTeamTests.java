@@ -48,7 +48,7 @@ public class EditTeamTests {
         Mockito.when(teamServiceImpl.getTeamById(10L)).thenReturn(existingTeam);
 
 
-        mvc.perform(get("/teams/edit/10"))
+        mvc.perform(get("/teams/edit/10").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("teams/team-management"))
                 // check that we are in edit mode
@@ -68,7 +68,7 @@ public class EditTeamTests {
         String updatedDesc = "Updated Description";
 
         // perform the Update with new title and description
-        mvc.perform(post("/teams/update")
+        mvc.perform(post("/teams/update").secure(true)
                         .param("id", "1")
                         .param("title", updatedTitle)
                         .param("description", updatedDesc)
@@ -89,7 +89,7 @@ public class EditTeamTests {
         Mockito.when(teamServiceImpl.getAllTeams()).thenReturn(teamsList);
 
         // check the page
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

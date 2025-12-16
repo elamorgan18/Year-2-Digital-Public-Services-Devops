@@ -52,7 +52,7 @@ public class RemoveManagerFromTeamTests {
         Long managerId = 3L;
 
         // when
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -71,7 +71,7 @@ public class RemoveManagerFromTeamTests {
         Long managerId = 4L;
 
         // when
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -98,7 +98,7 @@ public class RemoveManagerFromTeamTests {
         Mockito.when(userRepository.findUsersByRole("ROLE_MANAGER")).thenReturn(new ArrayList<>());
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -129,7 +129,7 @@ public class RemoveManagerFromTeamTests {
         Mockito.when(userRepository.findUsersByRole("ROLE_MANAGER")).thenReturn(managers);
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

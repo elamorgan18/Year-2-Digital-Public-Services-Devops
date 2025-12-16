@@ -58,7 +58,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should display user info when GET /personal-details with authenticated user")
     void shouldDisplayUserInfoWhenAuthenticated() throws Exception {
-        mockMvc.perform(get("/personal-details"))
+        mockMvc.perform(get("/personal-details").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("info-page/info"))
                 .andExpect(model().attribute("name", TEST_NAME))
@@ -69,7 +69,7 @@ public class InfoPageTests {
     @Test
     @DisplayName("Should redirect to login when GET /personal-details without authentication")
     void shouldRedirectToLoginWhenUnauthenticated() throws Exception {
-        mockMvc.perform(get("/personal-details"))
+        mockMvc.perform(get("/personal-details").secure(true))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/login"));
     }
@@ -82,7 +82,7 @@ public class InfoPageTests {
         String newEmail = "updated@test.com";
         String newPhone = "07987654321";
 
-        mockMvc.perform(post("/personal-details/submit")
+        mockMvc.perform(post("/personal-details/submit").secure(true)
                 .param("name", newName)
                 .param("email", newEmail)
                 .param("phone", newPhone))
@@ -100,7 +100,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should show error when POST with invalid email format")
     void shouldShowErrorWithInvalidEmail() throws Exception {
-        mockMvc.perform(post("/personal-details/submit")
+        mockMvc.perform(post("/personal-details/submit").secure(true)
                 .param("name", "Valid Name")
                 .param("email", "invalid-email")
                 .param("phone", TEST_PHONE))
@@ -115,7 +115,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should change password successfully when current password is correct")
     void shouldChangePasswordWithCorrectCurrentPassword() throws Exception {
-        mockMvc.perform(post("/personal-details/change-password")
+        mockMvc.perform(post("/personal-details/change-password").secure(true)
                 .param("currentPassword", "OldPassword123!")
                 .param("newPassword", "NewPassword123!")
                 .param("confirmNewPassword", "NewPassword123!"))
@@ -132,7 +132,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should show error when current password is incorrect")
     void shouldShowErrorWithIncorrectCurrentPassword() throws Exception {
-        mockMvc.perform(post("/personal-details/change-password")
+        mockMvc.perform(post("/personal-details/change-password").secure(true)
                 .param("currentPassword", "WrongPassword123!")
                 .param("newPassword", "NewPassword123!")
                 .param("confirmNewPassword", "NewPassword123!"))

@@ -47,7 +47,7 @@ public class ViewAllTeamsTests {
         Mockito.when(teamServiceImpl.getAllTeams()).thenReturn(mockTeams);
 
         MvcResult result = mvc
-                .perform(get("/teams"))
+                .perform(get("/teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

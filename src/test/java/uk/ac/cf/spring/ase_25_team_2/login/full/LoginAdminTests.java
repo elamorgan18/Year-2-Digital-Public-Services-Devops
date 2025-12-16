@@ -8,9 +8,11 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
@@ -24,9 +26,9 @@ public class LoginAdminTests {
     @Test
     public void shouldLoginAdminSuccessfully() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "adminuser")
-                        .password("password", "admin"))
+        mvc.perform(post("/login")
+                        .param("username", "adminuser")
+                        .param("password", "admin").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/homepage"))
                 .andExpect(authenticated().withUsername("adminuser"));
@@ -35,9 +37,9 @@ public class LoginAdminTests {
     @Test
     public void shouldFailAdminLoginWithWrongCredentials() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "wrongadmin")
-                        .password("password", "badpass"))
+        mvc.perform(post("/login")
+                        .param("username", "wrongadmin")
+                        .param("password", "badpass").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login?error"))
                 .andExpect(unauthenticated());
@@ -46,14 +48,14 @@ public class LoginAdminTests {
     @Test
     public void shouldShowErrorMessageForAdminAfterFailedLogin() throws Exception {
 
-        mvc.perform(formLogin("/login")
-                        .user("username", "wrongadmin")
-                        .password("password", "badpass"))
+        mvc.perform(post("/login")
+                        .param("username", "wrongadmin")
+                        .param("password", "badpass").secure(true).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login?error"))
                 .andExpect(unauthenticated());
 
-        mvc.perform(get("/login?error"))
+        mvc.perform(get("/login?error").secure(true).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Invalid username or password")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("login-invalid-error")));

@@ -86,7 +86,7 @@ public class ViewTeamSkillsAndFilterTests {
 
 
         // get request
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(view().name("teams/manage-team-members"))
@@ -136,7 +136,7 @@ public class ViewTeamSkillsAndFilterTests {
                 .thenReturn(javaExperts);
 
         // perform the request
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId)
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true)
                         .param("skillFilter", filterSkill))
                 .andDo(print())
                 .andExpect(status().isOk())
@@ -162,7 +162,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.isManager(teamId, "manager1")).thenReturn(true);
 
         // add the user
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/add", teamId)
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/add", teamId).secure(true)
                         .param("userId", String.valueOf(newUserId))
                         .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -182,7 +182,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.getAvailableUsers(teamId)).thenReturn(new ArrayList<>());
 
         // see the updated page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -209,7 +209,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.isManager(teamId, "manager1")).thenReturn(true);
 
         // remove the user
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/remove", teamId)
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/remove", teamId).secure(true)
                         .param("userId", String.valueOf(userToRemoveId))
                         .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -228,7 +228,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.getAvailableUsers(teamId)).thenReturn(new ArrayList<>());
 
         // get the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -250,7 +250,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.isManager(teamId, "manager1")).thenReturn(true);
 
         // remove the user
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/remove", teamId)
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/teams/manage-my-teams/{id}/remove", teamId).secure(true)
                         .param("userId", String.valueOf(userToRemoveId))
                         .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -268,7 +268,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.getAvailableUsers(teamId)).thenReturn(new ArrayList<>());
 
         // get the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -301,7 +301,7 @@ public class ViewTeamSkillsAndFilterTests {
         Mockito.when(teamService.getAvailableUsersBySkill(teamId, rareSkill))
                 .thenReturn(new ArrayList<>());
 
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId)
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true)
                         .param("skillFilter", rareSkill))
                 .andExpect(status().isOk())
                 .andReturn();
@@ -335,7 +335,7 @@ public class ViewTeamSkillsAndFilterTests {
         allUsers.add(createMockUser(50L, "Standard User"));
         Mockito.when(teamService.getAvailableUsers(teamId)).thenReturn(allUsers);
 
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId)
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true)
                         .param("skillFilter", emptyFilter))
                 .andExpect(status().isOk())
                 .andReturn();

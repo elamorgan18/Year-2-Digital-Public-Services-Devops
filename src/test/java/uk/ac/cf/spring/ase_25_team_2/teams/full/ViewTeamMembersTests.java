@@ -69,7 +69,7 @@ public class ViewTeamMembersTests {
 
 
         // when the manager views the team details page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/" + teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/" + teamId).secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -112,7 +112,7 @@ public class ViewTeamMembersTests {
 
 
         // when manager views this page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/" + teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/" + teamId).secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

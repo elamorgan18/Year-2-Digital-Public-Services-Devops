@@ -42,7 +42,7 @@ public class DeleteTeamTests {
 
         Long teamIdToDelete = 1L;
 
-        mvc.perform(post("/teams/delete/{id}", teamIdToDelete)
+        mvc.perform(post("/teams/delete/{id}", teamIdToDelete).secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams"));
@@ -64,12 +64,12 @@ public class DeleteTeamTests {
         List<Team> remainingTeams = Arrays.asList(team1, team3);
         Mockito.when(teamServiceImpl.getAllTeams()).thenReturn(remainingTeams);
 
-        mvc.perform(post("/teams/delete/2")
+        mvc.perform(post("/teams/delete/2").secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams"));
 
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("teams/team-management"))
                 .andReturn();

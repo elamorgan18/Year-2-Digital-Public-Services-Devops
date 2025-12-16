@@ -30,7 +30,7 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldShowAdminHomepage() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/homepage"))
+        MvcResult result = mvc.perform(get("/admin/homepage").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -44,14 +44,14 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "robbie11", roles = "USER")
     public void shouldDenyAccessToNonAdmin() throws Exception {
-        mvc.perform(get("/admin/homepage"))
+        mvc.perform(get("/admin/homepage").secure(true))
                 .andExpect(status().is3xxRedirection());
     }
 
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldFilterUsersBySearchTerm() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/homepage?search=robbie"))
+        MvcResult result = mvc.perform(get("/admin/homepage?search=robbie").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -64,7 +64,7 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldFilterUsersByRole() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/homepage?role=ROLE_MANAGER"))
+        MvcResult result = mvc.perform(get("/admin/homepage?role=ROLE_MANAGER").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -77,7 +77,7 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldFilterUsersByTeam() throws Exception {
-        MvcResult result = mvc.perform(get("/admin/homepage?team=1"))
+        MvcResult result = mvc.perform(get("/admin/homepage?team=1").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -91,7 +91,7 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldUpdateUserRole() throws Exception {
-        mvc.perform(post("/admin/users/update-role")
+        mvc.perform(post("/admin/users/update-role").secure(true)
                         .param("username", "robbie11")
                         .param("authority", "ROLE_MANAGER"))
                 .andExpect(status().is3xxRedirection());
@@ -103,7 +103,7 @@ public class AdminDashboardTests {
     @Test
     @WithMockUser(username = "adminuser", roles = "ADMIN")
     public void shouldPromoteManagerToAdmin() throws Exception {
-        mvc.perform(post("/admin/users/promote-manager")
+        mvc.perform(post("/admin/users/promote-manager").secure(true)
                         .param("username", "teammanager1"))
                 .andExpect(status().is3xxRedirection());
 

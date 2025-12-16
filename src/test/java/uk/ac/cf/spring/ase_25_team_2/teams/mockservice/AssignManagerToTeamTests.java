@@ -54,7 +54,7 @@ public class AssignManagerToTeamTests {
         Mockito.when(teamService.isManagerAlreadyAssigned(teamId, managerId)).thenReturn(false);
 
         // when
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -77,7 +77,7 @@ public class AssignManagerToTeamTests {
         Mockito.when(teamService.isManagerAlreadyAssigned(teamId, managerId)).thenReturn(true);
 
         // when
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -111,7 +111,7 @@ public class AssignManagerToTeamTests {
         Mockito.when(userRepository.findUsersByRole("ROLE_MANAGER")).thenReturn(managers);
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -139,7 +139,7 @@ public class AssignManagerToTeamTests {
         Mockito.when(userRepository.findUsersByRole("ROLE_MANAGER")).thenReturn(new ArrayList<>());
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -176,7 +176,7 @@ public class AssignManagerToTeamTests {
         Mockito.when(userRepository.findUsersByRole("ROLE_MANAGER")).thenReturn(managers);
 
         // when
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

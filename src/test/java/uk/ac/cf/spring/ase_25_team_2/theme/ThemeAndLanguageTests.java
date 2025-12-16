@@ -59,7 +59,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveDarkModePreference() throws Exception {
         // Act: Send a POST request to toggle to 'dark'
-        mockMvc.perform(post("/api/theme")
+        mockMvc.perform(post("/api/theme").secure(true)
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("theme", "dark"))
                 .andExpect(status().isOk());
@@ -76,7 +76,7 @@ class ThemeAndLanguageTests {
         userService.updateUserTheme(TEST_USERNAME, "dark");
 
         // Act: Request the homepage
-        mockMvc.perform(get("/homepage"))
+        mockMvc.perform(get("/homepage").secure(true))
                 .andExpect(status().isOk())
                 // Assert: The GlobalControllerAdvice should inject the theme
                 .andExpect(model().attribute("userTheme", "dark"))
@@ -90,7 +90,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveHighContrastPreference() throws Exception {
         // Act: Send a POST request to enable high contrast
-        mockMvc.perform(post("/api/high-contrast")
+        mockMvc.perform(post("/api/high-contrast").secure(true)
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("enabled", "true"))
                 .andExpect(status().isOk());
@@ -107,7 +107,7 @@ class ThemeAndLanguageTests {
         userService.updateUserHighContrast(TEST_USERNAME, true);
 
         // Act: Request the homepage
-        mockMvc.perform(get("/homepage"))
+        mockMvc.perform(get("/homepage").secure(true))
                 .andExpect(status().isOk())
                 // Assert: Model attribute
                 .andExpect(model().attribute("userHighContrast", true))
@@ -121,7 +121,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveLanguagePreference() throws Exception {
         // Act: Change language to Welsh
-        mockMvc.perform(post("/api/language")
+        mockMvc.perform(post("/api/language").secure(true)
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("lang", "cy"))
                 .andExpect(status().isOk());

@@ -76,7 +76,7 @@ public class ViewManagerTeamsTests {
 
 
         // When the manager requests the 'My Teams' page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams"))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -103,7 +103,7 @@ public class ViewManagerTeamsTests {
         createTestUser("manager_empty", "empty@test.com");
 
         // When they view the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams"))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -138,7 +138,7 @@ public class ViewManagerTeamsTests {
         teamRepository.addUserToTeam(teamId, managerB);
 
         // When manager A logs in (handled by @WithMockUser) and looks
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams"))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

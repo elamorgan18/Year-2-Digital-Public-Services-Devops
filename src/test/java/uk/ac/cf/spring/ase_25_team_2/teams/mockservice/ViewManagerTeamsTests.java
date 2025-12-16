@@ -46,7 +46,7 @@ public class ViewManagerTeamsTests {
         Mockito.when(teamServiceImpl.getTeamsByManager("manager1")).thenReturn(mockTeams);
 
         MvcResult result = mvc
-                .perform(get("/teams/manage-my-teams"))
+                .perform(get("/teams/manage-my-teams").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

@@ -74,7 +74,7 @@ public class ViewTeamMembersTests {
 
 
         MvcResult result = mvc
-                .perform(get("/teams/manage-my-teams/{id}", teamId))
+                .perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -139,7 +139,7 @@ public class ViewTeamMembersTests {
 
         // Perform Request
         MvcResult result = mvc
-                .perform(get("/teams/manage-my-teams/{id}", teamId))
+                .perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

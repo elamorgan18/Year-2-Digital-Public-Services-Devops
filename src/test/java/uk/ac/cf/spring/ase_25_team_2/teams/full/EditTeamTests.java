@@ -49,7 +49,7 @@ public class EditTeamTests {
         String newDescription = "New Updated Description";
 
         // when we perform a post update request with new information
-        mvc.perform(post("/teams/update")
+        mvc.perform(post("/teams/update").secure(true)
                         .param("id", String.valueOf(teamId))
                         .param("title", newTitle)
                         .param("description", newDescription)
@@ -58,7 +58,7 @@ public class EditTeamTests {
                 .andExpect(redirectedUrl("/teams"));
 
         // then the UI should display the new title and not the old one
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

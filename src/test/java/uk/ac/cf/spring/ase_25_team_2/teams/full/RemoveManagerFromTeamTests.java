@@ -50,7 +50,7 @@ public class RemoveManagerFromTeamTests {
 
         // when
         // Admin removes Manager 1 from Team 1
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -84,7 +84,7 @@ public class RemoveManagerFromTeamTests {
 
         // when
         // Admin removes manager
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -92,7 +92,7 @@ public class RemoveManagerFromTeamTests {
                 .andExpect(redirectedUrl("/teams"));
 
         // then - html check
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -127,7 +127,7 @@ public class RemoveManagerFromTeamTests {
         assertTrue(existsBefore, "Manager should exist before removal");
 
         // when
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(managerId))
                         .with(csrf()))
@@ -152,7 +152,7 @@ public class RemoveManagerFromTeamTests {
         Long secondManagerId = 5L; // Manager 3 (already assigned from data.sql)
 
         // Assign first manager
-        mvc.perform(post("/teams/assign-manager")
+        mvc.perform(post("/teams/assign-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(firstManagerId))
                         .with(csrf()))
@@ -167,7 +167,7 @@ public class RemoveManagerFromTeamTests {
 
         // when
         // Remove only the first manager
-        mvc.perform(post("/teams/remove-manager")
+        mvc.perform(post("/teams/remove-manager").secure(true)
                         .param("teamId", String.valueOf(teamId))
                         .param("managerId", String.valueOf(firstManagerId))
                         .with(csrf()))

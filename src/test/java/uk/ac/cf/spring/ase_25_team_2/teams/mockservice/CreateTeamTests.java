@@ -33,7 +33,7 @@ public class CreateTeamTests {
     @Test
     public void shouldCreateTeamSuccessfully() throws Exception {
         // perform post request with valid data
-        mvc.perform(post("/teams/create")
+        mvc.perform(post("/teams/create").secure(true)
                         .param("title", "New Alpha Team")
                         .param("description", "A valid description for the new team")
                         .with(csrf()))
@@ -46,7 +46,7 @@ public class CreateTeamTests {
     @Test
     public void shouldNotCreateTeamWhenValidationFails() throws Exception {
         // perform post request with invalid data
-        mvc.perform(post("/teams/create")
+        mvc.perform(post("/teams/create").secure(true)
                         .param("title", "")
                         .param("description", "Description is valid but title is not")
                         .with(csrf()))
@@ -65,7 +65,7 @@ public class CreateTeamTests {
     public void shouldShowError_WhenTitleIsTooBig() throws Exception {
         String longTitle = "a".repeat(101); // 101 chars
 
-        MvcResult result = mvc.perform(post("/teams/create")
+        MvcResult result = mvc.perform(post("/teams/create").secure(true)
                         .param("title", longTitle)
                         .param("description", "Valid description for team")
                         .with(csrf()))
@@ -80,7 +80,7 @@ public class CreateTeamTests {
 
     @Test
     public void shouldShowError_WhenDescriptionIsBlank() throws Exception {
-        MvcResult result = mvc.perform(post("/teams/create")
+        MvcResult result = mvc.perform(post("/teams/create").secure(true)
                         .param("title", "Valid Title")
                         .param("description", "") // Blank
                         .with(csrf()))
@@ -94,7 +94,7 @@ public class CreateTeamTests {
 
     @Test
     public void shouldShowError_WhenDescriptionIsTooSmall() throws Exception {
-        MvcResult result = mvc.perform(post("/teams/create")
+        MvcResult result = mvc.perform(post("/teams/create").secure(true)
                         .param("title", "Valid Title")
                         .param("description", "Short") // 5 chars
                         .with(csrf()))
@@ -110,7 +110,7 @@ public class CreateTeamTests {
     public void shouldShowError_WhenDescriptionIsTooBig() throws Exception {
         String longDescription = "a".repeat(256); // 256 chars
 
-        MvcResult result = mvc.perform(post("/teams/create")
+        MvcResult result = mvc.perform(post("/teams/create").secure(true)
                         .param("title", "Valid Title")
                         .param("description", longDescription)
                         .with(csrf()))

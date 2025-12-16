@@ -98,7 +98,7 @@ public class ViewTeamSkillsAndFilterTests {
     public void shouldFilterUsersAndShowExpertInDropdown() throws Exception {
 
         // filter by Java skill
-        mvc.perform(get("/teams/manage-my-teams/{id}", teamId)
+        mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true)
                         .param("skillFilter", "Java"))
                 .andDo(print())
                 .andExpect(status().isOk())
@@ -113,14 +113,14 @@ public class ViewTeamSkillsAndFilterTests {
         // given "Java Programming" is initially lacking
 
         // when we add the Expert to the team
-        mvc.perform(post("/teams/manage-my-teams/{id}/add", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{id}/add", teamId).secure(true)
                         .param("userId", String.valueOf(expertUserId))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams/manage-my-teams/" + teamId));
 
         // view the page again
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -146,13 +146,13 @@ public class ViewTeamSkillsAndFilterTests {
         teamRepo.addUserToTeam(teamId, expertUserId);
 
         // remove the user
-        mvc.perform(post("/teams/manage-my-teams/{id}/remove", teamId)
+        mvc.perform(post("/teams/manage-my-teams/{id}/remove", teamId).secure(true)
                         .param("userId", String.valueOf(expertUserId))
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection());
 
         // view the page
-        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId))
+        MvcResult result = mvc.perform(get("/teams/manage-my-teams/{id}", teamId).secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

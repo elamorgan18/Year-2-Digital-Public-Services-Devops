@@ -55,13 +55,13 @@ public class DeleteTeamTests {
         Long idToDelete = teamToDelete.getId();
 
         // when we perform a post delete team
-        mvc.perform(post("/teams/delete/" + idToDelete)
+        mvc.perform(post("/teams/delete/" + idToDelete).secure(true)
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/teams"));
 
         // them the team should not be on the UI
-        MvcResult result = mvc.perform(get("/teams"))
+        MvcResult result = mvc.perform(get("/teams").secure(true))
                 .andExpect(status().isOk())
                 .andReturn();
 

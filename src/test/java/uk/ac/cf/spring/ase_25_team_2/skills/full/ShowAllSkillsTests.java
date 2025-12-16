@@ -30,7 +30,7 @@ public class ShowAllSkillsTests {
     @Test
     public void shouldDisplayAllSkills() throws Exception {
         MvcResult result = mvc
-                .perform(get("/transferable-skills"))
+                .perform(get("/transferable-skills").secure(true))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();

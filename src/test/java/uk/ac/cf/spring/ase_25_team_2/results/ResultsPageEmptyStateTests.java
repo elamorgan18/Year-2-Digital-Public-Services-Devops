@@ -56,7 +56,7 @@ public class ResultsPageEmptyStateTests {
         given(outcomeRepository.findAll()).willReturn(Collections.emptyList()); // No outcomes exist
 
         // 3. Perform
-        mockMvc.perform(get("/results"))
+        mockMvc.perform(get("/results").secure(true))
                 .andExpect(status().isOk())
                 .andExpect(view().name("results/results"))
                 .andExpect(model().attribute("strengths", empty()))
@@ -89,7 +89,7 @@ public class ResultsPageEmptyStateTests {
         // Mockito returns Optional.empty() by default, which simulates "No answer found".
 
         // 5. Perform
-        mockMvc.perform(get("/results"))
+        mockMvc.perform(get("/results").secure(true))
                 .andExpect(status().isOk())
                 // Verify the model contains the logic for "Not Completed"
                 .andExpect(model().attribute("outcomeScores", hasItem(allOf(
