@@ -1,5 +1,10 @@
 # Access Instructions
 
+## Create database
+
+```
+CREATE SCHEMA digital_skills_wales
+```
 
 ## To create a database user, you must run the following SQL as the root user on your local database:
 
