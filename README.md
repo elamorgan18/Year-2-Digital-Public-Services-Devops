@@ -1,7 +1,28 @@
-Access Instructions
+# Access Instructions
 
 
-1. User Access
+## To create a database user, you must run the following SQL as the root user on your local database:
+
+``` 
+-- Create user with certain privileges
+CREATE USER 'skills_wales_user'@'%' IDENTIFIED BY 'a_secure_password';
+
+-- Grant only the necessary permissions on the database
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, CREATE VIEW, DROP ON digital_skills_wales.* TO 'skills_wales_user'@'%';
+
+-- Refresh permissions
+FLUSH PRIVILEGES
+
+```
+
+Then in the run configuration of the server, add the following environment variables:
+
+DB_USERNAME=skills_wales_user;DB_PASSWORD=a_secure_password
+
+(make sure these match what you have created above)
+
+
+## 1. User Access
 
 A dummy user account is provided for testing the user-facing side of the application.
 
@@ -11,7 +32,7 @@ Password: user
 
 Use these credentials to explore standard user features.
 
-2. Administrator Access
+## 2. Administrator Access
 
 An administrator account is available for accessing the admin dashboard and performing system-level actions.
 
@@ -21,7 +42,7 @@ Password: admin
 
 Use this account to manage system configurations, view logs, and access administrative tools.
 
-3. Team Manager Access
+## 3. Team Manager Access
 
 Three team manager accounts are provided for testing role-specific access and permissions.
 
