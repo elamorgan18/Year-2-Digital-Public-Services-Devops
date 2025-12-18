@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Page Not Found</title>
+
+    <!-- Base theme / CSS variables -->
+    <link rel="stylesheet" th:href="@{/styles/campws.css}" />
+
+    <!-- Error-specific styling -->
+    <link rel="stylesheet" th:href="@{/styles/error.css}" />
+</head>
+
+<body>
+
+<main class="error-main">
+    <div class="error-card">
+
+        <h1>404 – Page Not Found</h1>
+
+        <p>
+            The page you’re looking for doesn’t exist
+            or may have been moved.
+        </p>
+
+        <div class="error-actions">
+
+            <!-- ROLE_USER -->
+            <a sec:authorize="hasAuthority('ROLE_USER')"
+               th:href="@{/homepage}"
+               class="error-btn primary">
+                Return to Homepage
+            </a>
+
+            <!-- ROLE_ADMIN -->
+            <a sec:authorize="hasAuthority('ROLE_ADMIN')"
+               th:href="@{/admin/homepage}"
+               class="error-btn secondary">
+                Return to Admin Home
+            </a>
+
+            <!-- ROLE_MANAGER -->
+            <a sec:authorize="hasAuthority('ROLE_MANAGER')"
+               th:href="@{/teams/manage-my-teams}"
+               class="error-btn secondary">
+                Return to Team Manager Home
+            </a>
+
+            <!-- Fallback (not logged in) -->
+            <a sec:authorize="!isAuthenticated()"
+               th:href="@{/login}"
+               class="error-btn primary">
+                Log In
+            </a>
+
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

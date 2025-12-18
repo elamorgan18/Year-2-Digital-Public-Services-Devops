@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied</title>
+
+    <!-- Error page styling -->
+    <link rel="stylesheet" th:href="@{/styles/error.css}" />
+</head>
+
+<body>
+
+<main class="error-main">
+    <div class="error-card">
+
+        <h1>403 – Access Denied</h1>
+
+        <p>
+            You do not have permission to view this page.
+        </p>
+
+        <div class="error-actions">
+
+            <!-- ROLE_USER -->
+            <a sec:authorize="hasAuthority('ROLE_USER')"
+               th:href="@{/homepage}"
+               class="error-btn primary">
+                Return to Homepage
+            </a>
+
+            <!-- ROLE_ADMIN -->
+            <a sec:authorize="hasAuthority('ROLE_ADMIN')"
+               th:href="@{/admin/homepage}"
+               class="error-btn secondary">
+                Return to Admin Home
+            </a>
+
+            <!-- ROLE_MANAGER -->
+            <a sec:authorize="hasAuthority('ROLE_MANAGER')"
+               th:href="@{/teams/manage-my-teams}"
+               class="error-btn secondary">
+                Return to Team Manager Home
+            </a>
+
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

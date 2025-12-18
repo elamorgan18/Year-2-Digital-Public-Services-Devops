@@ -17,6 +17,9 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addViewController("/login").setViewName("login/login");
+        registry.addViewController("/access-denied").setViewName("error/403");
+        registry.addViewController("/500").setViewName("error/500");
+        registry.addViewController("/404").setViewName("error/404");
     }
 
     // 1. Define default locale

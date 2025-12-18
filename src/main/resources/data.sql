@@ -359,11 +359,6 @@ INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
 INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
 INSERT INTO roles (id, name) VALUES (3,'ROLE_MANAGER');
 
--- robbie password - user
--- admin password - admin
--- team manager 1 password - Password!123
--- team manager 2 password - Password!456
--- team manager 3 password - Password!789
 
 INSERT INTO users (id, username, password, email, full_name, telephone) VALUES
                                                                             (1, 'robbie11', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'robbie@example.com', 'Rob Bryan', '+447911123456'),
