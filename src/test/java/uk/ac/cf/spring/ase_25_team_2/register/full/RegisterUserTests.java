@@ -5,12 +5,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -19,6 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@ActiveProfiles("test")
 public class RegisterUserTests {
 
     @Autowired
@@ -38,7 +41,7 @@ public class RegisterUserTests {
 
     @Test
     public void shouldRegisterNewUserSuccessfully() throws Exception {
-        mvc.perform(post("/register").secure(true)
+        mvc.perform(post("/register").secure(true).with(csrf())
                         .param("username", "newuser123")
                         .param("fullName", "New User")
                         .param("email", "newuser@example.com")
@@ -57,7 +60,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectDuplicateUsername() throws Exception {
         // First registration
-        mvc.perform(post("/register").secure(true)
+        mvc.perform(post("/register").secure(true).with(csrf())
                 .param("username", "duplicate123")
                 .param("fullName", "First User")
                 .param("email", "first@example.com")
@@ -66,7 +69,7 @@ public class RegisterUserTests {
                 .param("confirmPassword", "Password123!"));
 
         // Attempt duplicate
-        MvcResult result = mvc.perform(post("/register").secure(true)
+        MvcResult result = mvc.perform(post("/register").secure(true).with(csrf())
                         .param("username", "duplicate123")
                         .param("fullName", "Second User")
                         .param("email", "second@example.com")
@@ -85,7 +88,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectDuplicateEmail() throws Exception {
         // First registration
-        mvc.perform(post("/register").secure(true)
+        mvc.perform(post("/register").secure(true).with(csrf())
                 .param("username", "firstuser123")
                 .param("fullName", "First User")
                 .param("email", "duplicate@example.com")
@@ -94,7 +97,7 @@ public class RegisterUserTests {
                 .param("confirmPassword", "Password123!"));
 
         // Attempt duplicate
-        MvcResult result = mvc.perform(post("/register").secure(true)
+        MvcResult result = mvc.perform(post("/register").secure(true).with(csrf())
                         .param("username", "seconduser123")
                         .param("fullName", "Second User")
                         .param("email", "duplicate@example.com")
@@ -112,7 +115,7 @@ public class RegisterUserTests {
 
     @Test
     public void shouldRejectPasswordMismatch() throws Exception {
-        MvcResult result = mvc.perform(post("/register").secure(true)
+        MvcResult result = mvc.perform(post("/register").secure(true).with(csrf())
                         .param("username", "mismatch123")
                         .param("fullName", "Test User")
                         .param("email", "test@example.com")
@@ -131,7 +134,7 @@ public class RegisterUserTests {
     @Test
     public void shouldRejectInvalidInputs() throws Exception {
         // Test multiple validation failures at once
-        MvcResult result = mvc.perform(post("/register").secure(true)
+        MvcResult result = mvc.perform(post("/register").secure(true).with(csrf())
                         .param("username", "short")  // Too short
                         .param("fullName", "")  // Blank
                         .param("email", "not-an-email")  // Invalid

@@ -3,22 +3,26 @@ package uk.ac.cf.spring.ase_25_team_2.theme;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
 import uk.ac.cf.spring.ase_25_team_2.users.UserService;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 class ThemeAndLanguageTests {
 
     @Autowired
@@ -59,7 +63,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveDarkModePreference() throws Exception {
         // Act: Send a POST request to toggle to 'dark'
-        mockMvc.perform(post("/api/theme").secure(true)
+        mockMvc.perform(post("/api/theme").secure(true).with(csrf())
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("theme", "dark"))
                 .andExpect(status().isOk());
@@ -76,7 +80,7 @@ class ThemeAndLanguageTests {
         userService.updateUserTheme(TEST_USERNAME, "dark");
 
         // Act: Request the homepage
-        mockMvc.perform(get("/homepage").secure(true))
+        mockMvc.perform(get("/homepage").secure(true).with(csrf()))
                 .andExpect(status().isOk())
                 // Assert: The GlobalControllerAdvice should inject the theme
                 .andExpect(model().attribute("userTheme", "dark"))
@@ -90,7 +94,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveHighContrastPreference() throws Exception {
         // Act: Send a POST request to enable high contrast
-        mockMvc.perform(post("/api/high-contrast").secure(true)
+        mockMvc.perform(post("/api/high-contrast").secure(true).with(csrf())
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("enabled", "true"))
                 .andExpect(status().isOk());
@@ -107,7 +111,7 @@ class ThemeAndLanguageTests {
         userService.updateUserHighContrast(TEST_USERNAME, true);
 
         // Act: Request the homepage
-        mockMvc.perform(get("/homepage").secure(true))
+        mockMvc.perform(get("/homepage").secure(true).with(csrf()))
                 .andExpect(status().isOk())
                 // Assert: Model attribute
                 .andExpect(model().attribute("userHighContrast", true))
@@ -121,7 +125,7 @@ class ThemeAndLanguageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     void shouldSaveLanguagePreference() throws Exception {
         // Act: Change language to Welsh
-        mockMvc.perform(post("/api/language").secure(true)
+        mockMvc.perform(post("/api/language").secure(true).with(csrf())
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                         .param("lang", "cy"))
                 .andExpect(status().isOk());

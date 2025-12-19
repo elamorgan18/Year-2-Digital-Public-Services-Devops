@@ -8,11 +8,13 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.ac.cf.spring.ase_25_team_2.users.User;
 import uk.ac.cf.spring.ase_25_team_2.users.UserRepository;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -20,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DisplayName("InfoPage Tests")
+@ActiveProfiles("test")
 public class InfoPageTests {
 
     @Autowired
@@ -30,6 +33,7 @@ public class InfoPageTests {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
 
     private static final String TEST_USERNAME = "infopage_testuser";
     private static final String TEST_EMAIL = "infopage@test.com";
@@ -82,7 +86,7 @@ public class InfoPageTests {
         String newEmail = "updated@test.com";
         String newPhone = "07987654321";
 
-        mockMvc.perform(post("/personal-details/submit").secure(true)
+        mockMvc.perform(post("/personal-details/submit").secure(true).with(csrf())
                 .param("name", newName)
                 .param("email", newEmail)
                 .param("phone", newPhone))
@@ -100,8 +104,8 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should show error when POST with invalid email format")
     void shouldShowErrorWithInvalidEmail() throws Exception {
-        mockMvc.perform(post("/personal-details/submit").secure(true)
-                .param("name", "Valid Name")
+        mockMvc.perform(post("/personal-details/submit").secure(true).with(csrf())
+                        .param("name", "Valid Name")
                 .param("email", "invalid-email")
                 .param("phone", TEST_PHONE))
                 .andExpect(status().isOk())
@@ -115,7 +119,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should change password successfully when current password is correct")
     void shouldChangePasswordWithCorrectCurrentPassword() throws Exception {
-        mockMvc.perform(post("/personal-details/change-password").secure(true)
+        mockMvc.perform(post("/personal-details/change-password").secure(true).with(csrf())
                 .param("currentPassword", "OldPassword123!")
                 .param("newPassword", "NewPassword123!")
                 .param("confirmNewPassword", "NewPassword123!"))
@@ -132,7 +136,7 @@ public class InfoPageTests {
     @WithMockUser(username = TEST_USERNAME, roles = "USER")
     @DisplayName("Should show error when current password is incorrect")
     void shouldShowErrorWithIncorrectCurrentPassword() throws Exception {
-        mockMvc.perform(post("/personal-details/change-password").secure(true)
+        mockMvc.perform(post("/personal-details/change-password").secure(true).with(csrf())
                 .param("currentPassword", "WrongPassword123!")
                 .param("newPassword", "NewPassword123!")
                 .param("confirmNewPassword", "NewPassword123!"))

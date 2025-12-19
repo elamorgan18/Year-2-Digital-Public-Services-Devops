@@ -6,10 +6,12 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -23,6 +25,7 @@ import static org.hamcrest.Matchers.containsString;
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@ActiveProfiles("test")
 public class AssessmentTests {
 
     @Autowired
@@ -76,7 +79,7 @@ public class AssessmentTests {
     public void shouldSubmitAnswerAndSaveStatusAndUpdateDashboard() throws Exception {
 
         // 1. Submit an answer for the first question (saves data linked to the 'robbie11' user ID)
-        mvc.perform(post("/assessment/submit").secure(true)
+        mvc.perform(post("/assessment/submit").secure(true).with(csrf())
                         .param("currentIndex", "0")
                         .param("outcomeId", String.valueOf(OUTCOME_ID_1))
                         .param("questionId", String.valueOf(QUESTION_ID_1))
@@ -87,7 +90,7 @@ public class AssessmentTests {
                 .andExpect(redirectedUrl("/assessment/question/1?outcomeId=" + OUTCOME_ID_1));
 
         // 2. Verify the Dashboard status is now "To Be Completed"
-        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard").secure(true))
+        MvcResult dashboardResult = mvc.perform(get("/assessment/dashboard").secure(true).with(csrf()))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
