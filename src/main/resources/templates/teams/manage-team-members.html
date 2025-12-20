@@ -35,6 +35,10 @@
                     <td th:text="${user.email}"></td>
                     <td class="action-cell">
                         <form th:action="@{/teams/manage-my-teams/{tid}/remove(tid=${team.id})}" method="post">
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}" />
+
                             <input type="hidden" name="userId" th:value="${user.id}" />
                             <button type="submit" class="btn-link">Remove</button>
                         </form>
@@ -94,6 +98,9 @@
 
             <!-- ADD MEMBER FORM -->
             <form th:action="@{/teams/manage-my-teams/{tid}/add(tid=${team.id})}" method="post">
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}" />
                 <div class="form-group">
                     <label for="userId" style="font-weight: bold; font-size: 1.1rem;">Select User</label>
 

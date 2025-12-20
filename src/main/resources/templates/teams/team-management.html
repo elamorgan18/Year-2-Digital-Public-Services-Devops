@@ -6,6 +6,10 @@
     <title>Teams Management - Digital Public Services</title>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/styles/teams.css}">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_parameter" th:content="${_csrf.parameterName}">
+
 </head>
 <body>
 
@@ -56,6 +60,8 @@
                         <div class="action-cell">
                             <a th:href="@{/teams/edit/{id}(id=${team.id})}" class="edit-link">Edit</a>
 
+
+
                             <a href="javascript:void(0);" class="edit-link"
                                th:onclick="'openManagerModal(' + ${team.id} + ')'">
                                 Manage
@@ -64,6 +70,9 @@
                             <form th:action="@{/teams/delete/{id}(id=${team.id})}" method="post"
                                   style="display:inline;"
                                   onsubmit="return confirm('Delete this team?');">
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}" />
                                 <button type="submit" class="btn-link">Delete</button>
                             </form>
                         </div>
@@ -84,6 +93,9 @@
                 <!-- Dynamic Action: /create OR /update -->
                 <form th:action="@{${editMode} ? '/teams/update' : '/teams/create'}"
                       th:object="${team}" method="post" novalidate>
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}" />
 
                     <!-- HIDDEN ID: Vital for updates -->
                     <input type="hidden" th:field="*{id}" />
@@ -124,6 +136,9 @@
                 <h2 style="margin-top:0">Assign Manager to Team</h2>
 
                 <form th:action="@{/teams/assign-manager}" method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}" />
 
                     <!-- Team Selection -->
                     <div class="form-group">
@@ -178,6 +193,10 @@
 
 <script th:inline="javascript">
     /*<![CDATA[*/
+
+    //CSRF values pulled from meta tags
+    const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+    const csrfParam = document.querySelector('meta[name="_csrf_parameter"]').content;
     // Team manager data from server
     const teamManagerData = /*[[${teamManagerDataJson}]]*/ '{}';
     const teamData = JSON.parse(teamManagerData);
@@ -210,6 +229,8 @@
                     <form method="post" action="/teams/remove-manager"
                           style="display:inline;"
                           onsubmit="return confirm('Remove ${manager.fullName} from this team?');">
+
+                        <input type="hidden" name="${csrfParam}" value="${csrfToken}">
                         <input type="hidden" name="teamId" value="${teamId}">
                         <input type="hidden" name="managerId" value="${manager.id}">
                         <button type="submit" class="btn-danger">Remove</button>
