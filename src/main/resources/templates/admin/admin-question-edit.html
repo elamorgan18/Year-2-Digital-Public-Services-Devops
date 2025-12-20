@@ -20,6 +20,9 @@
     <h1>Edit Question</h1>
 
     <form th:action="@{/admin/assessments/question/edit/{id}(id=${question.id})}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}" />
 
         <!-- Title -->
         <div class="form-group">

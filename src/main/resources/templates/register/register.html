@@ -39,6 +39,9 @@
                     <h2 class="text-cdps-slate mb-4 fw-bold">Register</h2>
 
                     <form th:action="@{/register}" th:object="${userForm}" method="post" novalidate>
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}" />
                     <!-- username -->
                         <div class="mb-3">
                             <label class="form-label" for="username">Username*</label>
