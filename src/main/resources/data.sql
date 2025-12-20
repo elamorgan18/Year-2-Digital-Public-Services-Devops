@@ -1,25 +1,25 @@
-USE digital_skills_wales;
+-- USE digital_skills_wales;
 
 
-INSERT INTO outcome (title, description) VALUES ("Building a Team", "Bringing the right people together to collaborate effectively as a team");
-INSERT INTO outcome (title, description) VALUES ("Designing a user journey", "Analysing user interactions and shaping each step for a smoother experience");
-INSERT INTO outcome (title, description) VALUES ("Designing Content", "Creating clear and accessible content that helps users complete their tasks");
-INSERT INTO outcome (title, description) VALUES ("Managing a service", "Ensuring a service runs smoothly and keeps improving to deliver real value");
-INSERT INTO outcome (title, description) VALUES ("Managing technology for a service", "Overseeing the technology that keeps a service running effectively");
+INSERT INTO outcome (title, description) VALUES ('Building a Team', 'Bringing the right people together to collaborate effectively as a team');
+INSERT INTO outcome (title, description) VALUES ('Designing a user journey', 'Analysing user interactions and shaping each step for a smoother experience');
+INSERT INTO outcome (title, description) VALUES ('Designing Content', 'Creating clear and accessible content that helps users complete their tasks');
+INSERT INTO outcome (title, description) VALUES ('Managing a service', 'Ensuring a service runs smoothly and keeps improving to deliver real value');
+INSERT INTO outcome (title, description) VALUES ('Managing technology for a service', 'Overseeing the technology that keeps a service running effectively');
 
 
-INSERT INTO digital_service_standard (title, description) VALUES ("Focus on the current and future wellbeing of people in Wales", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Design services in Welsh and English", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Understand users and their needs", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Provide a joined experience", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Make sure everyone can use the service", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Have an empowered service owner", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Have a multidiciplinary team", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Iterate and improve frequently", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Work in the open", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Use scalable technology", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Consider ethics privacy and security throughout", "description of this");
-INSERT INTO digital_service_standard (title, description) VALUES ("Use data to make desicions", "description of this");
+INSERT INTO digital_service_standard (title, description) VALUES ('Focus on the current and future wellbeing of people in Wales', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Design services in Welsh and English', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Understand users and their needs', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Provide a joined experience', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Make sure everyone can use the service', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Have an empowered service owner', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Have a multidiciplinary team', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Iterate and improve frequently', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Work in the open', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Use scalable technology', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Consider ethics privacy and security throughout', 'description of this');
+INSERT INTO digital_service_standard (title, description) VALUES ('Use data to make desicions', 'description of this');
 
 -- A. Building a Team (outcome_id = 1)
 INSERT INTO assessment_item (id, title, capability, description, outcome_id) VALUES
@@ -84,32 +84,32 @@ INSERT INTO assessment_item_digital_service_standard (assessment_item_id, digita
 
 -- ALL 37 transferable skills
 
-INSERT INTO transferable_skills (id, title, description) VALUES (1, "Stakeholder engagement", "Ability to build trust and maintain productive relationships with diverse stakeholders across projects.");
-INSERT INTO transferable_skills (id, title, description) VALUES (2, "Interpersonal skills", "Skilled at fostering collaboration and rapport in team environments through empathy and clear communication.");
-INSERT INTO transferable_skills (id, title, description) VALUES (3, "Decision-making", "Confident in analyzing complex information and making timely, strategic decisions under pressure.");
-INSERT INTO transferable_skills (id, title, description) VALUES (4, "Adaptability", "Thrive in dynamic environments, quickly adjusting to new challenges and shifting priorities.");
-INSERT INTO transferable_skills (id, title, description) VALUES (5, "Communication", "Articulate communicator with experience presenting ideas clearly to technical and non-technical audiences.");
-INSERT INTO transferable_skills (id, title, description) VALUES (6, "Strategic thinking", "Adept at identifying long-term opportunities and aligning actions with organizational goals.");
-INSERT INTO transferable_skills (id, title, description) VALUES (7, "Conflict management", "Skilled in resolving disputes constructively, promoting understanding and cooperation.");
-INSERT INTO transferable_skills (id, title, description) VALUES (8, "Facilitation", "Experienced in guiding group discussions to productive outcomes, ensuring all voices are heard.");
-INSERT INTO transferable_skills (id, title, description) VALUES (9, "Active listening", "Attentive listener who ensures understanding before responding, fostering trust and clarity.");
-INSERT INTO transferable_skills (id, title, description) VALUES (10, "Problem-solving", "Resourceful in diagnosing issues and implementing effective, sustainable solutions.");
-INSERT INTO transferable_skills (id, title, description) VALUES (11, "Positive attitude", "Bring enthusiasm and optimism to every task, boosting team energy and resilience.");
-INSERT INTO transferable_skills (id, title, description) VALUES (12, "Emotional intelligence", "Navigate complex social dynamics with self-awareness and sensitivity to others.");
-INSERT INTO transferable_skills (id, title, description) VALUES (13, "Organisation", "Effective management of time, resources, and tasks to ensure efficiency and timely project completion.");
-INSERT INTO transferable_skills (id, title, description) VALUES (14, "Collaboration", "Proven ability to work harmoniously and productively with others toward a shared objective.");
-INSERT INTO transferable_skills (id, title, description) VALUES (15, "Accountability", "Taking ownership of actions, decisions, and results, and being reliable to stakeholders.");
-INSERT INTO transferable_skills (id, title, description) VALUES (16, "Data analysis", "Skill in inspecting, cleaning, transforming, and modeling data to discover useful information and support decision-making.");
-INSERT INTO transferable_skills (id, title, description) VALUES (17, "Empathy", "Ability to understand and share the feelings of another, which aids in communication and teamwork.");
-INSERT INTO transferable_skills (id, title, description) VALUES (18, "Critical thinking", "The objective analysis and evaluation of an issue in order to form a judgment.");
-INSERT INTO transferable_skills (id, title, description) VALUES (19, "User engagement", "Designing interactions and experiences that capture attention and motivate users to interact with a product or service.");
-INSERT INTO transferable_skills (id, title, description) VALUES (20, "Curiosity", "A strong desire to learn or know something, driving exploration and continuous improvement.");
-INSERT INTO transferable_skills (id, title, description) VALUES (21, "Open-mindedness", "Willingness to consider new ideas, perspectives, or different ways of doing things, even when they conflict with prior beliefs.");
-INSERT INTO transferable_skills (id, title, description) VALUES (22, "Prioritisation", "Skillful in assessing tasks, defining importance, and ordering activities to maximize efficiency and achieve key goals.");
-INSERT INTO transferable_skills (id, title, description) VALUES (23, "Creativity", "The use of imagination or original ideas to generate new solutions, methods, or artistic works.");
-INSERT INTO transferable_skills (id, title, description) VALUES (24, "Presenting", "Skilled in developing and delivering engaging presentations to various audiences, simplifying complex information and driving message retention.");
-INSERT INTO transferable_skills (id, title, description) VALUES (25, "Transparency", "Committed to open and honest communication, ensuring stakeholders are fully informed about progress, challenges, and decisions.");
-INSERT INTO transferable_skills (id, title, description) VALUES (26, "Influencing", "Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.");
+INSERT INTO transferable_skills (id, title, description) VALUES (1, 'Stakeholder engagement', 'Ability to build trust and maintain productive relationships with diverse stakeholders across projects.');
+INSERT INTO transferable_skills (id, title, description) VALUES (2, 'Interpersonal skills', 'Skilled at fostering collaboration and rapport in team environments through empathy and clear communication.');
+INSERT INTO transferable_skills (id, title, description) VALUES (3, 'Decision-making', 'Confident in analyzing complex information and making timely, strategic decisions under pressure.');
+INSERT INTO transferable_skills (id, title, description) VALUES (4, 'Adaptability', 'Thrive in dynamic environments, quickly adjusting to new challenges and shifting priorities.');
+INSERT INTO transferable_skills (id, title, description) VALUES (5, 'Communication', 'Articulate communicator with experience presenting ideas clearly to technical and non-technical audiences.');
+INSERT INTO transferable_skills (id, title, description) VALUES (6, 'Strategic thinking', 'Adept at identifying long-term opportunities and aligning actions with organizational goals.');
+INSERT INTO transferable_skills (id, title, description) VALUES (7, 'Conflict management', 'Skilled in resolving disputes constructively, promoting understanding and cooperation.');
+INSERT INTO transferable_skills (id, title, description) VALUES (8, 'Facilitation', 'Experienced in guiding group discussions to productive outcomes, ensuring all voices are heard.');
+INSERT INTO transferable_skills (id, title, description) VALUES (9, 'Active listening', 'Attentive listener who ensures understanding before responding, fostering trust and clarity.');
+INSERT INTO transferable_skills (id, title, description) VALUES (10, 'Problem-solving', 'Resourceful in diagnosing issues and implementing effective, sustainable solutions.');
+INSERT INTO transferable_skills (id, title, description) VALUES (11, 'Positive attitude', 'Bring enthusiasm and optimism to every task, boosting team energy and resilience.');
+INSERT INTO transferable_skills (id, title, description) VALUES (12, 'Emotional intelligence', 'Navigate complex social dynamics with self-awareness and sensitivity to others.');
+INSERT INTO transferable_skills (id, title, description) VALUES (13, 'Organisation', 'Effective management of time, resources, and tasks to ensure efficiency and timely project completion.');
+INSERT INTO transferable_skills (id, title, description) VALUES (14, 'Collaboration', 'Proven ability to work harmoniously and productively with others toward a shared objective.');
+INSERT INTO transferable_skills (id, title, description) VALUES (15, 'Accountability', 'Taking ownership of actions, decisions, and results, and being reliable to stakeholders.');
+INSERT INTO transferable_skills (id, title, description) VALUES (16, 'Data analysis', 'Skill in inspecting, cleaning, transforming, and modeling data to discover useful information and support decision-making.');
+INSERT INTO transferable_skills (id, title, description) VALUES (17, 'Empathy', 'Ability to understand and share the feelings of another, which aids in communication and teamwork.');
+INSERT INTO transferable_skills (id, title, description) VALUES (18, 'Critical thinking', 'The objective analysis and evaluation of an issue in order to form a judgment.');
+INSERT INTO transferable_skills (id, title, description) VALUES (19, 'User engagement', 'Designing interactions and experiences that capture attention and motivate users to interact with a product or service.');
+INSERT INTO transferable_skills (id, title, description) VALUES (20, 'Curiosity', 'A strong desire to learn or know something, driving exploration and continuous improvement.');
+INSERT INTO transferable_skills (id, title, description) VALUES (21, 'Open-mindedness', 'Willingness to consider new ideas, perspectives, or different ways of doing things, even when they conflict with prior beliefs.');
+INSERT INTO transferable_skills (id, title, description) VALUES (22, 'Prioritisation', 'Skillful in assessing tasks, defining importance, and ordering activities to maximize efficiency and achieve key goals.');
+INSERT INTO transferable_skills (id, title, description) VALUES (23, 'Creativity', 'The use of imagination or original ideas to generate new solutions, methods, or artistic works.');
+INSERT INTO transferable_skills (id, title, description) VALUES (24, 'Presenting', 'Skilled in developing and delivering engaging presentations to various audiences, simplifying complex information and driving message retention.');
+INSERT INTO transferable_skills (id, title, description) VALUES (25, 'Transparency', 'Committed to open and honest communication, ensuring stakeholders are fully informed about progress, challenges, and decisions.');
+INSERT INTO transferable_skills (id, title, description) VALUES (26, 'Influencing', 'Ability to ethically and effectively persuade others to adopt a course of action, idea, or perspective, without relying on formal authority.');
 INSERT INTO transferable_skills (id, title, description) VALUES (27, 'Storytelling', 'The skill of crafting narratives to communicate information, ideas, or results in a compelling and memorable way.');
 INSERT INTO transferable_skills (id, title, description) VALUES (28, 'Analytical thinking', 'The ability to collect, process, and analyze information to solve problems and make decisions.');
 INSERT INTO transferable_skills (id, title, description) VALUES (29, 'Attention to detail', 'Focusing on all the small particulars in a process or project, ensuring accuracy and quality.');
@@ -442,11 +442,11 @@ INSERT INTO team_users (team_id, user_id) VALUES
 (8, 9);  -- User Four
 
 
--- 1. CLEANUP: Wipe previous assessment data for "user1" to "user5" (IDs 6-10)
+-- 1. CLEANUP: Wipe previous assessment data for 'user1' to 'user5' (IDs 6-10)
 DELETE FROM user_assessment_status WHERE user_id BETWEEN 6 AND 10;
 
 -- =================================================================================
--- USER 1 (ID 6) - Archetype: "The Diplomat"
+-- USER 1 (ID 6) - Archetype: 'The Diplomat'
 -- Skills: Stakeholder Engagement (1), Empathy (17), Accountability (15)
 -- =================================================================================
 INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
@@ -473,7 +473,7 @@ INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_compl
 
 
 -- =================================================================================
--- USER 2 (ID 7) - Archetype: "The Technical Analyst"
+-- USER 2 (ID 7) - Archetype: 'The Technical Analyst'
 -- Skills: Attention to Detail (29), Decision-Making (3), Accountability (15)
 -- =================================================================================
 INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
@@ -501,7 +501,7 @@ INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_compl
 
 
 -- =================================================================================
--- USER 3 (ID 8) - Archetype: "The User Researcher"
+-- USER 3 (ID 8) - Archetype: 'The User Researcher'
 -- Skills: Empathy (17), Attention to Detail (29), Stakeholder Engagement (1)
 -- =================================================================================
 INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
@@ -528,7 +528,7 @@ INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_compl
 
 
 -- =================================================================================
--- USER 4 (ID 9) - Archetype: "The Project Lead"
+-- USER 4 (ID 9) - Archetype: 'The Project Lead'
 -- Skills: Decision-Making (3), Stakeholder Engagement (1), Accountability (15)
 -- =================================================================================
 INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES
@@ -558,7 +558,7 @@ INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_compl
 
 
 -- =================================================================================
--- USER 5 (ID 10) - Archetype: "The Quality Assurance"
+-- USER 5 (ID 10) - Archetype: 'The Quality Assurance'
 -- Skills: Attention to Detail (29), Empathy (17), Decision-Making (3)
 -- =================================================================================
 INSERT IGNORE INTO user_assessment_status (user_id, assessment_item_id, is_complete, status_level, last_updated) VALUES

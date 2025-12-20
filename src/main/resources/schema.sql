@@ -1,4 +1,4 @@
-USE digital_skills_wales;
+-- USE digital_skills_wales;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS team_users;
