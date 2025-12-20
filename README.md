@@ -26,6 +26,9 @@ DB_USERNAME=skills_wales_user;DB_PASSWORD=a_secure_password
 
 (make sure these match what you have created above)
 
+## Go to the URL
+
+https://localhost:8443/login
 
 ## 1. User Access
 
