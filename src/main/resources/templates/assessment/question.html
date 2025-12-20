@@ -16,6 +16,9 @@
 
 <div class="card shadow-lg border-2 border-cdps-slate rounded-3 mb-5" style="width: 1050px; min-height: 500px;">
   <form id="questionForm" action="/assessment/submit" method="post" class="h-100 d-flex flex-column">
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}" />
 
     <input type="hidden" name="questionId" th:value="${question.id}" />
     <input type="hidden" name="outcomeId" th:value="${outcomeId}" />

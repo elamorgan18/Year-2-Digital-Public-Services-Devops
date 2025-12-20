@@ -21,7 +21,20 @@
       <!-- Right Side: Logout -->
       <!-- Changed class to 'header-link' to match other links -->
       <span class="logout-container">
-        <a class="header-link" th:href="@{/logout}">Log out</a>
+
+          <!-- Logout (POST + CSRF, styled like a link) -->
+        <form th:action="@{/logout}" method="post" class="header-link">
+
+            <input type="hidden"
+                th:name="${_csrf.parameterName}"
+                th:value="${_csrf.token}" />
+            <button type="submit" >
+            Log out
+            </button>
+        </form>
+
+
+
     </span>
 
       <!--      Add this back in when link this page to adin user-->

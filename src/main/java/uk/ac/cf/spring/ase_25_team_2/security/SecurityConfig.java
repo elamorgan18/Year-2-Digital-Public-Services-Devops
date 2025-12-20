@@ -41,7 +41,7 @@ public class SecurityConfig {
 
     private static final String[] ENDPOINTS_WHITELIST = {
             "/images/**", "/scripts/**", "/styles/**", "/login/**", "/register/**",
-            "/api/theme", "/api/high-contrast", "/api/language" // Ensure APIs are open
+            "/api/theme", "/api/high-contrast", "/api/language"
     };
 
     @Bean
