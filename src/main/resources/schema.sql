@@ -1,5 +1,6 @@
 -- USE digital_skills_wales;
 
+
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS team_users;
 DROP TABLE IF EXISTS team_managers;
@@ -17,7 +18,6 @@ DROP TABLE IF EXISTS assessment_item;
 DROP TABLE IF EXISTS digital_service_standard;
 DROP TABLE IF EXISTS outcome;
 SET FOREIGN_KEY_CHECKS = 1;
-
 
 
 
