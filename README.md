@@ -28,6 +28,10 @@ DB_USERNAME=skills_wales_user;DB_PASSWORD=a_secure_password
 
 ## Go to the URL
 
+Currently using Port 8081 for Devops CI/CD Assessment
+http:/localhost:8081/login
+
+When https enabled - 
 https://localhost:8443/login
 
 ## 1. User Access
