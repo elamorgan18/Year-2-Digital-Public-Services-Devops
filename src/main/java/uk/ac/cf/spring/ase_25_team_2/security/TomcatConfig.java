@@ -29,7 +29,9 @@ import org.springframework.context.annotation.Configuration;
  * by the web server, while application-level security controls are enforced by
  * Spring Security.</p>
  */
-@Configuration
+
+// Disabling so that i use port 8081
+//@Configuration
 public class TomcatConfig {
 
 

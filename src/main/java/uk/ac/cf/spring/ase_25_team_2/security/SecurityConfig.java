@@ -47,20 +47,20 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // Enforce HTTPS by requiring all requests to use a secure channel.
-                // Any HTTP request is automatically redirected to HTTPS.
-                .requiresChannel(channel -> channel.anyRequest().requiresSecure())
-
-                // Enable HTTP Strict Transport Security (HSTS).
-                // This instructs compliant browsers to always use HTTPS for future requests,
-                // protecting against SSL stripping and protocol downgrade attacks.
-                .headers(headers -> headers
-                        .httpStrictTransportSecurity(hsts -> hsts
-                                .maxAgeInSeconds(31536000)
-                                .includeSubDomains(true)
-                                .preload(true)
-                        )
-                )
+//                // Enforce HTTPS by requiring all requests to use a secure channel.
+//                // Any HTTP request is automatically redirected to HTTPS.
+//                .requiresChannel(channel -> channel.anyRequest().requiresSecure())
+//
+//                // Enable HTTP Strict Transport Security (HSTS).
+//                // This instructs compliant browsers to always use HTTPS for future requests,
+//                // protecting against SSL stripping and protocol downgrade attacks.
+//                .headers(headers -> headers
+//                        .httpStrictTransportSecurity(hsts -> hsts
+//                                .maxAgeInSeconds(31536000)
+//                                .includeSubDomains(true)
+//                                .preload(true)
+//                        )
+//                )
 
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
