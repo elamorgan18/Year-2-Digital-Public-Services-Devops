@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.5.7'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'checkstyle'
 }
 
 group = 'uk.ac.cf.spring'
@@ -12,6 +13,12 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+}
+
+checkstyle {
+    toolVersion = '10.12.5'
+    ignoreFailures = true
+    showViolations = true
 }
 
 repositories {
@@ -42,4 +49,15 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    testLogging {
+        // Only show the essential results
+        events "passed", "skipped", "failed"
+        // TURN THESE OFF to stop the HTML/Spring logs from flooding your terminal
+        showStandardStreams = false
+        showExceptions = true
+        showStackTraces = false // Keeps it clean; only shows the fail message
+
+        // This creates the "ClassName > MethodName PASSED" format
+        exceptionFormat = 'short'
+    }
 }
