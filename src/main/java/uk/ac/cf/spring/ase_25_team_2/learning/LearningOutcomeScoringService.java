@@ -9,7 +9,8 @@ import uk.ac.cf.spring.ase_25_team_2.users.User;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class LearningOutcomeScoringService {
@@ -33,6 +34,10 @@ public class LearningOutcomeScoringService {
         List<Outcome> outcomes = outcomeRepository.findAll();
         List<OutcomeScoreDTO> scores = new ArrayList<>();
 
+        List<UserAssessmentStatus> allStatuses = statusRepository.findByUser(user);
+        Map<Long, UserAssessmentStatus> statusMap = allStatuses.stream()
+                .collect(Collectors.toMap(s -> s.getId().getAssessmentItem(), s -> s));
+
         for (Outcome outcome : outcomes) {
             List<AssessmentItem> questions =
                     assessmentItemRepository.findByOutcomeIdOrderByIdAsc(outcome.getId());
@@ -42,15 +47,11 @@ public class LearningOutcomeScoringService {
             int answered = 0;
 
             for (AssessmentItem q : questions) {
-                UserAssessmentStatusId id = new UserAssessmentStatusId();
-                id.setUser(user.getId());
-                id.setAssessmentItem(q.getId());
+                UserAssessmentStatus status = statusMap.get(q.getId());
 
-                Optional<UserAssessmentStatus> status = statusRepository.findById(id);
-
-                if (status.isPresent()) {
+                if (status != null) {
                     answered++;
-                    if ("Yes".equalsIgnoreCase(status.get().getStatusLevel())) {
+                    if ("Yes".equalsIgnoreCase(status.getStatusLevel())) {
                         yesCount++;
                     }
                 }
